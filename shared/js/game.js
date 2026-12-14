@@ -34,8 +34,8 @@ function getResetGain(layer, useType = null) {
 		return layers[layer].getResetGain();
 	} else {
 		return newDecimalZero();
-	};
-};
+	}
+}
 
 function getNextAt(layer, canMax = false, useType = null) {
 	let type = useType;
@@ -43,8 +43,8 @@ function getNextAt(layer, canMax = false, useType = null) {
 		type = tmp[layer].type;
 		if (layers[layer].getNextAt !== undefined) {
 			return layers[layer].getNextAt(canMax);
-		};
-	};
+		}
+	}
 	if (tmp[layer].type == "none" || tmp[layer].gainMult.lte(0) || tmp[layer].gainExp.lte(0)) {
 		return newDecimalInf();
 	} else if (type == "static") {
@@ -66,42 +66,62 @@ function getNextAt(layer, canMax = false, useType = null) {
 		return layers[layer].getNextAt(canMax);
 	} else {
 		return newDecimalInf();
-	};
-};
+	}
+}
 
 function applySoftcapstoResetGain(layer, gain) {
-	if (tmp[layer].softcaps.length > 0 && tmp[layer].softcapPowers.length > 0) {
-		const length = Math.min(tmp[layer].softcaps.length, tmp[layer].softcapPowers.length);
-		for (let index = 0; index < length; index++) {
-			gain = softcap(gain, tmp[layer].softcaps[index], tmp[layer].softcapPowers[index]);
-		};
+	if (tmp[layer].softcaps) {
+		if (tmp[layer].softcapPowers) {
+			checkSoftcapLengths(layer);
+			const length = Math.min(tmp[layer].softcaps.length, tmp[layer].softcapPowers.length);
+			for (let index = 0; index < length; index++) {
+				gain = softcap(gain, tmp[layer].softcaps[index], tmp[layer].softcapPowers[index]);
+			}
+		} else {
+			for (let index = 0; index < tmp[layer].softcaps.length; index++) {
+				gain = softcap(gain, tmp[layer].softcaps[index], tmp[layer].softcapPower);
+			}
+		}
 	} else {
 		gain = softcap(gain, tmp[layer].softcap, tmp[layer].softcapPower);
-	};
+	}
 	return gain;
-};
+}
 
 function applyInverseSoftcapsToNextAt(layer, next) {
-	if (tmp[layer].softcaps.length > 0 && tmp[layer].softcapPowers.length > 0) {
-		const length = Math.min(tmp[layer].softcaps.length, tmp[layer].softcapPowers.length);
-		for (let index = length - 1; index >= 0; index--) {
-			next = inverseSoftcap(next, tmp[layer].softcaps[index], tmp[layer].softcapPowers[index]);
-		};
+	if (tmp[layer].softcaps) {
+		if (tmp[layer].softcapPowers) {
+			checkSoftcapLengths(layer);
+			const length = Math.min(tmp[layer].softcaps.length, tmp[layer].softcapPowers.length);
+			for (let index = length - 1; index >= 0; index--) {
+				next = inverseSoftcap(next, tmp[layer].softcaps[index], tmp[layer].softcapPowers[index]);
+			}
+		} else {
+			for (let index = tmp[layer].softcaps.length - 1; index >= 0; index--) {
+				next = inverseSoftcap(next, tmp[layer].softcaps[index], tmp[layer].softcapPower);
+			}
+		}
 	} else {
 		next = inverseSoftcap(next, tmp[layer].softcap, tmp[layer].softcapPower);
-	};
+	}
 	return next;
-};
+}
+
+function checkSoftcapLengths(layer) {
+	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && tmp[layer].softcaps.length !== tmp[layer].softcapPowers.length) {
+		console.error("There was an attempt to apply softcaps to reset gain in layer '" + layer + "', but that layer's softcaps and softcapPowers had differing lengths (" + tmp[layer].softcaps.length + " and " + tmp[layer].softcapPowers.length + ", respectively).");
+	}
+}
 
 function softcap(value, cap, power = 0.5) {
 	if (value.lte(cap)) return value;
 	return value.pow(power).mul(cap.pow(newDecimalOne().sub(power)));
-};
+}
 
 function inverseSoftcap(value, cap, power = 0.5) {
 	if (value.lte(cap)) return value;
 	return value.mul(cap.pow(new Decimal(power).sub(1))).pow(newDecimalOne().div(power));
-};
+}
 
 // Return true if the layer should be highlighted. By default checks for upgrades only.
 function shouldNotify(layer) {

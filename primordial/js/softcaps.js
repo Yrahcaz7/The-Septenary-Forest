@@ -46,11 +46,11 @@ addLayer("SC", (() => {
 	function registerActiveSoftcap(id) {
 		activeSoftcaps[id] = (activeSoftcaps[id] || 0) + 1;
 		player.SC.points = player.SC.points.add(1);
-	};
+	}
 	function resetActiveSoftcaps() {
 		activeSoftcaps = {};
 		player.SC.points = newDecimalZero();
-	};
+	}
 	return {
 		name: "Softcaps",
 		symbol: "SC",
@@ -66,38 +66,38 @@ addLayer("SC", (() => {
 			resetActiveSoftcaps();
 			if (player.points.gte(SOFTCAPS.points[0])) {
 				registerActiveSoftcap("points");
-			};
+			}
 			for (const layer of LAYERS_WITH_GAIN_SOFTCAPS) {
 				if (tmp[layer].deactivated) {
 					continue;
-				} else if (tmp[layer].softcaps.length && !tmp[layer].deactivated) {
+				} else if (tmp[layer].softcaps && !tmp[layer].deactivated) {
 					for (let index = 0; index < tmp[layer].softcaps.length; index++) {
 						if (player[layer].points.gte(tmp[layer].softcaps[index])) {
 							registerActiveSoftcap("ei");
-						};
-					};
+						}
+					}
 				} else if (player[layer].points.gte(tmp[layer].softcap)) {
 					registerActiveSoftcap(layer);
-				};
-			};
+				}
+			}
 			if (tmp.p.effect.gte(SOFTCAPS.p_eff[0]()) && !tmp.p.deactivated) {
 				registerActiveSoftcap("p_eff");
-			};
+			}
 			if (tmp.r.effect[0].gte(SOFTCAPS.r_eff1[0]()) && !tmp.r.deactivated) {
 				registerActiveSoftcap("r_eff1");
-			};
+			}
 			if (tmp.m.effect.gte(SOFTCAPS.m_eff[0]()) && !tmp.m.deactivated) {
 				registerActiveSoftcap("m_eff");
-			};
+			}
 			if (tmp.gi.effect.gte(SOFTCAPS.gi_eff[0]()) && !tmp.gi.deactivated) {
 				registerActiveSoftcap("gi_eff");
-			};
+			}
 			if (buyableEffect("r", 12).gte(SOFTCAPS.r_buyable_12[0]()) && !tmp.r.deactivated) {
 				registerActiveSoftcap("r_buyable_12");
-			};
+			}
 			if (buyableEffect("mo", 13).gte(SOFTCAPS.mo_buyable_13[0]()) && !tmp.mo.deactivated) {
 				registerActiveSoftcap("mo_buyable_13");
-			};
+			}
 		},
 		tabFormat: [
 			["display-text", () => {
@@ -107,13 +107,13 @@ addLayer("SC", (() => {
 					if (activeSoftcaps[layer] > 1) {
 						text += "<br><h2 class='layer-" + layer + "'>" + tmp[layer].name + " Gain Softcaps</h2><ul>";
 						for (let index = 0; index < activeSoftcaps[layer]; index++) {
-							text += "<li>" + (index + 1) + ". starts at " + format(tmp[layer].softcaps[index]) + ", gain to ^" + format(tmp[layer].softcapPowers[index]) + "</li>";
-						};
+							text += "<li>" + (index + 1) + ". starts at " + format(tmp[layer].softcaps[index]) + ", gain to ^" + format(tmp[layer].softcapPower) + "</li>";
+						}
 						text += "</ul>";
 					} else if (activeSoftcaps[layer]) {
 						text += "<br><h2 class='layer-" + layer + "'>" + tmp[layer].name + " Gain Softcap</h2><br>starts at " + format(tmp[layer].softcap) + ", gain to ^" + format(tmp[layer].softcapPower) + "<br>";
-					};
-				};
+					}
+				}
 				if (activeSoftcaps.p_eff) text += "<br><h2 class='layer-p'>Prayer Effect Softcap</h2><br>starts at " + format(SOFTCAPS.p_eff[0]()) + ", effect to ^" + format(SOFTCAPS.p_eff[1]()) + "<br>";
 				if (activeSoftcaps.r_eff1) text += "<br><h2 class='layer-r'>Relic's First Effect Softcap</h2><br>starts at " + format(SOFTCAPS.r_eff1[0]()) + ", effect to ^" + format(SOFTCAPS.r_eff1[1]) + "<br>";
 				if (activeSoftcaps.m_eff) text += "<br><h2 class='layer-m'>Molecule Effect Softcap</h2><br>starts at " + format(SOFTCAPS.m_eff[0]()) + ", effect to ^" + format(SOFTCAPS.m_eff[1]()) + "<br>";

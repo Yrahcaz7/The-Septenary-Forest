@@ -23,8 +23,10 @@ A comprehensive list of the additional features in The Septenary Forest that are
 ## [Layer Features](layer-features.md)
 
 - `softcaps`, `softcapPowers`: **OVERRIDE**. These are just like `softcap` and `softcapPower`, except they are arrays of values, allowing for multiple softcaps instead of just one.
-    If either of these are missing or is an empty array, `softcap` and `softcapPower` are used instead.
+    (If `softcaps` is present but `softcapPowers` is not, the value of `softcapPower` is used for each softcap.)
+    If both of these are not present, `softcap` and `softcapPower` are used instead.
     Both can also be functions that return an array, rather than an array itself.
+    **Both arrays must be the same length.**
 
 - `onPrestigeIsAfterGain`: **optional**. A boolean indicating whether this layer's `onPrestige()` function triggers after prestige resource gain but before resetting anything.
     (This also means that any relevant milestones and achievements will be updated to reflect the gain.)

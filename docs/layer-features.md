@@ -160,8 +160,10 @@ All of these are optional.
     The default for `softcapPower` is always `0.5`.
 
 > - `softcaps`, `softcapPowers` (additional features): **OVERRIDE**. These are just like `softcap` and `softcapPower`, except they are arrays of values, allowing for multiple softcaps instead of just one.
->     If either of these are missing or is an empty array, `softcap` and `softcapPower` are used instead.
+>     (If `softcaps` is present but `softcapPowers` is not, the value of `softcapPower` is used for each softcap.)
+>     If both of these are not present, `softcap` and `softcapPower` are used instead.
 >     Both can also be functions that return an array, rather than an array itself.
+>     **Both arrays must be the same length.**
 
 ## Other prestige-related features
 

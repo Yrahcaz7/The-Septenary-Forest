@@ -19,7 +19,7 @@ addLayer("A", {
 	effectDescription() {
 		if (getBuyableAmount("pl", 22).gte(3)) {
 			return "which multiplies your chaos gain by <h2 class='layer-A'>" + format(tmp.A.effect) + "</h2>x";
-		};
+		}
 		let text = ["<br>which multiplies your point ", "", "", ""];
 		if (hasUpgrade("ds", 21)) {
 			if (hasUpgrade("ds", 24)) {
@@ -27,15 +27,15 @@ addLayer("A", {
 			} else {
 				text[0] += "gain by <h2 class='layer-A'>" + format(player.A.points.div(10).add(1)) + "</h2>x";
 				text[1] += "essence gain by <h2 class='layer-A'>" + format(player.A.points.div(5)) + "</h2>x";
-			};
+			}
 			if (hasUpgrade("ds", 23)) {
 				if (!hasUpgrade("ds", 24) && !hasUpgrade("p", 31)) text[2] += "core and quark gain by <h2 class='layer-A'>" + format(player.A.points.pow(2).div(100)) + "</h2>x";
 				else if (hasUpgrade("ds", 24) && !hasUpgrade("p", 31)) text[1] += "core and quark gain by <h2 class='layer-A'>" + format(player.A.points.pow(2).div(100)) + "</h2>x";
 				else if (hasUpgrade("ds", 24) && hasUpgrade("p", 31)) text[1] += "core, prayer, and quark gain by <h2 class='layer-A'>" + format(player.A.points.pow(2).div(100)) + "</h2>x";
-			};
+			}
 		} else {
 			text[0] += "gain by <h2 class='layer-A'>" + format(player.A.points.div(10).add(1)) + "</h2>x";
-		};
+		}
 		if (hasUpgrade("a", 51)) text[3] += "subatomic particle gain by <h2 class='layer-A'>" + format(player.A.points.pow(1.25)) + "</h2>x";
 		if (options.nerdMode) {
 			if (hasUpgrade("ds", 21)) {
@@ -44,14 +44,14 @@ addLayer("A", {
 				} else {
 					text[0] += " (formula: x/10+1)";
 					text[1] += " (formula: x/5)";
-				};
+				}
 				if (hasUpgrade("ds", 23) && !hasUpgrade("ds", 24) && !hasUpgrade("p", 31)) text[2] += " (formula: (x^2)/100)";
 				if (hasUpgrade("ds", 23) && hasUpgrade("ds", 24)) text[1] += " (formula: (x^2)/100)";
 			} else {
 				text[0] += " (formula: x/10+1)";
-			};
+			}
 			if (hasUpgrade("a", 51)) text[3] += " (formula: x^1.25)";
-		};
+		}
 		let finalText = text[0];
 		if (text[1]) finalText += "<br>and also multiplies " + text[1];
 		if (text[2]) finalText += "<br>additionally, also multiplies " + text[2];
@@ -214,11 +214,11 @@ addLayer("A", {
 				requirement: 1e100,
 			},
 			64: {
-				name: "The Advent of the End",
+				name: "World-Destroying Hex",
 				requirement: "1e1000",
 			},
 			65: {
-				name: "Nihilism: Nothing is There",
+				name: "Cursed Nothingness",
 				requirement: "1e10000",
 			},
 			66: {
@@ -564,18 +564,18 @@ addLayer("A", {
 				if (layer) obj[key].done = doneLayer.bind(null, layer, requirement);
 				else obj[key].done = done.bind(null, requirement);
 				obj[key].tooltip = "obtain " + simpleFormatWhole(requirement) + " " + (requirement === 1 ? currencyNames[layerIndex] : (layer ? layers[layer].resource : "points")) + ".";
-			};
+			}
 			if (key != 11) {
 				const columnId = (+key) % 10;
 				if (columnId === 1) obj[key].unlocked = hasAchievement.bind(null, "A", +key);
 				else if (columnId <= 5) obj[key].unlocked = hasAchievement.bind(null, "A", (+key) - 1);
-			};
+			}
 			if (+key < 150) {
 				obj[key].image = image.bind(null, +key);
 				if (+key >= 140) obj[key].style = {"background-position": "-2px -2px", "background-size": "94px", "background-repeat": "no-repeat"};
-			};
+			}
 			obj[key].popupColor = (layer ? layers[layer].color : "#DFDFDF");
-		};
+		}
 		return obj;
 	})(),
 });

@@ -5363,7 +5363,7 @@ addLayer("ei", {
 		return gain;
 	},
 	softcaps: [new Decimal(25_000_000), new Decimal(50_000_000), new Decimal(100_000_000)],
-	softcapPowers() {
+	softcapPower() {
 		let power = 0.1;
 		if (getBuyableAmount("pl", 22).gte(10)) {
 			power = 0.41;
@@ -5373,8 +5373,8 @@ addLayer("ei", {
 			power = 0.3;
 		} else if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
 			power = 0.2;
-		};
-		return Array.from({length: this.softcaps.length}).map(() => power);
+		}
+		return power;
 	},
 	autoPrestige() { return (hasMilestone("w", 3) || hasUpgrade("pl", 64)) && (!hasMilestone("cl", 0) || player.ei.auto_prestige) },
 	hotkeys: [{key: "E", description: "Shift-E: Reset for evil influence", onPress() { if (canReset(this.layer)) doReset(this.layer) }}],
@@ -5790,7 +5790,7 @@ addLayer("ei", {
 				player.ei.upgrades = [];
 				player.ei.power = newDecimalZero();
 			},
-			rewardDescription: "exponentiate evil power<br>gain by ^1.075",
+			rewardDescription: "Exponentiate evil power<br>gain by ^1.075",
 			rewardEffect: 1.075,
 			doReset: true,
 			noAutoExit: true,
@@ -5804,7 +5804,7 @@ addLayer("ei", {
 				player.ei.upgrades = [];
 				player.ei.power = newDecimalZero();
 			},
-			rewardDescription() { return "evil influence resets nothing, all <b" + getColorClass(this, REF, "s") + "Devotion</b> autobuyers can bulk<br>buy 5x, and exponentiate evil<br>power gain by ^1.075" },
+			rewardDescription() { return "Evil influence resets nothing, all <b" + getColorClass(this, REF, "s") + "Devotion</b> autobuyers can bulk<br>buy 5x, and exponentiate evil<br>power gain by ^1.075" },
 			rewardEffect: 1.075,
 			doReset: true,
 			noAutoExit: true,
@@ -5823,7 +5823,7 @@ addLayer("ei", {
 				player.r.total = newDecimalZero();
 			},
 			rewardDescription() {
-				let text = "unlock Wars";
+				let text = "Unlock Wars";
 				if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
 					text += " and exponentiate <b" + getColorClass(this, REF, "s") + "Glow</b> gain by ^1.1";
 				};
@@ -5846,7 +5846,7 @@ addLayer("ei", {
 				player.r.best = newDecimalZero();
 				player.r.total = newDecimalZero();
 			},
-			rewardDescription: "multiply evil influence<br>gain by 1.75x",
+			rewardDescription: "Multiply evil influence<br>gain by 1.75x",
 			rewardEffect: 1.75,
 			countsAs: [11, 12, 21],
 			noAutoExit: true,
