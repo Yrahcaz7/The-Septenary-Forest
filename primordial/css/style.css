@@ -9,6 +9,11 @@
 	background-color: #000000;
 }
 
+/* Infoboxes (stories) */
+.story-text {
+	background-color: #00000040;
+}
+
 /* Achievements */
 .layer-A {
 	color: #A5BCC2;

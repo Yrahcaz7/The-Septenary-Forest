@@ -6745,6 +6745,7 @@ addLayer("ch", {
 		best: newDecimalZero(),
 		total: newDecimalZero(),
 		deciphering: true,
+		prominentKeywords: true,
 	}},
 	color: "#FFFFFF",
 	nodeStyle() {
@@ -6831,7 +6832,7 @@ addLayer("ch", {
 	]},
 	effectDescription() { return 'which multiplies essence gain by <h2 class="layer-ch">' + format(tmp.ch.effect[0]) + '</h2>x, multiplies war gain by <h2 class="layer-ch">' + format(tmp.ch.effect[1]) + '</h2>x, and multiplies protein gain by <h2 class="layer-ch">' + format(tmp.ch.effect[2]) + "</h2>x" },
 	doReset(resettingLayer) {
-		let keep = ["deciphering"];
+		let keep = ["deciphering", "prominentKeywords"];
 		keep = keep.concat(getKeepFromPlanets(resettingLayer));
 		if (layers[resettingLayer].row > this.row) layerDataReset("ch", keep);
 	},

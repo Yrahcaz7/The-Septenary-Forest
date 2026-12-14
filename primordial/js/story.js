@@ -586,7 +586,7 @@ const story = [
 	It was as if the green light was the embodiment of thought.
 	As the Being went about creating more and more green lights, something stirred within its subconscious.
 	A piece of knowledge wormed its way into the Being's mind: this green light was called Essence.
-	Suddenly, the Being had a strange sense of déjà vu.
+	Suddenly, the Being had a strange sense of d\u{00E9}j\u{00E0} vu.
 `, `
 	It seemed as if all of this had happened before.
 	The Being instinctively knew what to do next.
@@ -886,14 +886,14 @@ const story = [
 	Since when could it think?
 	The entity observed its surroundings, but found only endless void.
 	Undeterred, the entity observed itself next.
-	Inside it was an amalgamation of shells, remnants of a soul's identities.
+	Inside its hollow membrane was a tiny golden core and a plethora of ethereal shells, remnants of a soul's identities.
 	However, the shells were gradually fading.
 	Without a soul to support them, the shells were completely hollow.
 	The entity felt that once all of the shells dissolved, its thoughts would be no more.
 	Unwilling to lose its sapience, the entity tried to hold the shells together.
 	However, it only slowed the decay.
 	Thinking fast, a peculiar idea hit the entity.
-	If it tried to fuse itself to all of the shells at once, maybe the shells would combine into something stable?
+	If it tried to overlap its core with all of the shells at once, maybe the shells would combine into something stable?
 	The entity couldn't think of a better plan, so it quickly expanded itself, its core overlapping all of the shells at once.
 	The entity felt like it was being ripped apart, but it tried to hold on as the shells gradually collapsed in on themselves...
 	...and everything converged into a single point, creating a new soul.
@@ -956,17 +956,17 @@ const STORY_KEYWORDS = [
 	["despair", "balance", "equilibrium"],
 	["fate", "life", "vortex"],
 	["metallic", "model", "circuit", "repair"],
-	["déjà vu", "instinct", "reality"],
-	["stories"],
-	["real"],
-	["fuse"],
-	["shell"],
+	["d\u{00E9}j\u{00E0} vu", "instinct", "reality"],
+	["summon", "stories"],
+	["flow", "real"],
+	["world", "fuse"],
+	["overlap", "shell"],
 ];
 
 for (let index = 0; index < NORMAL_STORY_LENGTH; index++) {
 	if (story[index][0].startsWith("\n\t")) story[index][0] = story[index][0].slice(2);
 	story[index] = story[index].map(value => value.replace(/\n\t/g, "<br><br>").trim());
-};
+}
 
 story[0][0] = "...<br>" + story[0][0].replace(/<br><br>/g, "<br>...<br>");
 story[12][0] = "...<br>" + story[12][0].replace(/<br><br>/g, "<br>...<br>");
@@ -976,9 +976,9 @@ function storyLengthUpTo(num) {
 	let length = 0;
 	for (let index = 0; index < NORMAL_STORY_LENGTH && index <= num; index++) {
 		length += story[index].length;
-	};
+	}
 	return length;
-};
+}
 
 function getDecipheredKeywords() {
 	let keywords = [];
@@ -988,15 +988,15 @@ function getDecipheredKeywords() {
 		length += story[index].length;
 		if (chaos >= length) {
 			keywords.push(...STORY_KEYWORDS[index]);
-		};
-	};
+		}
+	}
 	if (getBuyableAmount("pl", 21).gte(3)) {
 		for (let index = NORMAL_STORY_LENGTH; index < story.length; index++) {
 			keywords.push(...STORY_KEYWORDS[index]);
-		};
-	};
+		}
+	}
 	return keywords;
-};
+}
 
 function storySegmentIsFullyDeciphered(num) {
 	if (!player.ch.deciphering) return false;
@@ -1009,30 +1009,42 @@ function storySegmentIsFullyDeciphered(num) {
 			for (const str of story[num]) {
 				if (STORY_FILTERS[index].test(str)) {
 					return false;
-				};
-			};
-		};
-	};
+				}
+			}
+		}
+	}
 	return true;
-};
+}
 
 const STORY_FILTERS = STORY_KEYWORDS.map(arr => RegExp(arr.join("|"), "gi"));
 
+function storySegmentIsComplete(num) {
+	if (num < NORMAL_STORY_LENGTH) {
+		return player.ch.best.toNumber() >= storyLengthUpTo(num) || isAssimilated("ch");
+	}
+	const boxID = "story" + num;
+	return tmp.ch.infoboxes[boxID].unlocked;
+}
+
+function alterKeywordsFromSegment(string, segmentNum) {
+	if (storySegmentIsComplete(segmentNum) && player.ch.deciphering && !inGlitchedAssimilationSearch()) {
+		if (player.ch.prominentKeywords) {
+			return string.replace(STORY_FILTERS[segmentNum], match => `<b>${match}</b>`);
+		}
+		return string;
+	}
+	return string.replace(STORY_FILTERS[segmentNum], match => randomStr(match.length));
+}
+
 function filterStory(string, extraFilterIndex = -1) {
-	if (isAssimilated("ch") && player.ch.deciphering) return string;
-	const chaos = player.ch.best.toNumber();
-	let length = 0;
 	for (let index = 0; index < NORMAL_STORY_LENGTH; index++) {
-		length += story[index].length;
-		if (chaos < length || !player.ch.deciphering) {
-			string = string.replace(STORY_FILTERS[index], match => randomStr(match.length));
-		};
-	};
+		string = alterKeywordsFromSegment(string, index);
+	}
 	if (extraFilterIndex >= 0) {
-		string = string.replace(STORY_FILTERS[extraFilterIndex], match => randomStr(match.length));
-	};
+		string = alterKeywordsFromSegment(string, extraFilterIndex);
+	}
 	return string;
-};
+}
 
 const CHECK_MARK_HTML = " [<span style='display: inline-block; margin-top: -1em; height: 0'>&check;</span>]";
 
@@ -1044,12 +1056,12 @@ function getChaosInfoBoxes() {
 			infoBoxes[boxID] = {
 				title() {
 					let text = "";
-					if (player.ch.best.toNumber() >= storyLengthUpTo(row) || isAssimilated("ch")) {
+					if (storySegmentIsComplete(row)) {
 						text += STORY_TITLES[row];
 						if (storySegmentIsFullyDeciphered(row)) text += CHECK_MARK_HTML;
 					} else {
 						text += STORY_TITLES[row].replace(/[A-Za-z]/g, () => randomStr(1));
-					};
+					}
 					return text;
 				},
 				body() {
@@ -1057,7 +1069,7 @@ function getChaosInfoBoxes() {
 					const chaos = (isAssimilated("ch") ? Infinity : player.ch.best.toNumber());
 					for (let index = 0; index < story[row].length && index < chaos - storyLengthUpTo(row - 1); index++) {
 						text += story[row][index];
-					};
+					}
 					return filterStory(text);
 				},
 				unlocked() { return player.ch.best.toNumber() > storyLengthUpTo(row - 1) || isAssimilated("ch") },
@@ -1074,17 +1086,17 @@ function getChaosInfoBoxes() {
 				body() { return filterStory(run(story[row]).trim().replace(/\n\t/g, "<br><br>"), row) },
 				unlocked() { return getBuyableAmount("pl", 21).gte(row - NORMAL_STORY_LENGTH + 1) },
 			};
-		};
+		}
 		if (STORY_COLORS[row] && STORY_COLORS[row].length > 0) {
 			infoBoxes[boxID].style = {"border-color": STORY_COLORS[row][0]};
 			infoBoxes[boxID].titleStyle = {"background-color": STORY_COLORS[row][0]};
 			infoBoxes[boxID].bodyStyle = {"margin-bottom": 0, "border-image-source": "linear-gradient(" + STORY_COLORS[row].join(", ") + ")", "border-image-slice": 4};
 		} else {
 			infoBoxes[boxID].bodyStyle = {"margin-bottom": 0};
-		};
-	};
+		}
+	}
 	return infoBoxes;
-};
+}
 
 function nextStorySegmentFinishesAt() {
 	if (isAssimilated("ch")) return Infinity;
@@ -1092,27 +1104,27 @@ function nextStorySegmentFinishesAt() {
 	let length = 0;
 	for (let index = 0; index < NORMAL_STORY_LENGTH && chaos >= length; index++) {
 		length += story[index].length;
-	};
+	}
 	if (chaos >= length) return Infinity;
 	return length;
-};
+}
 
 function getNextStoryAtDisplay() {
 	if (getBuyableAmount("pl", 21).gte(2)) {
 		return "<br><br>Next story discovery is at " + formatWhole(getBuyableAmount("pl", 21).add(1)) + " <b" + getColorClass({layer: "ch"}, REF, "pl", true) + "Correction Type 16-A-TT-S-K</b>.";
-	};
+	}
 	if (isAssimilated("ch")) {
 		return "<br><br>All the story has been discoverververver" + randomChar() + "erverve" + randomChar() + "verv" + randomChar() + "rv" + randomChar() + "r" + randomStr(3) + "v" + randomStr(6) + "e" + randomStr(6);
-	};
+	}
 	let text = "";
 	if (player.ch.best.gt(0)) text += "<br><br>";
 	if (player.ch.best.toNumber() < storyLengthUpTo(Infinity)) {
 		text += "Next story discovery is at " + formatWhole(player.ch.best.add(1)) + " chaos.<br><br>Next story segment finishes at " + nextStorySegmentFinishesAt() + " chaos.";
 	} else {
 		text += "All the story has been discovered... right? There's nothing more to see here.";
-	};
+	}
 	return text;
-};
+}
 
 function getKeywordDisplay() {
 	let keywords = getDecipheredKeywords();
@@ -1126,4 +1138,4 @@ function getKeywordDisplay() {
 	else if (next == Infinity) text += "You have deciphered all the keywords that currently exist.";
 	else text += "More keywords will be deciphered at " + formatWhole(next) + " chaos.";
 	return text;
-};
+}
