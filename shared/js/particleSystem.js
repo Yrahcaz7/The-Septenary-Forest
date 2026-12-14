@@ -4,32 +4,32 @@ let mouseX = 0;
 let mouseY = 0;
 
 function makeParticles(data, amount = 1, type = "normal") {
-	for (let i = 0; i < amount; i++) {
+	for (let index = 0; index < amount; index++) {
 		const particle = newParticles[type]();
 		for (thing in data) {
 			if (thing == "onClick" || thing == "onMouseEnter" || thing == "onMouseLeave" || thing == "update") {
 				particle[thing] = data[thing]; // Functions that should be copied over
 			} else {
-				particle[thing] = run(data[thing], data, i);
-			};
-		};
+				particle[thing] = run(data[thing], data, index);
+			}
+		}
 		if (data.dir === undefined) particle.dir = particle.angle;
-		particle.dir = particle.dir + (particle.spread * (i - amount / 2 + 0.5));
+		particle.dir = particle.dir + (particle.spread * (index - amount / 2 + 0.5));
 		if (particle.offset) {
 			particle.x += particle.offset * sin(particle.dir);
 			particle.y += particle.offset * cos(particle.dir) * -1;
-		};
+		}
 		particle.xVel = particle.speed * sin(particle.dir);
 		particle.yVel = particle.speed * cos(particle.dir) * -1;
 		particle.fadeInTimer = particle.fadeInTime;
 		particles[particle.id] = particle;
-	};
-};
+	}
+}
 
 // Makes a particle at a random location that stays still until it despawns
 function makeShinies(data, amount = 1) {
 	makeParticles(data, amount, "shiny");
-};
+}
 
 function updateParticles(diff) {
 	for (const p in particles) {
@@ -46,21 +46,21 @@ function updateParticles(diff) {
 			particle.speed = Math.sqrt(Math.pow(particle.xVel, 2) + Math.pow(particle.yVel, 2));
 			particle.dir = atan(-particle.xVel / particle.yVel);
 			particle.yVel += particle.gravity;
-		};
-	};
-};
+		}
+	}
+}
 
 function setDir(particle, dir) {
 	particle.dir = dir;
 	particle.xVel = particle.speed * sin(particle.dir);
 	particle.yVel = particle.speed * cos(particle.dir) * -1;
-};
+}
 
 function setSpeed(particle, speed) {
 	particle.speed = speed;
 	particle.xVel = particle.speed * sin(particle.dir);
 	particle.yVel = particle.speed * cos(particle.dir) * -1;
-};
+}
 
 const newParticles = {
 	normal() {
@@ -114,23 +114,23 @@ const newParticles = {
 function updateMouse(event) {
 	mouseX = event.clientX;
 	mouseY = event.clientY;
-};
+}
 
 function getOpacity(particle) {
 	if (particle.time < particle.fadeOutTime && particle.fadeOutTime) {
 		return particle.time / particle.fadeOutTime * particle.maxOpacity;
-	};
+	}
 	if (particle.fadeInTimer > 0) {
 		return (1 - particle.fadeInTimer / particle.fadeInTime) * particle.maxOpacity;
-	};
+	}
 	return particle.maxOpacity;
-};
+}
 
 function getParticleImage(particle, mainPage = true) {
 	if (particle.image !== undefined) return particle.image;
 	if (mainPage) return "shared/images/particle.png";
 	return "../shared/images/particle.png";
-};
+}
 
 function constructParticleStyle(particle, mainPage = true) {
 	const style = {
@@ -148,17 +148,17 @@ function constructParticleStyle(particle, mainPage = true) {
 		style["-webkit-mask-box-image-source"] = "url(" + getParticleImage(particle, mainPage) + ")";
 	} else {
 		style["background-image"] = "url(" + getParticleImage(particle, mainPage) + ")";
-	};
+	}
 	return style;
-};
+}
 
 function clearParticles(check = true) {
 	for (const p in particles) {
 		if (run(check, particles[p], particles[p])) {
 			delete particles[p];
-		};
-	};
-};
+		}
+	}
+}
 
 // Trig with degrees
 function sin(x) { return Math.sin(x * Math.PI / 180) };

@@ -1,18 +1,18 @@
 let app;
 
 /**
- * Removes newlines and tabs from a string to allow formatting templates
- * @param {string} str 
+ * Removes newlines and tabs from a string to allow formatting templates.
+ * @param {string} str
  */
 function template(str) {
 	return str.replace(/[\n\t]/g, "");
-};
+}
 
 function getCurrentlyText() {
 	if (typeof currentlyText === "function") return currentlyText();
 	if (typeof currentlyText === "string") return currentlyText;
 	return "Currently: ";
-};
+}
 
 function loadVue(mainPage = false) {
 	app = Vue.createApp({
@@ -185,7 +185,7 @@ function loadVue(mainPage = false) {
 		props: ['layer', 'data'],
 		template: template(/*html*/`<img class="instant" :src="data" :alt="data">`),
 	});
-		
+
 	// data = an array of components to be displayed in a row
 	addNormalComponent('row', {
 		props: ['layer', 'data'],
@@ -753,7 +753,7 @@ function loadVue(mainPage = false) {
 				this.interval = setInterval((function() {
 					if (this.time >= 5 && gridRun(this.layer, 'getCanClick', player[this.layer].grid[this.data], this.data)) {
 						gridRun(this.layer, 'onHold', player[this.layer].grid[this.data], this.data);
-					};
+					}
 					this.time++;
 				}).bind(this), 50);
 			},
@@ -866,7 +866,7 @@ function loadVue(mainPage = false) {
 					if (tmp[this.layer].achievements[this.data].doneTooltip) return tmp[this.layer].achievements[this.data].doneTooltip;
 					if (tmp[this.layer].achievements[this.data].tooltip) return tmp[this.layer].achievements[this.data].tooltip;
 					return "You did it!";
-				};
+				}
 				if (tmp[this.layer].achievements[this.data].goalTooltip) return tmp[this.layer].achievements[this.data].goalTooltip;
 				if (tmp[this.layer].achievements[this.data].tooltip) return tmp[this.layer].achievements[this.data].tooltip;
 				return "LOCKED";
@@ -1110,23 +1110,23 @@ function loadVue(mainPage = false) {
 			tooltipText() {
 				if (typeof overrideTooltip === 'function' && overrideTooltip(this.layer)) {
 					return overrideTooltip(this.layer);
-				};
+				}
 				if (tmp[this.layer].tooltip === "") {
 					return false;
-				};
+				}
 				if (tmp[this.layer].isLayer) {
 					if (player[this.layer].unlocked) {
 						if (tmp[this.layer].tooltip) return tmp[this.layer].tooltip;
 						return formatWhole(player[this.layer].points) + ' ' + tmp[this.layer].resource;
-					};
+					}
 					if (tmp[this.layer].tooltipLocked) return tmp[this.layer].tooltipLocked;
 					if (tmp[this.layer].deactivated) return (tmp[this.layer].name || tmp[this.layer].resource) + ' is deactivated';
 					return 'Reach ' + formatWhole(tmp[this.layer].requires) + ' ' + tmp[this.layer].baseResource + ' to unlock (You have ' + formatWhole(tmp[this.layer].baseAmount) + ' ' + tmp[this.layer].baseResource + ')';
-				};
+				}
 				if (tmp[this.layer].canClick) {
 					if (tmp[this.layer].tooltip) return tmp[this.layer].tooltip;
 					return 'I am a button!';
-				};
+				}
 				if (tmp[this.layer].tooltipLocked) return tmp[this.layer].tooltipLocked;
 				return 'I am a button!';
 			},
@@ -1142,7 +1142,7 @@ function loadVue(mainPage = false) {
 					else showTab(this.layer, this.prev);
 				} else {
 					run(layers[this.layer].onClick, layers[this.layer]);
-				};
+				}
 			},
 		},
 		template: template(/*html*/`<button v-if="nodeShown(layer)" :id="layer + (isAlias ? '-alias' : '')" @click="onClick" :class="{
@@ -1235,7 +1235,7 @@ function loadVue(mainPage = false) {
 					if (tmp.other.oompsMag < 0) return format(tmp.other.oomps) + " OOM^OOMs/sec";
 					if (tmp.other.oompsMag > 1) return format(tmp.other.oomps) + " OOM^" + tmp.other.oompsMag + "s/sec";
 					return format(tmp.other.oomps) + " OOMs/sec";
-				};
+				}
 				if (typeof getPointGen === 'function') return format(getPointGen()) + "/sec";
 				return "0/sec";
 			},
@@ -1321,7 +1321,7 @@ function loadVue(mainPage = false) {
 					item.onClick(item.opt);
 				} else if (item.onClick instanceof Function) {
 					item.onClick();
-				};
+				}
 			},
 		},
 		template: template(/*html*/`<table><tbody>
@@ -1371,9 +1371,9 @@ function loadVue(mainPage = false) {
 	if (typeof customComponents === "object" && isPlainObject(customComponents)) {
 		for (const name in customComponents) {
 			app.component(name, customComponents[name]);
-		};
-	};
+		}
+	}
 
 	// mount the vue app
 	app.mount(document.body);
-};
+}

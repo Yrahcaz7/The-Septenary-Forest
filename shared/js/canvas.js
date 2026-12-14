@@ -7,7 +7,7 @@ function retrieveCanvasData() {
 	canvas = treeCanv;
 	ctx = canvas.getContext("2d");
 	return true;
-};
+}
 
 function resizeCanvas() {
 	if (!retrieveCanvasData()) return;
@@ -16,7 +16,7 @@ function resizeCanvas() {
 	canvas.width = innerWidth;
 	canvas.height = innerHeight;
 	drawTree();
-};
+}
 
 addEventListener("resize", resizeCanvas);
 
@@ -33,31 +33,32 @@ function drawTree() {
 					queuedBranches[Array.isArray(data) ? (data[1] === 1 || data[1] === 2 || data[1] === 3 ? data[1] - 1 : 3) : 0].push([layer, data]);
 				} else {
 					drawTreeBranch(layer, tmp[layer].branches[branch]);
-				};
-			};
-		};
+				}
+			}
+		}
 		drawComponentBranches(layer, tmp[layer].upgrades, "upgrade-");
 		drawComponentBranches(layer, tmp[layer].buyables, "buyable-");
 		drawComponentBranches(layer, tmp[layer].clickables, "clickable-");
-	};
+	}
 	for (let priority = 0; priority < queuedBranches.length; priority++) {
 		for (let index = 0; index < queuedBranches[priority].length; index++) {
 			drawTreeBranch(...queuedBranches[priority][index]);
-		};
-	};
-};
+		}
+	}
+}
 
 function drawComponentBranches(layer, data, prefix) {
 	for (const id in data) {
 		if (data[id].branches) {
 			for (const branch in data[id].branches) {
 				drawTreeBranch(id, data[id].branches[branch], prefix + layer + "-");
-			};
-		};
-	};
-};
+			}
+		}
+	}
+}
 
-function drawTreeBranch(num1, data, prefix) { // taken from Antimatter Dimensions and adjusted slightly
+// Draw a classic tree branch on the canvas. (Based on code from Antimatter Dimensions.)
+function drawTreeBranch(num1, data, prefix) {
 	let num2 = data;
 	let colorID = 1;
 	let width = 15;
@@ -65,17 +66,17 @@ function drawTreeBranch(num1, data, prefix) { // taken from Antimatter Dimension
 		num2 = data[0];
 		colorID = data[1];
 		width = data[2] || width;
-	};
+	}
 	if (typeof colorID === "number") {
 		colorID = themeColors[getThemeName()][colorID];
-	};
+	}
 	if (prefix) {
 		num1 = prefix + num1;
 		num2 = prefix + num2;
-	};
+	}
 	if (!document.getElementById(num1) || !document.getElementById(num2)) {
 		return;
-	};
+	}
 	const start = document.getElementById(num1).getBoundingClientRect();
 	const end = document.getElementById(num2).getBoundingClientRect();
 	const x1 = start.left + (start.width / 2) + document.body.scrollLeft;
@@ -88,17 +89,19 @@ function drawTreeBranch(num1, data, prefix) { // taken from Antimatter Dimension
 	ctx.moveTo(x1, y1);
 	ctx.lineTo(x2, y2);
 	ctx.stroke();
-};
+}
 
 function updateHTMLBranchStyles(branches, prefix) {
-	if (!branches) return;
+	if (!branches) {
+		return;
+	}
 	for (const elt of branches) {
 		const style = getSpecialHTMLBranchStyles(elt.dataset.id, elt.dataset.data, prefix);
 		for (const key in style) {
 			elt.style.setProperty(key, style[key]);
-		};
-	};
-};
+		}
+	}
+}
 
 function getNormalHTMLBranchStyles(data) {
 	let colorID = 1;
@@ -106,17 +109,17 @@ function getNormalHTMLBranchStyles(data) {
 	if (Array.isArray(data)) {
 		colorID = data[1];
 		width = data[2] || width;
-	};
+	}
 	if (typeof colorID === "number") {
 		colorID = themeColors[getThemeName()][colorID];
-	};
+	}
 	return {
 		left: (0 - width / 2) + "px",
 		width: width + "px",
 		background: colorID,
 		"transform-origin": (width / 2) + "px 0px",
 	};
-};
+}
 
 function getSpecialHTMLBranchStyles(id, data, prefix = "") {
 	const start = document.getElementById(prefix + id).getBoundingClientRect();
@@ -129,4 +132,4 @@ function getSpecialHTMLBranchStyles(id, data, prefix = "") {
 		height: Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2) + "px",
 		"transform": "rotate(" + (Math.atan2(y2 - y1, x2 - x1) - Math.PI / 2) + "rad)",
 	};
-};
+}

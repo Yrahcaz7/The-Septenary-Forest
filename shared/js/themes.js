@@ -30,11 +30,11 @@ function changeTheme() {
 	document.body.style.setProperty("--color", colors.color);
 	document.body.style.setProperty("--points", colors.points);
 	document.body.style.setProperty("--locked", colors.locked);
-};
+}
 
 function getThemeName() {
 	return options.theme || "default";
-};
+}
 
 function switchTheme() {
 	const index = themeNames.indexOf(options.theme);
@@ -42,7 +42,7 @@ function switchTheme() {
 		options.theme = themeNames[0];
 	} else {
 		options.theme = themeNames[index + 1];
-	};
+	}
 	changeTheme();
 	resizeCanvas();
-};
+}

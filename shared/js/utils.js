@@ -6,19 +6,19 @@ function respecBuyables(layer, ...args) {
 	run(layers[layer].buyables.respec, layers[layer].buyables, ...args);
 	updateBuyableTemp(layer);
 	document.activeElement.blur();
-};
+}
 
 function canAffordUpgrade(layer, id) {
 	const upg = tmp[layer].upgrades[id];
 	if (tmp[layer].deactivated || upg.canAfford === false) return false;
 	if (upg.cost !== undefined) return canAffordPurchase(layer, upg, upg.cost);
 	return true;
-};
+}
 
 function canBuyBuyable(layer, id) {
 	const b = temp[layer].buyables[id];
 	return !tmp[layer].deactivated && b.unlocked && run(b.canAfford, b) && player[layer].buyables[id].lt(b.purchaseLimit);
-};
+}
 
 function canAffordPurchase(layer, thing, cost) {
 	if (thing.currencyInternalName) {
@@ -29,15 +29,15 @@ function canAffordPurchase(layer, thing, cost) {
 			return player[thing.currencyLayer][name].gte(cost);
 		} else {
 			return player[name].gte(cost);
-		};
+		}
 	} else {
 		return player[layer].points.gte(cost);
-	};
-};
+	}
+}
 
 function buyUpgrade(layer, id) {
 	buyUpg(layer, id);
-};
+}
 
 function buyUpg(layer, id) {
 	if (!tmp[layer].upgrades || !tmp[layer].upgrades[id]) return;
@@ -64,38 +64,38 @@ function buyUpg(layer, id) {
 		} else {
 			if (player[layer].points.lt(cost)) return;
 			player[layer].points = player[layer].points.sub(cost);
-		};
-	};
+		}
+	}
 	player[layer].upgrades.push(id);
 	if (upg.onPurchase !== undefined) {
 		run(upg.onPurchase, upg);
-	};
+	}
 	updateUpgradeTemp(layer);
 	needCanvasUpdate = true;
-};
+}
 
 function buyMaxBuyable(layer, id) {
 	if ((!player[layer].unlocked && tmp[layer].buyables.needLayerUnlocked !== false) || tmp[layer].deactivated || !tmp[layer].buyables[id].unlocked || !tmp[layer].buyables[id].canBuy || !layers[layer].buyables[id].buyMax) return;
 	run(layers[layer].buyables[id].buyMax, layers[layer].buyables[id]);
 	updateBuyableTemp(layer);
-};
+}
 
 function buyBuyable(layer, id) {
 	if ((!player[layer].unlocked && tmp[layer].buyables.needLayerUnlocked !== false) || tmp[layer].deactivated || !tmp[layer].buyables[id].unlocked || !tmp[layer].buyables[id].canBuy) return;
 	run(layers[layer].buyables[id].buy, layers[layer].buyables[id]);
 	updateBuyableTemp(layer);
-};
+}
 
 function clickClickable(layer, id) {
 	if ((!player[layer].unlocked && tmp[layer].clickables.needLayerUnlocked !== false) || tmp[layer].deactivated || !tmp[layer].clickables[id].unlocked || !tmp[layer].clickables[id].canClick) return;
 	run(layers[layer].clickables[id].onClick, layers[layer].clickables[id]);
 	updateClickableTemp(layer);
-};
+}
 
 function clickGrid(layer, id) {
 	if ((!player[layer].unlocked && tmp[layer].grid.needLayerUnlocked !== false) || tmp[layer].deactivated || !run(layers[layer].grid.getUnlocked, layers[layer].grid, id) || !gridRun(layer, 'getCanClick', player[layer].grid[id], id)) return;
 	gridRun(layer, 'onClick', player[layer].grid[id], id);
-};
+}
 
 // Function to determine if the player is in a challenge
 function inChallenge(layer, id) {
@@ -104,26 +104,32 @@ function inChallenge(layer, id) {
 	if (challenge == id) return true;
 	if (layers[layer].challenges[challenge].countsAs) {
 		return tmp[layer].challenges[challenge].countsAs.includes(+id);
-	};
+	}
 	return false;
-};
+}
 
 // ************ Misc ************
 
 let onTreeTab = true;
 
 function showTab(name) {
-	if (LAYERS.includes(name) && !layerUnlocked(name)) return;
-	if (player.tab !== name) clearParticles(p => p.layer === player.tab);
+	if (LAYERS.includes(name) && !layerUnlocked(name)) {
+		return;
+	}
+	if (player.tab !== name) {
+		clearParticles(p => p.layer === player.tab);
+	}
 	if (tmp[name] && player.tab === name && isPlainObject(tmp[name].tabFormat)) {
 		player.subtabs[name].mainTabs = Object.keys(layers[name].tabFormat)[0];
-	};
+	}
 	player.tab = name;
-	if (tmp[name] && tmp[name].row !== 'side' && tmp[name].row !== 'otherside') player.lastSafeTab = name;
+	if (tmp[name] && tmp[name].row !== 'side' && tmp[name].row !== 'otherside') {
+		player.lastSafeTab = name;
+	}
 	updateTabFormats();
 	needCanvasUpdate = true;
 	document.activeElement.blur();
-};
+}
 
 function showNavTab(name, prev) {
 	console.log(prev);
@@ -136,46 +142,52 @@ function showNavTab(name, prev) {
 	player.navTab = name;
 	updateTabFormats();
 	needCanvasUpdate = true;
-};
+}
 
 function goBack(layer) {
 	let nextTab = 'none';
-	if (player[layer].prevTab) nextTab = player[layer].prevTab;
-	if (player.navTab === 'none' && (tmp[layer]?.row === 'side' || tmp[layer].row === 'otherside')) nextTab = player.lastSafeTab;
+	if (player[layer].prevTab) {
+		nextTab = player[layer].prevTab;
+	}
+	if (player.navTab === 'none' && (tmp[layer]?.row === 'side' || tmp[layer].row === 'otherside')) {
+		nextTab = player.lastSafeTab;
+	}
 	if (tmp[layer].leftTab) showNavTab(nextTab, layer);
 	else showTab(nextTab, layer);
-};
+}
 
 function layOver(obj1, obj2) {
 	for (const x in obj2) {
 		if (obj2[x] instanceof Decimal) obj1[x] = new Decimal(obj2[x]);
 		else if (obj2[x] instanceof Object && !(obj2[x] instanceof Array)) layOver(obj1[x], obj2[x]);
 		else obj1[x] = obj2[x];
-	};
-};
+	}
+}
 
 function prestigeNotify(layer) {
-	if (layers[layer].prestigeNotify) return layers[layer].prestigeNotify();
+	if (layers[layer].prestigeNotify) {
+		return layers[layer].prestigeNotify();
+	}
 	if (isPlainObject(tmp[layer].tabFormat)) {
 		for (const subtab in tmp[layer].tabFormat) {
 			if (subtabResetNotify(layer, 'mainTabs', subtab)) return true;
-		};
-	};
+		}
+	}
 	for (const family in tmp[layer].microtabs) {
 		for (const subtab in tmp[layer].microtabs[family]) {
 			if (subtabResetNotify(layer, family, subtab)) return true;
-		};
-	};
+		}
+	}
 	if (tmp[layer].autoPrestige || tmp[layer].passiveGeneration) return false;
 	if (tmp[layer].type === 'static') return tmp[layer].canReset;
 	if (tmp[layer].type === 'normal') return tmp[layer].canReset && tmp[layer].resetGain.gte(player[layer].points.div(10));
 	return false;
-};
+}
 
 function notifyLayer(name) {
 	if (player.tab === name || !layerUnlocked(name)) return;
 	player.notify[name] = 1;
-};
+}
 
 function subtabShouldNotify(layer, family, id) {
 	let subtab = {};
@@ -184,7 +196,7 @@ function subtabShouldNotify(layer, family, id) {
 	if (!subtab.unlocked) return false;
 	if (subtab.embedLayer) return tmp[subtab.embedLayer].notify;
 	return subtab.shouldNotify;
-};
+}
 
 function subtabResetNotify(layer, family, id) {
 	let subtab = {};
@@ -192,64 +204,78 @@ function subtabResetNotify(layer, family, id) {
 	else subtab = tmp[layer].microtabs[family][id];
 	if (subtab.embedLayer) return tmp[subtab.embedLayer].prestigeNotify;
 	return subtab.prestigeNotify;
-};
+}
 
 function nodeShown(layer) {
 	return layerShown(layer);
-};
+}
 
 function layerUnlocked(layer) {
 	if (tmp[layer] && tmp[layer].type == 'none') return player[layer].unlocked;
 	return LAYERS.includes(layer) && (player[layer].unlocked || (tmp[layer].canReset && tmp[layer].layerShown));
-};
+}
 
 function keepGoing() {
 	player.keepGoing = true;
 	needCanvasUpdate = true;
 	if (typeof onKeepGoingPressed === "function") {
 		onKeepGoingPressed();
-	};
-};
+	}
+}
 
 function toNumber(x) {
 	if (x.mag !== undefined) return x.toNumber();
 	if (x + 0 !== x) return parseFloat(x);
 	return x;
-};
+}
 
 function updateMilestones(layer) {
 	if (tmp[layer].deactivated) return;
 	for (const id in layers[layer].milestones) {
-		if (layers[layer].milestones[id] === undefined) return;
+		if (layers[layer].milestones[id] === undefined) {
+			return;
+		}
 		if (layers[layer].milestones[id].done === undefined) {
 			layers[layer].milestones[id] = undefined;
 			return;
-		};
+		}
 		if (!hasMilestone(layer, id) && layers[layer].milestones[id].done()) {
 			player[layer].milestones.push(id);
-			if (layers[layer].milestones[id].onComplete) layers[layer].milestones[id].onComplete();
+			if (layers[layer].milestones[id].onComplete) {
+				layers[layer].milestones[id].onComplete();
+			}
 			let color = tmp[layer].color;
-			if (layers[layer].milestones[id].popupColor) color = layers[layer].milestones[id].popupColor;
+			if (layers[layer].milestones[id].popupColor) {
+				color = layers[layer].milestones[id].popupColor;
+			}
 			const popupTitle = (tmp[layer].milestones[id].popupTitle !== undefined ? tmp[layer].milestones[id].popupTitle : '');
-			if ((tmp[layer].milestonePopups || tmp[layer].milestonePopups === undefined) && !options.hideMilestonePopups) doPopup('milestone', tmp[layer].milestones[id].requirementDescription, popupTitle, 3, color);
+			if ((tmp[layer].milestonePopups || tmp[layer].milestonePopups === undefined) && !options.hideMilestonePopups) {
+				doPopup('milestone', tmp[layer].milestones[id].requirementDescription, popupTitle, 3, color);
+			}
 			player[layer].lastMilestone = id;
-		};
-	};
-};
+		}
+	}
+}
 
 function updateAchievements(layer) {
 	if (tmp[layer].deactivated) return;
 	for (const id in layers[layer].achievements) {
 		if (isPlainObject(layers[layer].achievements[id]) && !hasAchievement(layer, id) && layers[layer].achievements[id].done()) {
 			player[layer].achievements.push(id);
-			if (layers[layer].achievements[id].onComplete) layers[layer].achievements[id].onComplete();
+			if (layers[layer].achievements[id].onComplete) {
+				layers[layer].achievements[id].onComplete();
+			}
 			let color = tmp[layer].color;
-			if (layers[layer].achievements[id].popupColor) color = layers[layer].achievements[id].popupColor;
+			if (layers[layer].achievements[id].popupColor) {
+				color = layers[layer].achievements[id].popupColor;
+			}
 			const popupTitle = (tmp[layer].achievements[id].popupTitle !== undefined ? tmp[layer].achievements[id].popupTitle : '');
-			if (tmp[layer].achievementPopups || tmp[layer].achievementPopups === undefined) doPopup('achievement', tmp[layer].achievements[id].name, popupTitle, 3, color);
-		};
-	};
-};
+			if (tmp[layer].achievementPopups || tmp[layer].achievementPopups === undefined) {
+				doPopup('achievement', tmp[layer].achievements[id].name, popupTitle, 3, color);
+			}
+		}
+	}
+}
 
 function addTime(diff, layer) {
 	let data = player;
@@ -257,7 +283,7 @@ function addTime(diff, layer) {
 	if (layer) {
 		data = data[layer];
 		time = data.time;
-	};
+	}
 	// I am not that good to perfectly fix that leak. ~ DB Aarex
 	if (time + 0 !== time) {
 		console.log("Memory leak detected. Trying to fix...");
@@ -266,12 +292,12 @@ function addTime(diff, layer) {
 			console.log("Couldn't fix! Resetting...");
 			time = layer ? player.timePlayed : 0;
 			if (!layer) player.timePlayedReset = true;
-		};
-	};
+		}
+	}
 	time += toNumber(diff);
 	if (layer) data.time = time;
 	else data.timePlayed = time;
-};
+}
 
 let focused = false;
 let shiftDown = false;
@@ -285,14 +311,14 @@ document.onkeydown = e => {
 	let key = e.key;
 	if (typeof onKeyDown === "function") {
 		onKeyDown(key);
-	};
+	}
 	if (focused) return;
 	if (ctrlDown) key = "ctrl+" + key;
 	if (ctrlDown && hotkeys[key]) e.preventDefault();
 	if (hotkeys[key]) {
 		const k = hotkeys[key];
 		if (player[k.layer].unlocked && tmp[k.layer].hotkeys[k.id].unlocked) k.onPress();
-	};
+	}
 };
 
 document.onkeyup = e => {
@@ -302,7 +328,7 @@ document.onkeyup = e => {
 
 function isPlainObject(obj) {
 	return !!obj && obj.constructor === Object;
-};
+}
 
 document.title = modInfo.name;
 
@@ -312,10 +338,10 @@ function toValue(value, oldValue) {
 		value = new Decimal(value);
 		if (value.isNaN()) return newDecimalZero();
 		return value;
-	};
+	}
 	if (!isNaN(oldValue)) return parseFloat(value) || 0;
 	return value;
-};
+}
 
 // Variables that must be defined to display popups
 let activePopups = Vue.reactive([]);
@@ -336,11 +362,11 @@ function doPopup(type = 'none', text = 'Uh...', title = '', timer = 3, color = '
 			popupTitle = 'Something Happened?';
 			popupType = 'default-popup';
 			break;
-	};
+	}
 	if (title != '') popupTitle = title;
 	activePopups.push({time: timer, type: popupType, title: popupTitle, message: text + "<br>", id: popupID, "color": color});
 	popupID++;
-};
+}
 
 // Function to reduce time on active popups
 function adjustPopupTime(diff) {
@@ -348,22 +374,23 @@ function adjustPopupTime(diff) {
 		activePopups[popup].time -= diff;
 		if (activePopups[popup].time < 0) {
 			activePopups.splice(popup, 1); // Remove popup when time hits 0
-		};
-	};
-};
+		}
+	}
+}
 
-function run(func, target, ...args) {
+// If `func` is a function, run it on `self` with optional `args` and return `func`'s return value. Otherwise, return `func`.
+function run(func, self, ...args) {
 	if (func instanceof Function) {
-		const bound = func.bind(target);
+		const bound = func.bind(self);
 		return bound(...args);
-	};
+	}
 	return func;
-};
+}
 
 function gridRun(layer, func, data, id) {
 	if (layers[layer].grid[func] instanceof Function) {
 		const bound = layers[layer].grid[func].bind(layers[layer].grid);
 		return bound(data, id);
-	};
+	}
 	return layers[layer].grid[func];
-};
+}

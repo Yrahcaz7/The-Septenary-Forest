@@ -2,21 +2,21 @@ const layers = {};
 
 function newDecimalZero() {
 	return new Decimal(Decimal.dZero);
-};
+}
 
 function newDecimalOne() {
 	return new Decimal(Decimal.dOne);
-};
+}
 
 function newDecimalInf() {
 	return new Decimal(Decimal.dInf);
-};
+}
 
 const defaultGlow = "#ff0000";
 
 function layerShown(layer) {
 	return tmp[layer].layerShown;
-};
+}
 
 let LAYERS = Object.keys(layers);
 let hotkeys = {};
@@ -33,11 +33,11 @@ function updateHotkeys() {
 				hotkeys[hk[id].key].id = id;
 				if (hk[id].unlocked === undefined) {
 					hk[id].unlocked = true;
-				};
-			};
-		};
-	};
-};
+				}
+			}
+		}
+	}
+}
 
 let ROW_LAYERS = {};
 let TREE_LAYERS = {};
@@ -50,7 +50,7 @@ function updateLayers() {
 	OTHER_LAYERS = {};
 	for (const layer in layers) {
 		setupLayer(layer);
-	};
+	}
 	for (const row in OTHER_LAYERS) {
 		OTHER_LAYERS[row].sort((a, b) => a.position > b.position ? 1 : -1);
 		for (const layer in OTHER_LAYERS[row]) {
@@ -59,8 +59,8 @@ function updateLayers() {
 			} else {
 				OTHER_LAYERS[row][layer] = OTHER_LAYERS[row][layer].layer;
 			}
-		};
-	};
+		}
+	}
 	for (const row in TREE_LAYERS) {
 		TREE_LAYERS[row].sort((a, b) => a.position > b.position ? 1 : -1);
 		for (const layer in TREE_LAYERS[row]) {
@@ -69,15 +69,15 @@ function updateLayers() {
 			} else {
 				TREE_LAYERS[row][layer] = TREE_LAYERS[row][layer].layer;
 			}
-		};
-	};
+		}
+	}
 	const treeLayers = [];
 	for (let x = 0; x <= maxTreeRow; x++) {
 		if (TREE_LAYERS[x]) treeLayers.push(TREE_LAYERS[x]);
-	};
+	}
 	TREE_LAYERS = treeLayers;
 	updateHotkeys();
-};
+}
 
 function setupLayer(layer) {
 	layers[layer].layer = layer;
@@ -89,10 +89,10 @@ function setupLayer(layer) {
 				layers[layer].upgrades[thing].layer = layer;
 				if (layers[layer].upgrades[thing].unlocked === undefined) {
 					layers[layer].upgrades[thing].unlocked = true;
-				};
-			};
-		};
-	};
+				}
+			}
+		}
+	}
 	if (layers[layer].milestones) {
 		for (const thing in layers[layer].milestones) {
 			if (isPlainObject(layers[layer].milestones[thing])) {
@@ -100,10 +100,10 @@ function setupLayer(layer) {
 				layers[layer].milestones[thing].layer = layer;
 				if (layers[layer].milestones[thing].unlocked === undefined) {
 					layers[layer].milestones[thing].unlocked = true;
-				};
-			};
-		};
-	};
+				}
+			}
+		}
+	}
 	if (layers[layer].achievements) {
 		setRowCol(layers[layer].achievements)
 		for (const thing in layers[layer].achievements) {
@@ -112,10 +112,10 @@ function setupLayer(layer) {
 				layers[layer].achievements[thing].layer = layer;
 				if (layers[layer].achievements[thing].unlocked === undefined) {
 					layers[layer].achievements[thing].unlocked = true;
-				};
-			};
-		};
-	};
+				}
+			}
+		}
+	}
 	if (layers[layer].challenges) {
 		setRowCol(layers[layer].challenges);
 		for (const thing in layers[layer].challenges) {
@@ -124,15 +124,15 @@ function setupLayer(layer) {
 				layers[layer].challenges[thing].layer = layer;
 				if (layers[layer].challenges[thing].unlocked === undefined) {
 					layers[layer].challenges[thing].unlocked = true;
-				};
+				}
 				if (layers[layer].challenges[thing].completionLimit === undefined) {
 					layers[layer].challenges[thing].completionLimit = 1;
 				} else if (layers[layer].challenges[thing].marked === undefined) {
-					layers[layer].challenges[thing].marked = function() {return maxedChallenge(this.layer, this.id)};
-				};
-			};
-		};
-	};
+					layers[layer].challenges[thing].marked = function() { return maxedChallenge(this.layer, this.id) };
+				}
+			}
+		}
+	}
 	if (layers[layer].buyables) {
 		layers[layer].buyables.layer = layer;
 		setRowCol(layers[layer].buyables);
@@ -142,14 +142,14 @@ function setupLayer(layer) {
 				layers[layer].buyables[thing].layer = layer;
 				if (layers[layer].buyables[thing].unlocked === undefined) {
 					layers[layer].buyables[thing].unlocked = true;
-				};
-				layers[layer].buyables[thing].canBuy = function() {return canBuyBuyable(this.layer, this.id)};
+				}
+				layers[layer].buyables[thing].canBuy = function() { return canBuyBuyable(this.layer, this.id) };
 				if (layers[layer].buyables[thing].purchaseLimit === undefined) {
 					layers[layer].buyables[thing].purchaseLimit = newDecimalInf();
-				};
-			};
-		};
-	};
+				}
+			}
+		}
+	}
 	if (layers[layer].clickables) {
 		layers[layer].clickables.layer = layer;
 		setRowCol(layers[layer].clickables);
@@ -159,10 +159,10 @@ function setupLayer(layer) {
 				layers[layer].clickables[thing].layer = layer;
 				if (layers[layer].clickables[thing].unlocked === undefined) {
 					layers[layer].clickables[thing].unlocked = true;
-				};
-			};
-		};
-	};
+				}
+			}
+		}
+	}
 	if (layers[layer].bars) {
 		layers[layer].bars.layer = layer;
 		for (const thing in layers[layer].bars) {
@@ -170,34 +170,34 @@ function setupLayer(layer) {
 			layers[layer].bars[thing].layer = layer;
 			if (layers[layer].bars[thing].unlocked === undefined) {
 				layers[layer].bars[thing].unlocked = true;
-			};
-		};
-	};
+			}
+		}
+	}
 	if (layers[layer].infoboxes) {
 		for (const thing in layers[layer].infoboxes) {
 			layers[layer].infoboxes[thing].id = thing;
 			layers[layer].infoboxes[thing].layer = layer;
 			if (layers[layer].infoboxes[thing].unlocked === undefined) {
 				layers[layer].infoboxes[thing].unlocked = true;
-			};
-		};
-	};
+			}
+		}
+	}
 	if (layers[layer].grid) {
 		layers[layer].grid.layer = layer;
 		if (layers[layer].grid.getUnlocked === undefined) {
 			layers[layer].grid.getUnlocked = true;
-		};
+		}
 		if (layers[layer].grid.getCanClick === undefined) {
 			layers[layer].grid.getCanClick = true;
-		};
-	};
+		}
+	}
 	if (layers[layer].startData) {
 		const data = layers[layer].startData();
 		if (data.points !== undefined) {
 			if (data.best !== undefined && data.showBest === undefined) layers[layer].showBest = true;
 			if (data.total !== undefined && data.showTotal === undefined) layers[layer].showTotal = true;
-		};
-	};
+		}
+	}
 	if (!layers[layer].componentStyles) layers[layer].componentStyles = {};
 	if (layers[layer].symbol === undefined) layers[layer].symbol = layer.at(0).toUpperCase() + layer.slice(1);
 	if (layers[layer].unlockOrder === undefined) layers[layer].unlockOrder = [];
@@ -227,23 +227,23 @@ function setupLayer(layer) {
 	} else {
 		if (!OTHER_LAYERS[displayRow]) OTHER_LAYERS[displayRow] = [];
 		OTHER_LAYERS[displayRow].push({layer: layer, position: pos});
-	};
+	}
 	// setup alias
 	if (isPlainObject(layers[layer].alias)) {
 		const alias = layers[layer].alias;
 		alias.layer = layer;
 		if (alias.symbol === undefined) {
 			alias.symbol = layers[layer].symbol;
-		};
+		}
 		if (alias.row === undefined) {
 			alias.row = row;
-		};
+		}
 		if (alias.displayRow === undefined) {
 			alias.displayRow = alias.row;
-		};
+		}
 		if (alias.position === undefined && layers[layer].position !== undefined) {
 			alias.position = layers[layer].position;
-		};
+		}
 		if (alias.nodeStyle === undefined && layers[layer].nodeStyle !== undefined) {
 			alias.nodeStyle = layers[layer].nodeStyle;
 		}
@@ -259,9 +259,9 @@ function setupLayer(layer) {
 		} else {
 			if (!OTHER_LAYERS[aliasDisplayRow]) OTHER_LAYERS[aliasDisplayRow] = [];
 			OTHER_LAYERS[aliasDisplayRow].push({layer: layer, position: aliasPos, isAlias: true});
-		};
-	};
-};
+		}
+	}
+}
 
 // Call this to add layers from a different file!
 function addLayer(layerName, layerData, tabLayers = null) {
@@ -275,33 +275,33 @@ function addLayer(layerName, layerData, tabLayers = null) {
 				embedLayer: layer,
 				buttonStyle() {
 					if (!tmp[this.embedLayer].nodeStyle) {
-						return {"border-color": tmp[this.embedLayer].color};
+						return { "border-color": tmp[this.embedLayer].color };
 					} else {
 						const style = tmp[this.embedLayer].nodeStyle;
 						if (style["border-color"] === undefined) {
 							style["border-color"] = tmp[this.embedLayer].color;
-						};
+						}
 						return style;
-					};
+					}
 				},
-				unlocked() {return tmp[this.embedLayer].layerShown},
+				unlocked() { return tmp[this.embedLayer].layerShown },
 			};
-		};
+		}
 		layers[layerName].tabFormat = format;
-	};
-};
+	}
+}
 
 // Does the same thing, but for non-layer nodes
 function addNode(layerName, layerData) {
 	layers[layerName] = layerData;
 	layers[layerName].isLayer = false;
-};
+}
 
 // If data is a function, return the result of calling it. Otherwise, return the data.
 function readData(data, ...args) {
 	if (data instanceof Function) return data(...args);
 	return data;
-};
+}
 
 function setRowCol(upgrades) {
 	if (upgrades.rows && upgrades.cols) return;
@@ -311,20 +311,20 @@ function setRowCol(upgrades) {
 		if (!isNaN(up)) {
 			if (Math.floor(up / 10) > maxRow) maxRow = Math.floor(up / 10);
 			if (up % 10 > maxCol) maxCol = up % 10;
-		};
-	};
+		}
+	}
 	upgrades.rows = maxRow;
 	upgrades.cols = maxCol;
-};
+}
 
 function someLayerUnlocked(row) {
 	for (const layer in ROW_LAYERS[row]) {
 		if (player[layer].unlocked) {
 			return true;
-		};
-	};
+		}
+	}
 	return false;
-};
+}
 
 // This isn't worth making a .ts file over
 const UP = 0;

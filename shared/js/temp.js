@@ -17,8 +17,8 @@ let activeFunctions = [
 if (typeof doNotCallTheseFunctionsEveryTick !== "undefined") {
 	for (const func in doNotCallTheseFunctionsEveryTick) {
 		activeFunctions.push(doNotCallTheseFunctionsEveryTick[func]);
-	};
-};
+	}
+}
 
 // Add the names of classes to traverse
 let traversableClasses = [];
@@ -41,7 +41,7 @@ function setupTemp() {
 		tmp[layer].computedNodeStyle = [];
 		setupBuyables(layer);
 		tmp[layer].trueGlowColor = [];
-	};
+	}
 	tmp.other = {
 		lastPoints: player.points || newDecimalZero(),
 		oomps: newDecimalZero(),
@@ -50,7 +50,7 @@ function setupTemp() {
 	};
 	updateWidth();
 	temp = tmp;
-};
+}
 
 const boolNames = ["unlocked", "deactivated"];
 
@@ -77,12 +77,14 @@ function setupTempData(layerData, tmpData, funcsData) {
 			else tmpData[item] = newDecimalOne(); // The safest thing to put probably?
 		} else {
 			tmpData[item] = layerData[item];
-		};
-	};
-};
+		}
+	}
+}
 
 function updateTemp() {
-	if (tmp === undefined) setupTemp();
+	if (tmp === undefined) {
+		setupTemp();
+	}
 	updateTempData(layers, tmp, funcs);
 	for (const layer in layers) {
 		tmp[layer].resetGain = getResetGain(layer);
@@ -92,27 +94,34 @@ function updateTemp() {
 		tmp[layer].trueGlowColor = tmp[layer].glowColor;
 		tmp[layer].notify = shouldNotify(layer);
 		tmp[layer].prestigeNotify = prestigeNotify(layer);
-		if (tmp[layer].passiveGeneration === true) tmp[layer].passiveGeneration = 1; // This is needed because `new Decimal(true) = new Decimal(0)`
-	};
-	if (typeof canGenPoints === 'function' ? canGenPoints() : typeof canGenPoints === 'undefined' || canGenPoints) tmp.pointGen = getPointGen();
-	else tmp.pointGen = newDecimalZero();
-	if (typeof backgroundStyle !== "undefined") tmp.backgroundStyle = readData(backgroundStyle);
+		if (tmp[layer].passiveGeneration === true) {
+			tmp[layer].passiveGeneration = 1; // This is needed because `new Decimal(true) == new Decimal(0)`
+		}
+	}
+	if (typeof canGenPoints === 'function' ? canGenPoints() : typeof canGenPoints === 'undefined' || canGenPoints) {
+		tmp.pointGen = getPointGen();
+	} else {
+		tmp.pointGen = newDecimalZero();
+	}
+	if (typeof backgroundStyle !== "undefined") {
+		tmp.backgroundStyle = readData(backgroundStyle);
+	}
 	tmp.displayThings = [];
 	if (typeof displayThings !== "undefined") {
 		for (thing in displayThings) {
 			let text = displayThings[thing];
 			if (text instanceof Function) text = text();
 			tmp.displayThings.push(text);
-		};
-	};
-};
+		}
+	}
+}
 
 function updateTempData(layerData, tmpData, funcsData, useThis) {
 	for (const item in funcsData) {
 		if (Array.isArray(layerData[item])) {
 			if (item !== "tabFormat" && item !== "content") { // These are only updated when needed
 				updateTempData(layerData[item], tmpData[item], funcsData[item], useThis);
-			};
+			}
 		} else if (isPlainObject(layerData[item]) || (typeof layerData[item] === "object" && traversableClasses.includes(layerData[item].constructor.name))) {
 			updateTempData(layerData[item], tmpData[item], funcsData[item], useThis);
 		} else if (layerData[item] instanceof Function && !(tmpData[item] instanceof Function)) {
@@ -120,26 +129,26 @@ function updateTempData(layerData, tmpData, funcsData, useThis) {
 				tmpData[item] = layerData[item].bind(useThis)();
 			} else {
 				tmpData[item] = layerData[item]();
-			};
-		};
-	};
-};
+			}
+		}
+	}
+}
 
 function updateChallengeTemp(layer) {
 	updateTempData(layers[layer].challenges, tmp[layer].challenges, funcs[layer].challenges);
-};
+}
 
 function updateUpgradeTemp(layer) {
 	updateTempData(layers[layer].upgrades, tmp[layer].upgrades, funcs[layer].upgrades);
-};
+}
 
 function updateBuyableTemp(layer) {
 	updateTempData(layers[layer].buyables, tmp[layer].buyables, funcs[layer].buyables);
-};
+}
 
 function updateClickableTemp(layer) {
 	updateTempData(layers[layer].clickables, tmp[layer].clickables, funcs[layer].clickables);
-};
+}
 
 function setupBuyables(layer) {
 	for (const id in layers[layer].buyables) {
@@ -155,6 +164,6 @@ function setupBuyables(layer) {
 				x = (x === undefined ? player[this.layer].buyables[this.id] : x);
 				return layers[this.layer].buyables[this.id].actualEffectFunction(x);
 			};
-		};
-	};
-};
+		}
+	}
+}
