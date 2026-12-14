@@ -318,6 +318,9 @@ const SAVE_INTERVAL = setInterval(() => {
 	if (options.autosave) save();
 }, 5000);
 
-onbeforeunload = () => {
-	if (player.autosave) save();
-};
+// The beforeunload event can be unreliable, so the visibilitychange event is used here instead.
+addEventListener("visibilitychange", () => {
+	if (document.visibilityState === "hidden" && player.autosave) {
+		save();
+	}
+});

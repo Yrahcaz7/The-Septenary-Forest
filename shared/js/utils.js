@@ -303,28 +303,28 @@ let focused = false;
 let shiftDown = false;
 let ctrlDown = false;
 
-document.onkeydown = e => {
+document.addEventListener("keydown", event => {
 	if (player === undefined) return;
-	shiftDown = e.shiftKey;
-	ctrlDown = e.ctrlKey || e.metaKey;
+	shiftDown = event.shiftKey;
+	ctrlDown = event.ctrlKey || event.metaKey;
 	if (tmp.gameEnded && !player.keepGoing) return;
-	let key = e.key;
+	let key = event.key;
 	if (typeof onKeyDown === "function") {
 		onKeyDown(key);
 	}
 	if (focused) return;
 	if (ctrlDown) key = "ctrl+" + key;
-	if (ctrlDown && hotkeys[key]) e.preventDefault();
+	if (ctrlDown && hotkeys[key]) event.preventDefault();
 	if (hotkeys[key]) {
 		const k = hotkeys[key];
 		if (player[k.layer].unlocked && tmp[k.layer].hotkeys[k.id].unlocked) k.onPress();
 	}
-};
+});
 
-document.onkeyup = e => {
-	shiftDown = e.shiftKey;
-	ctrlDown = e.ctrlKey || e.metaKey;
-};
+document.addEventListener("keyup", event => {
+	shiftDown = event.shiftKey;
+	ctrlDown = event.ctrlKey || event.metaKey;
+});
 
 function isPlainObject(obj) {
 	return !!obj && obj.constructor === Object;

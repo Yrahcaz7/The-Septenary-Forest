@@ -216,7 +216,7 @@ function fixOldSave(oldVersion) {
 
 const currentlyText = "<br>Effect: ";
 
-document.onclick = () => {
+document.addEventListener("click", () => {
 	// faction coins calculation
 	const FCtype = getRandInt(0, 6);
 	let FCfound = player.FCchance.div(100);
@@ -237,4 +237,4 @@ document.onclick = () => {
 	player.points = player.points.add(player.clickValue);
 	player.stats.forEach(obj => obj.total = obj.total.add(player.clickValue));
 	player.stats.forEach(obj => obj.totalClickValue = obj.totalClickValue.add(player.clickValue));
-};
+});
