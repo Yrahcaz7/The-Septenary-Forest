@@ -30,7 +30,7 @@ addLayer("e", {
 		if (hasUpgrade("q", 12) && hasUpgrade("q", 14)) {
 			mult = mult.mul(upgradeEffect("q", 14));
 			if (hasUpgrade("q", 15)) mult = mult.mul(upgradeEffect("q", 15));
-		};
+		}
 		mult = applyBuyables(mult, {e: [11], c: [12], gi: [12]});
 		if (hasBuyable("e", 12)) mult = mult.mul(buyableEffect("e", 12)[1]);
 		if (hasBuyable("sp", 12)) mult = mult.mul(buyableEffect("sp", 12)[0]);
@@ -59,8 +59,8 @@ addLayer("e", {
 			for (const id of [51, 54, 61, 64]) {
 				if (!hasUpgrade("h", id)) break;
 				gen += upgradeEffect("h", id);
-			};
-		};
+			}
+		}
 		if (hasUpgrade("pl", 12)) gen += upgradeEffect("pl", 12);
 		return gen;
 	},
@@ -68,14 +68,14 @@ addLayer("e", {
 		if (hasMilestone("m", 2) && player[this.layer].auto_upgrades) {
 			for (const id in tmp[this.layer].upgrades) {
 				buyUpgrade(this.layer, id);
-			};
-		};
+			}
+		}
 		if (hasMilestone("m", 0) && player[this.layer].auto_buyables) {
 			updateBuyableTemp(this.layer);
 			for (const id in tmp[this.layer].buyables) {
 				buyBuyable(this.layer, id);
-			};
-		};
+			}
+		}
 	},
 	doReset(resettingLayer) {
 		if (getActivatedRelics() >= 21 && resettingLayer != "mo") return;
@@ -128,7 +128,7 @@ addLayer("e", {
 				if (options.nerdMode) {
 					if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) text += "<br>formulas: (x+1)^2<br>and x+1";
 					else text += "<br>formulas: x+1<br>and (x+1)^0.25";
-				};
+				}
 				return text;
 			},
 			unlocked() { return player.e.total.gte(85194) || getBuyableAmount("e", this.id).gt(0) || isAssimilated(this.layer) || player.mo.assimilating === this.layer },
@@ -149,7 +149,7 @@ addLayer("e", {
 				if (options.nerdMode) {
 					if (player.mo.assimilating === this.layer) text += "<br>formula: (x+1)^0.2";
 					else text += "<br>formula: (x+1)^0.0025";
-				};
+				}
 				return text;
 			},
 			unlocked() { return isAssimilated(this.layer) || player.mo.assimilating === this.layer },
@@ -330,7 +330,7 @@ addLayer("c", {
 		mult = applyUpgrades(mult, {e: [32], c: [12, 42], q: [33], h: [24, 72], m: [21]});
 		for (const sequence of [["q", [21, 22]], ["h", [13, 23, 33]]]) {
 			mult = applyUpgradeSquence(mult, ...sequence);
-		};
+		}
 		if (hasBuyable("e", 12)) mult = mult.mul(buyableEffect("e", 12)[0]);
 		if (hasBuyable("c", 13)) mult = mult.mul(buyableEffect("c", 13));
 		if (hasUpgrade("ds", 21) && hasUpgrade("ds", 23)) mult = mult.mul(player.A.points.pow(2).div(100));
@@ -354,7 +354,7 @@ addLayer("c", {
 		for (const upg of [["h", 43], ["h", 44], ["h", 52], ["c", 33]]) {
 			if (!hasUpgrade(upg[0], upg[1])) break;
 			gen += upgradeEffect(upg[0], upg[1]);
-		};
+		}
 		if (hasUpgrade("c", 41)) gen += upgradeEffect("c", 41);
 		if (hasUpgrade("pl", 14)) gen += upgradeEffect("pl", 14);
 		return gen;
@@ -363,14 +363,14 @@ addLayer("c", {
 		if (hasMilestone("s", 1) && player[this.layer].auto_upgrades) {
 			for (const id in tmp[this.layer].upgrades) {
 				buyUpgrade(this.layer, id);
-			};
-		};
+			}
+		}
 		if (hasMilestone("s", 2) && player[this.layer].auto_buyables) {
 			updateBuyableTemp(this.layer);
 			for (const id in layers[this.layer].buyables) {
 				buyBuyable(this.layer, id);
-			};
-		};
+			}
+		}
 	},
 	doReset(resettingLayer) {
 		if (getActivatedRelics() >= 25 && resettingLayer == "r") return;
@@ -426,7 +426,7 @@ addLayer("c", {
 			obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " cores";
 			obj[key].done = done.bind(null, obj[key].requirement);
 			delete obj[key].requirement;
-		};
+		}
 		return obj;
 	})(),
 	buyables: {
@@ -449,7 +449,7 @@ addLayer("c", {
 				if (options.nerdMode) {
 					if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) text += "<br>formula: 2^x";
 					else text += "<br>formula: 5x+1";
-				};
+				}
 				return text;
 			},
 		},
@@ -666,7 +666,7 @@ addLayer("q", {
 		if (hasUpgrade("q", 12) && hasUpgrade("q", 23)) {
 			mult = mult.mul(upgradeEffect("q", 23));
 			mult = applyUpgradeSquence(mult, "q", [24, 25, 31]);
-		};
+		}
 		mult = applyUpgradeSquence(mult, "q", [42, 44]);
 		if (hasBuyable("sp", 11)) mult = mult.mul(buyableEffect("sp", 11)[0]);
 		if (hasUpgrade("ds", 21) && hasUpgrade("ds", 23)) mult = mult.mul(player.A.points.pow(2).div(100));
@@ -695,8 +695,8 @@ addLayer("q", {
 		if (hasMilestone("s", 4) && player[this.layer].auto_upgrades) {
 			for (const id in tmp[this.layer].upgrades) {
 				if (id < 60 || hasMilestone("ch", 20)) buyUpgrade(this.layer, id);
-			};
-		};
+			}
+		}
 		updateBuyableTemp(this.layer);
 		if (hasMilestone("ch", 16) && player.q.auto_buyable_11) buyBuyable("q", 11);
 		if (hasMilestone("ch", 20) && player.q.auto_buyable_12) buyBuyable("q", 12);
@@ -743,7 +743,7 @@ addLayer("q", {
 			if (diff > 0) {
 				if (hasUpgrade("q", 65)) player.q.decipher = player.q.decipher.mul(0.1 ** diff).add(gain.mul(diff));
 				else player.q.decipher = player.q.decipher.mul(0.001 ** diff).add(gain.mul(diff));
-			};
+			}
 			if (player.q.decipher.gt(maxDecipher)) player.q.decipher = maxDecipher;
 			// calculate insight
 			let mul = newDecimalOne();
@@ -752,7 +752,7 @@ addLayer("q", {
 		} else {
 			player.q.decipher = newDecimalZero();
 			player.q.insight = newDecimalZero();
-		};
+		}
 		if (player.points.gt(player.q.basePointBest)) player.q.basePointBest = player.points;
 	},
 	tabFormat: {
@@ -784,7 +784,7 @@ addLayer("q", {
 			obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " quarks";
 			obj[key].done = done.bind(null, obj[key].requirement);
 			delete obj[key].requirement;
-		};
+		}
 		return obj;
 	})(),
 	upgrades: {
@@ -1296,14 +1296,14 @@ addLayer("sp", {
 		if (hasMilestone("m", 4) && player[this.layer].auto_upgrades) {
 			for (const id in tmp[this.layer].upgrades) {
 				buyUpgrade(this.layer, id);
-			};
-		};
+			}
+		}
 		if (hasMilestone("m", 4) && player[this.layer].auto_buyables) {
 			updateBuyableTemp(this.layer);
 			for (const id in layers[this.layer].buyables) {
 				buyBuyable(this.layer, id);
-			};
-		};
+			}
+		}
 	},
 	doReset(resettingLayer) {
 		if (getActivatedRelics() >= 35 && resettingLayer == "r") return;
@@ -1332,7 +1332,7 @@ addLayer("sp", {
 			const requirement = (+key) + 1;
 			obj[key].requirementDescription = simpleFormatWhole(requirement) + " subatomic particle" + (requirement === 1 ? "" : "s");
 			obj[key].done = done.bind(null, requirement);
-		};
+		}
 		return obj;
 	})(),
 	buyables: {
@@ -1354,7 +1354,7 @@ addLayer("sp", {
 					if (hasUpgrade("sp", 21)) text += "<br>formulas: (5^x)^4<br>and 1/(x+1)";
 					else if (hasUpgrade("sp", 11)) text += "<br>formulas: (5^x)^2<br>and 1/(x+1)";
 					else text += "<br>formulas: 5^x and 1/(x+1)";
-				};
+				}
 				return text;
 			},
 		},
@@ -1376,7 +1376,7 @@ addLayer("sp", {
 					if (hasUpgrade("sp", 22)) text += "<br>formulas: (5^x)^4<br>and 1/(x+1)";
 					else if (hasUpgrade("sp", 12)) text += "<br>formulas: (5^x)^2<br>and 1/(x+1)";
 					else text += "<br>formulas: 5^x and 1/(x+1)";
-				};
+				}
 				return text;
 			},
 		},
@@ -1398,7 +1398,7 @@ addLayer("sp", {
 					if (hasUpgrade("sp", 23)) text += "<br>formulas: (5^x)^4<br>and 1/(x+1)";
 					else if (hasUpgrade("sp", 13)) text += "<br>formulas: (5^x)^2<br>and 1/(x+1)";
 					else text += "<br>formulas: 5^x and 1/(x+1)";
-				};
+				}
 				return text;
 			},
 		},
@@ -1523,8 +1523,8 @@ addLayer("h", {
 		if (hasMilestone("m", 1) && player[this.layer].auto_upgrades) {
 			for (const id in tmp[this.layer].upgrades) {
 				if (id < (hasMilestone("ch", 23) ? 90 : 80)) buyUpgrade(this.layer, id);
-			};
-		};
+			}
+		}
 	},
 	doReset(resettingLayer) {
 		if (getActivatedRelics() >= 27 && resettingLayer == "r") return;
@@ -1565,7 +1565,7 @@ addLayer("h", {
 			const requirement = 5 ** ((+key) + 1);
 			obj[key].requirementDescription = simpleFormatWhole(requirement) + " hexes";
 			obj[key].done = done.bind(null, requirement);
-		};
+		}
 		return obj;
 	})(),
 	upgrades: {
@@ -1593,7 +1593,7 @@ addLayer("h", {
 				if (options.nerdMode) {
 					if (hasUpgrade("ds", 12)) text += "<br>formula: (x+1)^0.1^2";
 					else text += "<br>formula: (x+1)^0.1";
-				};
+				}
 				return text;
 			},
 		},
@@ -1872,7 +1872,7 @@ addLayer("h", {
 					text += "Next effect: break the limit of <b" + getColorClass(this, REF, "gi") + "Better Good</b>, but its cost scales much faster. Also divide evil influence gain by /" + nextNerf + ".<br><br>Limits broken:<br><b" + getColorClass(this, REF, "w") + "Power of Good</b><br><b" + getColorClass(this, REF, "cl") + "Deeper Comprehension</b><br><b" + getColorClass(this, REF, "q") + "Sample Quarks</b>";
 				} else {
 					text += "Next effect: you have broken all the limits!<br><br>Limits broken:<br><b" + getColorClass(this, REF, "w") + "Power of Good</b><br><b" + getColorClass(this, REF, "cl") + "Deeper Comprehension</b><br><b" + getColorClass(this, REF, "q") + "Sample Quarks</b><br><b" + getColorClass(this, REF, "gi") + "Better Good</b>";
-				};
+				}
 				text += "<br><br>Effect on evil influence gain: /" + format(tmp.h.clickables[11].nerf);
 				text += "<br><br>Req: " + formatWhole(tmp.h.clickables[11].req[0]) + " achievements and " + formatWhole(tmp.h.clickables[11].req[1]) + " evil influence";
 				text += "<br><br>Bought: " + formatWhole(player.h.limitsBroken) + "/" + formatWhole(this.reqLayers.length);
@@ -1885,7 +1885,7 @@ addLayer("h", {
 				let nerf = newDecimalOne();
 				for (let index = 0; index < this.nerfLayers.length && index < player.h.limitsBroken; index++) {
 					nerf = nerf.mul(this.nerfLayers[index]);
-				};
+				}
 				return nerf;
 			},
 			canClick() { return player.A.points.gte(tmp.h.clickables[11].req[0]) && player.ei.points.gte(tmp.h.clickables[11].req[1]) && player.h.limitsBroken < this.reqLayers.length && player.h.limitsBroken < this.nerfLayers.length },
@@ -1902,7 +1902,7 @@ addLayer("h", {
 				if (player.h.limitsBroken >= this.reqLayers.length) {
 					obj["background-color"] = "#77bf5f";
 					obj.cursor = "default";
-				};
+				}
 				return obj;
 			},
 		},
@@ -1914,7 +1914,7 @@ addLayer("h", {
 				if (confirm("Are you sure you want to force a chaos reset to reset Breaking?")) {
 					player.h.limitsBroken = 0;
 					doReset("ch", true);
-				};
+				}
 			},
 			style: {"min-height": "80px", width: "200px"},
 		},
@@ -1982,12 +1982,12 @@ addLayer("ds", {
 		if (hasMilestone("m", 5) && player[this.layer].auto_upgrades) {
 			for (const id in tmp[this.layer].upgrades) {
 				buyUpgrade(this.layer, id);
-			};
-		};
+			}
+		}
 		if (hasMilestone("m", 6) && player[this.layer].auto_buyables) {
 			updateBuyableTemp(this.layer);
 			buyBuyable(this.layer, 11);
-		};
+		}
 	},
 	doReset(resettingLayer) {
 		if (hasMilestone("m", 14) && resettingLayer == "m") return;
@@ -1998,14 +1998,14 @@ addLayer("ds", {
 		if (hasMilestone("m", 1) && (resettingLayer == "m" || resettingLayer == "gi" || resettingLayer == "ei")) {
 			keep.push("challenges");
 			saveUpg.push(22);
-		};
+		}
 		if (hasMilestone("w", 4) && resettingLayer == "w") keep.push("challenges");
 		if (hasMilestone("cl", 3) && resettingLayer == "cl") keep.push("challenges");
 		if (hasMilestone("ch", 5) && resettingLayer == "ch") keep.push("challenges");
 		if (layers[resettingLayer].row > this.row) {
 			layerDataReset("ds", keep);
 			player[this.layer].upgrades = saveUpg;
-		};
+		}
 	},
 	threadGain() {
 		// init
@@ -2017,7 +2017,7 @@ addLayer("ds", {
 			else gain = gain.add(tmp.pl.effect.add(1).log10());
 			// mul
 			gain = applyMilestones(gain, {ch: [48, 49, 51, 52, 54, 55, 58], mo: [8, 10, 11]});
-		};
+		}
 		// return
 		return gain;
 	},
@@ -2082,7 +2082,7 @@ addLayer("ds", {
 			obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " demon soul" + (obj[key].requirement === 1 ? "" : "s");
 			obj[key].done = done.bind(null, obj[key].requirement);
 			delete obj[key].requirement;
-		};
+		}
 		return obj;
 	})(),
 	upgrades: {
@@ -2172,7 +2172,7 @@ addLayer("ds", {
 			goalDescription() {
 				if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
 					return format("1e1133") + " hexes";
-				};
+				}
 				return "<b" + getColorClass(this, REF, "h") + "Potential Essence Potential";
 			},
 			canComplete() {
@@ -2194,7 +2194,7 @@ addLayer("ds", {
 			goalDescription() {
 				if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
 					return format("1e1127") + " hexes";
-				};
+				}
 				return "<b" + getColorClass(this, REF, "h") + "Sub Core Particle Fusion";
 			},
 			canComplete() {
@@ -2217,7 +2217,7 @@ addLayer("ds", {
 			goalDescription() {
 				if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
 					return format("1e1155") + " hexes";
-				};
+				}
 				return "<b" + getColorClass(this, REF, "h") + "Sub Core Particle Fusion";
 			},
 			canComplete() {
@@ -2240,7 +2240,7 @@ addLayer("ds", {
 			goalDescription() {
 				if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
 					return format("1e1195") + " hexes<br>";
-				};
+				}
 				return "<b" + getColorClass(this, REF, "a") + "Famed Atom's Donations";
 			},
 			canComplete() {
@@ -2323,11 +2323,11 @@ addLayer("ds", {
 				let div1 = 10;
 				for (const pair of [[2, 1], [4, 1], [7, 1], [19, 3]]) {
 					if (getPurifiedDemonSouls() >= pair[0]) div1 -= pair[1];
-				};
+				}
 				let pow2 = 0.2;
 				for (const pair of [[5, 0.025], [9, 0.025], [13, 0.025], [14, 0.1]]) {
 					if (getPurifiedDemonSouls() >= pair[0]) pow2 += pair[1];
-				};
+				}
 				let pow3 = 2;
 				if (getPurifiedDemonSouls() >= 8) pow3 += 0.5;
 				if (getPurifiedDemonSouls() >= 12) pow3 += 2.5;
@@ -2394,13 +2394,13 @@ addLayer("a", {
 		if (hasMilestone("gi", 11) && player[this.layer].auto_upgrades) {
 			for (const id in tmp[this.layer].upgrades) {
 				buyUpgrade(this.layer, id);
-			};
-		};
+			}
+		}
 		if (hasMilestone("ch", 28) && player.a.auto_reactor) {
 			if (layers.a.clickables[11].canClick()) {
 				layers.a.clickables[11].onClick();
-			};
-		};
+			}
+		}
 	},
 	doReset(resettingLayer) {
 		if (hasMilestone("ei", 4) && resettingLayer == "ei") return;
@@ -2409,7 +2409,7 @@ addLayer("a", {
 		if (layers[resettingLayer].row == this.row) {
 			keep.push("milestones", "points", "best", "total", "clickables");
 			if (hasMilestone("a", 12) || isAssimilated(this.layer) || player.mo.assimilating === this.layer) keep.push("upgrades");
-		};
+		}
 		if (hasMilestone("m", 12) && resettingLayer == "m") keep.push("milestones");
 		if (hasMilestone("cl", 8) && resettingLayer == "cl") keep.push("milestones");
 		if (layers[resettingLayer].row >= this.row) layerDataReset("a", keep);
@@ -2511,8 +2511,8 @@ addLayer("a", {
 				obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " atom" + (obj[key].requirement === 1 ? "" : "s");
 				obj[key].done = done.bind(null, obj[key].requirement);
 				delete obj[key].requirement;
-			};
-		};
+			}
+		}
 		return obj;
 	})(),
 	upgrades: {
@@ -2561,7 +2561,7 @@ addLayer("a", {
 			effect() {
 				if (getClickableState("a", 11) >= 2) {
 					return player.sp.points.add(1).pow(0.02).log10().add(1);
-				};
+				}
 				const eff = player.sp.points.add(1).pow(0.02);
 				const hardcap = new Decimal(2.5);
 				if (eff.gt(hardcap) || hasMilestone("m", 11)) return hardcap;
@@ -2572,7 +2572,7 @@ addLayer("a", {
 				if (getClickableState("a", 11) >= 2) {
 					if (options.nerdMode) text += "<br>formula: log10((x+1)^0.02)+1";
 					return text;
-				};
+				}
 				if (hasMilestone("m", 11)) return "max effect";
 				if (eff.gte(2.5)) text += "<br>(hardcapped)";
 				if (options.nerdMode) text += "<br>formula: (x+1)^0.02";
@@ -2604,7 +2604,7 @@ addLayer("a", {
 			effect() {
 				if (getClickableState("a", 11) >= 3) {
 					return player.a.total.add(1).pow(0.01);
-				};
+				}
 				const eff = player.a.total.add(1).pow(0.05);
 				const hardcap = new Decimal(2.25);
 				if (eff.gt(hardcap) || hasMilestone("m", 11)) return hardcap;
@@ -2615,7 +2615,7 @@ addLayer("a", {
 				if (getClickableState("a", 11) >= 3) {
 					if (options.nerdMode) text += "<br>formula: (x+1)^0.01";
 					return text;
-				};
+				}
 				if (hasMilestone("m", 11)) return "max effect";
 				if (eff.gte(2.25)) text += "<br>(hardcapped)";
 				if (options.nerdMode) text += "<br>formula: (x+1)^0.05";
@@ -2634,7 +2634,7 @@ addLayer("a", {
 			effect() {
 				if (getClickableState("a", 11) >= 1) {
 					return player.sp.points.add(1).pow(0.025).log10().add(1);
-				};
+				}
 				const eff = player.sp.points.add(1).pow(0.025);
 				const hardcap = new Decimal(3.15);
 				if (eff.gt(hardcap) || hasMilestone("m", 11)) return hardcap;
@@ -2645,7 +2645,7 @@ addLayer("a", {
 				if (getClickableState("a", 11) >= 1) {
 					if (options.nerdMode) text += "<br>formula: log10((x+1)^0.025)+1";
 					return text;
-				};
+				}
 				if (hasMilestone("m", 11)) return "max effect";
 				if (eff.gte(3.15)) text += "<br>(hardcapped)";
 				if (options.nerdMode) text += "<br>formula: (x+1)^0.025";
@@ -2701,7 +2701,7 @@ addLayer("a", {
 			effect() {
 				if (getClickableState("a", 11) >= 6) {
 					return player.a.total.add(1).pow(0.02);
-				};
+				}
 				const eff = player.a.total.sub(player.a.best).add(1).pow(0.2);
 				const hardcap = new Decimal(15);
 				if (eff.gt(hardcap) || hasMilestone("m", 11)) return hardcap;
@@ -2712,7 +2712,7 @@ addLayer("a", {
 				if (getClickableState("a", 11) >= 6) {
 					if (options.nerdMode) text += "<br>formula: (x+1)^0.02";
 					return text;
-				};
+				}
 				if (hasMilestone("m", 11)) return "max effect";
 				if (eff.gte(15)) text += "<br>(hardcapped)";
 				if (options.nerdMode) text += "<br>formula: (x-y+1)^0.2";
@@ -2731,7 +2731,7 @@ addLayer("a", {
 			effect() {
 				if (getClickableState("a", 11) >= 4) {
 					return player.a.total.mul(player.a.points).add(1).pow(0.013);
-				};
+				}
 				const eff = player.a.total.mul(player.a.points).pow(0.05).add(1);
 				const hardcap = new Decimal(6.66);
 				if (eff.gt(hardcap) || hasMilestone("m", 11)) return hardcap;
@@ -2742,7 +2742,7 @@ addLayer("a", {
 				if (getClickableState("a", 11) >= 4) {
 					if (options.nerdMode) text += "<br>formula: (xy+1)^0.013";
 					return text;
-				};
+				}
 				if (hasMilestone("m", 11)) return "max effect";
 				if (eff.gte(6.66)) text += "<br>(hardcapped)";
 				if (options.nerdMode) text += "<br>formula: (xy)^0.05+1";
@@ -2773,7 +2773,7 @@ addLayer("a", {
 			effect() {
 				if (getClickableState("a", 11) >= 5) {
 					return player.a.total.add(1).pow(0.025);
-				};
+				}
 				const eff = player.a.total.add(1).pow(0.1);
 				const hardcap = new Decimal(5);
 				if (eff.gt(hardcap) || hasMilestone("m", 11)) return hardcap;
@@ -2784,7 +2784,7 @@ addLayer("a", {
 				if (getClickableState("a", 11) >= 5) {
 					if (options.nerdMode) text += "<br>formula: (x+1)^0.025";
 					return text;
-				};
+				}
 				if (hasMilestone("m", 11)) return "max effect";
 				if (eff.gte(5)) text += "<br>(hardcapped)";
 				if (options.nerdMode) text += "<br>formula: (x+1)^0.1";
@@ -2816,10 +2816,10 @@ addLayer("a", {
 				if (num > 0) {
 					for (let index = 0; index < num; index++) {
 						text += "<br>" + tmp.a.upgrades[this.upgrades[index]].title + "</b>";
-					};
+					}
 				} else {
 					text += "<br>none so far";
-				};
+				}
 				text += "<br><br>Cost: " + formatWhole(this.cost()) + " atoms<br><br>Bought: " + formatWhole(num) + "/" + formatWhole(this.upgrades.length);
 				if (tmp[this.layer].clickables[this.id].canClick) text = text.replace(/layer-a/g, "layer-a-dark");
 				else text = text.replace(/layer-a-dark/g, "layer-a");
@@ -2832,7 +2832,7 @@ addLayer("a", {
 				const num = getClickableState("a", 11) || 0;
 				if (player.mo.assimilating === this.layer) {
 					return this.assimilationReq[num] || Infinity;
-				};
+				}
 				return this.req[num] || Infinity;
 			},
 			canClick() {
@@ -2849,7 +2849,7 @@ addLayer("a", {
 				if (getClickableState("a", 11) >= this.upgrades.length) {
 					obj["background-color"] = "#77bf5f";
 					obj.cursor = "default";
-				};
+				}
 				return obj;
 			},
 		},
@@ -2863,7 +2863,7 @@ addLayer("a", {
 					let text = "Click to increase your total atoms by +" + formatWhole(this.effect()) + " (based on your atoms and <b" + getColorClass(this, REF) + "Atomic Reactor</b>s)";
 					if (options.nerdMode) text += "<br>formula: x^0.5 * 2.5^y";
 					return text;
-				};
+				}
 				return "Click to reset your atom upgrades. You need to have completed <b" + getColorClass(this, REF, "ds") + "Dreaded Science</b> to use this. Get 2 <b" + getColorClass(this, REF) + "Atomic Reactor</b>s to improve this.";
 			},
 			effect() { return player.a.points.pow(0.5).mul(2.5 ** getClickableState("a", 11)).floor() },
@@ -2873,7 +2873,7 @@ addLayer("a", {
 					player.a.total = player.a.total.add(this.effect());
 				} else {
 					player.a.upgrades = [];
-				};
+				}
 			},
 			style: {"min-height": "80px", width: "200px"},
 		},
@@ -2953,7 +2953,7 @@ addLayer("p", {
 				buyUpgrade("p", 34);
 				if (hasUpgrade("p", 34)) buyUpgrade("p", 35);
 				if (notSmart || hasUpgrade("p", 34)) buyUpgrade("p", 41);
-			};
+			}
 			if (hasUpgrade("p", 41)) {
 				buyUpgrade("p", 42);
 				buyUpgrade("p", 43);
@@ -2978,9 +2978,9 @@ addLayer("p", {
 					buyUpgrade("p", 82);
 					buyUpgrade("p", 83);
 					buyUpgrade("p", 84);
-				};
-			};
-		};
+				}
+			}
+		}
 	},
 	effect() {
 		let effBoost = new Decimal(0.01);
@@ -3011,23 +3011,23 @@ addLayer("p", {
 			if (hasUpgrade("p", 23) && hasUpgrade("p", 25)) player.p.holiness = player.p.holiness.add(player.p.divinity.mul(0.08).mul(mult));
 			else if (hasUpgrade("p", 23)) player.p.holiness = player.p.holiness.add(player.p.divinity.mul(0.06).mul(mult));
 			else player.p.holiness = player.p.holiness.add(player.p.divinity.mul(0.04).mul(mult));
-		};
+		}
 		if (hasUpgrade("p", 41) && resettingLayer == "p") {
 			if (hasUpgrade("p", 51) && hasUpgrade("p", 55)) player.p.hymns = player.p.hymns.add(player.p.holiness.div(175).floor());
 			else if (hasUpgrade("p", 51)) player.p.hymns = player.p.hymns.add(player.p.holiness.div(200).floor());
 			else player.p.hymns = player.p.hymns.add(player.p.holiness.div(250).floor());
-		};
+		}
 		if (layers[resettingLayer].row >= this.row) player.p.divinity = newDecimalZero();
 		if (layers[resettingLayer].row > this.row) {
 			layerDataReset("p", keep);
 			if (!keep.includes("holiness")) player.p.holiness = newDecimalZero();
 			if (!keep.includes("hymns")) player.p.hymns = newDecimalZero();
-		};
+		}
 	},
 	update(diff) {
 		if (tmp.p.effect.gt(0) && !tmp.p.deactivated) {
 			player.p.divinity = player.p.divinity.add(tmp.p.effect.mul(diff));
-		};
+		}
 		if (hasMilestone("s", 8)) {
 			let gen = milestoneEffect("s", 8);
 			if (hasMilestone("s", 16)) gen += milestoneEffect("s", 16);
@@ -3037,13 +3037,13 @@ addLayer("p", {
 				if (hasUpgrade("p", 23) && hasUpgrade("p", 25)) player.p.holiness = player.p.holiness.add(player.p.divinity.mul(0.08).mul(mult).mul(diff).mul(0.002));
 				if (hasUpgrade("p", 23)) player.p.holiness = player.p.holiness.add(player.p.divinity.mul(0.06).mul(mult).mul(diff).mul(0.002));
 				else player.p.holiness = player.p.holiness.add(player.p.divinity.mul(0.04).mul(mult).mul(diff).mul(0.002));
-			};
+			}
 			if (hasUpgrade("p", 41)) {
 				if (hasUpgrade("p", 51) && hasUpgrade("p", 55)) player.p.hymns = player.p.hymns.add(player.p.holiness.div(175).mul(diff).mul(0.002).floor());
 				else if (hasUpgrade("p", 51)) player.p.hymns = player.p.hymns.add(player.p.holiness.div(200).mul(diff).mul(0.002).floor());
 				else player.p.hymns = player.p.hymns.add(player.p.holiness.div(250).mul(diff).mul(0.002).floor());
-			};
-		};
+			}
+		}
 	},
 	hymnEffect() {
 		let exp = 0.15;
@@ -3053,8 +3053,8 @@ addLayer("p", {
 				else exp = 0.225;
 			} else {
 				exp = 0.2;
-			};
-		};
+			}
+		}
 		return player.p.hymns.add(1).pow(exp);
 	},
 	tabFormat: getTab("p"),
@@ -3093,8 +3093,8 @@ addLayer("p", {
 				obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " prayer" + (obj[key].requirement === 1 ? "" : "s");
 				obj[key].done = done.bind(null, obj[key].requirement);
 				delete obj[key].requirement;
-			};
-		};
+			}
+		}
 		return obj;
 	})(),
 	upgrades: {
@@ -3514,7 +3514,7 @@ addLayer("p", {
 					player.p.divinity = newDecimalZero();
 					player.p.holiness = newDecimalZero();
 					player.p.hymns = newDecimalZero();
-				};
+				}
 			},
 			unlocked() { return hasMilestone("s", 0) || isAssimilated(this.layer) || player.mo.assimilating === this.layer },
 		},
@@ -3554,9 +3554,9 @@ addLayer("s", {
 			if (hasUpgrade("p", 74)) {
 				if (hasUpgrade("p", 84)) return 3.3;
 				return 3.48;
-			};
+			}
 			return 4;
-		};
+		}
 		return 5;
 	},
 	canBuyMax() { return hasMilestone("s", 0) || player.r.total.gt(0) || player.w.unlocked },
@@ -3599,7 +3599,7 @@ addLayer("s", {
 				player.s.points = new Decimal(set);
 				player.s.best = new Decimal(set);
 				player.s.total = new Decimal(set);
-			};
+			}
 			if (hasMilestone("gi", 6) && resettingLayer == "gi") {
 				let set = 4;
 				if (hasMilestone("gi", 15)) set = 215;
@@ -3611,8 +3611,8 @@ addLayer("s", {
 				player.s.points = new Decimal(set);
 				player.s.best = new Decimal(set);
 				player.s.total = new Decimal(set);
-			};
-		};
+			}
+		}
 	},
 	resetsNothing() { return hasMilestone("s", 47) },
 	tabFormat: {
@@ -3872,7 +3872,7 @@ addLayer("s", {
 			delete obj[key].requirement;
 			if (+key >= 51) obj[key].unlocked = unlocked2;
 			else if (+key >= 14) obj[key].unlocked = unlocked1;
-		};
+		}
 		return obj;
 	})(),
 });
@@ -3902,8 +3902,8 @@ addLayer("d", {
 				if (hasMilestone("gi", 10)) work *= 2;
 				for (let index = 0; index < work && canBuyBuyable("d", 11); index++) {
 					buyBuyable("d", 11);
-				};
-			};
+				}
+			}
 			if (hasMilestone("s", 38) && player.s.auto_sacrifice) {
 				let work = 1;
 				if (getActivatedRelics() >= 17) work *= 2;
@@ -3914,8 +3914,8 @@ addLayer("d", {
 				if (hasMilestone("gi", 10)) work *= 2;
 				for (let index = 0; index < work && canBuyBuyable("d", 12); index++) {
 					buyBuyable("d", 12);
-				};
-			};
+				}
+			}
 			if (hasMilestone("s", 28) && player.s.auto_sacrificial_ceremony) {
 				let work = 1;
 				if (getActivatedRelics() >= 17) work *= 2;
@@ -3923,15 +3923,15 @@ addLayer("d", {
 				if (hasMilestone("gi", 10)) work *= 2;
 				for (let index = 0; index < work && canBuyBuyable("d", 21); index++) {
 					buyBuyable("d", 21);
-				};
-			};
-		};
+				}
+			}
+		}
 	},
 	doReset(resettingLayer) {},
 	update(diff) {
 		for (const id of [11, 12, 21]) {
 			if (player.d.buyables[id].gt(tmp.d.buyables[id].purchaseLimit)) player.d.buyables[id] = new Decimal(tmp.d.buyables[id].purchaseLimit);
-		};
+		}
 	},
 	devotion() { return tmp.d.buyables[11].devotion.add(tmp.d.buyables[12].devotion).add(tmp.d.buyables[21].devotion) },
 	devotionEffect() {
@@ -4073,7 +4073,7 @@ addLayer("g", {
 			buyBuyable("g", 11);
 			buyBuyable("g", 12);
 			buyBuyable("g", 21);
-		};
+		}
 	},
 	doReset(resettingLayer) {},
 	glowGain() {
@@ -4220,7 +4220,7 @@ addLayer("r", {
 	automate() {
 		if (hasMilestone("w", 3) && player.r.auto_activate) {
 			if (layers.r.challenges[11].canComplete()) player.r.challenges[11] += getRelicActivationBulk();
-		};
+		}
 		if (hasMilestone("w", 4) && player.r.auto_upgrade_1) buyUpgrade("r", 11);
 		if (hasMilestone("w", 4) && player.r.auto_upgrade_2) buyUpgrade("r", 12);
 		if (hasMilestone("w", 4) && player.r.auto_upgrade_3) buyUpgrade("r", 13);
@@ -4228,26 +4228,26 @@ addLayer("r", {
 			updateBuyableTemp(this.layer);
 			for (const id in layers[this.layer].buyables) {
 				buyBuyable(this.layer, id);
-			};
-		};
+			}
+		}
 	},
 	effect() {
 		let effBoost1 = newDecimalOne();
-		let effex1 = newDecimalOne();
+		let effExp1 = newDecimalOne();
 		let effBoost2 = newDecimalOne();
 		let effBoost3 = newDecimalOne();
 		if (hasBuyable("d", 12)) effBoost1 = effBoost1.mul(buyableEffect("d", 12));
 		if (getActivatedRelics() >= 3) {
 			effBoost1 = effBoost1.mul(10000);
-			effex1 = new Decimal(3.5);
-		};
-		if (getActivatedRelics() >= 4 && challengeEffect("r", 11)[1]) effex1 = effex1.mul(challengeEffect("r", 11)[1]);
-		if (getActivatedRelics() >= 6) effex1 = effex1.mul(5);
+			effExp1 = new Decimal(3.5);
+		}
+		if (getActivatedRelics() >= 4 && challengeEffect("r", 11)[1]) effExp1 = effExp1.mul(challengeEffect("r", 11)[1]);
+		if (getActivatedRelics() >= 6) effExp1 = effExp1.mul(5);
 		if (getActivatedRelics() >= 1 && challengeEffect("r", 11)[0]) {
 			effBoost2 = effBoost2.mul(challengeEffect("r", 11)[0]);
 			effBoost3 = effBoost3.mul(challengeEffect("r", 11)[0]);
-		};
-		let eff1 = player.r.points.mul(effBoost1).add(1).pow(1.1).pow(effex1);
+		}
+		let eff1 = player.r.points.mul(effBoost1).add(1).pow(1.1).pow(effExp1);
 		eff1 = softcap(eff1, new Decimal(SOFTCAPS.r_eff1[0]()), SOFTCAPS.r_eff1[1]);
 		return [eff1, player.r.points.add(1).pow(0.5).mul(effBoost2), player.r.points.mul(100).add(1).pow(0.25).mul(effBoost3)];
 	},
@@ -4268,14 +4268,14 @@ addLayer("r", {
 		let save = 0;
 		if (hasMilestone("w", 2) && resettingLayer == "w") {
 			save = getActivatedRelics();
-		};
+		}
 		if (layers[resettingLayer].row > this.row) layerDataReset("r", keep);
 		if (save > 0) {
 			player.r.points = new Decimal(save);
 			player.r.best = new Decimal(save);
 			player.r.total = new Decimal(save);
 			player.r.challenges[11] = save;
-		};
+		}
 	},
 	resetsNothing() { return hasMilestone("w", 4) },
 	lightGain(activating = inChallenge("r", 11)) {
@@ -4297,7 +4297,7 @@ addLayer("r", {
 				if (hasMilestone("s", 52)) gain = gain.mul(3);
 				// hardcap
 				if (gain.gt(1e25)) gain = new Decimal(1e25);
-			};
+			}
 			// mul (after hardcap)
 			if (getPurifiedDemonSouls() >= 6 && challengeEffect("ds", 101)[2]) gain = gain.mul(challengeEffect("ds", 101)[2]);
 			if (tmp.g.glowEffect.gt(1)) gain = gain.mul(tmp.g.glowEffect);
@@ -4307,15 +4307,15 @@ addLayer("r", {
 			gain = applyUpgrades(gain, {m: [61], pl: [54]});
 			// pow (after hardcap)
 			if (hasMilestone("mo", 3)) gain = gain.pow(1.2);
-		};
+		}
 		// add portion of best
 		let portion = 0;
 		for (const id of [3, 7, 15, 16, 17]) {
 			if (hasMilestone("m", id)) portion += milestoneEffect("m", id);
-		};
+		}
 		if (portion > 0) {
 			gain = gain.add(player.r.lightGainBest.mul(portion));
-		};
+		}
 		// return
 		return gain;
 	},
@@ -4328,7 +4328,7 @@ addLayer("r", {
 			if (potentialLightGain.gt(player.r.lightGainBest)) player.r.lightGainBest = potentialLightGain;
 		} else {
 			if (tmp.r.lightGain.gt(player.r.lightGainBest)) player.r.lightGainBest = tmp.r.lightGain;
-		};
+		}
 		// round up activation to bulk
 		const bulk = getRelicActivationBulk();
 		if (bulk > 1) player.r.challenges[11] = Math.ceil(player.r.challenges[11] / bulk) * bulk;
@@ -4359,7 +4359,7 @@ addLayer("r", {
 				} else {
 					if (hasActivatedMaxRelics()) text = "You have " + format(player.r.light) + " light.<br>(" + format(tmp.r.lightGain) + "/sec)<br>";
 					else text = "You have " + format(player.r.light) + "/" + format(getActivationReq()) + " light.<br>(" + format(tmp.r.lightGain) + "/sec)<br>";
-				};
+				}
 				if (options.nerdMode) text += "Best: (" + format(player.r.lightGainBest) + "/sec)<br>";
 				return text;
 			},
@@ -4622,7 +4622,7 @@ addLayer("r", {
 			else obj[key].done = done.bind(null, obj[key].requirement);
 			delete obj[key].requirement;
 			if (+key >= 4) obj[key].unlocked = unlocked;
-		};
+		}
 		return obj;
 	})(),
 });
@@ -4673,8 +4673,8 @@ addLayer("m", {
 		if (hasMilestone("w", 2) && player[this.layer].auto_upgrades) {
 			for (const id in tmp[this.layer].upgrades) {
 				if (id < (hasMilestone("ch", 27) ? 70 : 60)) buyUpgrade(this.layer, id);
-			};
-		};
+			}
+		}
 	},
 	effect() {
 		let eff = player.m.best.mul(0.5).add(1).pow(0.99);
@@ -4819,7 +4819,7 @@ addLayer("m", {
 			obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " total molecule" + (obj[key].requirement === 1 ? "" : "s");
 			obj[key].done = done.bind(null, obj[key].requirement);
 			delete obj[key].requirement;
-		};
+		}
 		return obj;
 	})(),
 	upgrades: {
@@ -5002,7 +5002,7 @@ addLayer("m", {
 				if (options.nerdMode) {
 					if (hasUpgrade("m", 62)) text += "<br>formula: (log10(x+1)+1)^10";
 					else text += "<br>formula: (log10(x+1)+1)^0.5";
-				};
+				}
 				return text;
 			},
 			unlocked() { return (isAssimilated(this.layer) || player.mo.assimilating === this.layer) && hasUpgrade("m", 51) && hasUpgrade("m", 52) && hasUpgrade("m", 53) },
@@ -5087,29 +5087,29 @@ addLayer("gi", {
 			for (let index = 0; index < work; index++) {
 				if (!canBuyBuyable("gi", 11)) break;
 				buyBuyable("gi", 11);
-			};
+			}
 			if (layers.gi.buyables[12].unlocked()) {
 				for (let index = 0; index < work; index++) {
 					if (!canBuyBuyable("gi", 12)) break;
 					buyBuyable("gi", 12);
-				};
-			};
-		};
+				}
+			}
+		}
 		if (hasMilestone("ch", 28) && player[this.layer].auto_upgrades) {
 			for (const id in tmp[this.layer].upgrades) {
 				buyUpgrade(this.layer, id);
-			};
-		};
+			}
+		}
 	},
 	effect() {
 		let effBase = new Decimal(2);
 		if (hasBuyable("gi", 11)) effBase = effBase.add(buyableEffect("gi", 11));
 		if (hasMilestone("gi", 19) && player.h.limitsBroken >= 4) {
 			return player.gi.points.div(100).add(effBase).pow(0.25).min(1e100);
-		};
+		}
 		if (hasMilestone("gi", 18) && player.h.limitsBroken >= 4) {
 			return effBase.pow(player.gi.total.pow(1.454));
-		};
+		}
 		let eff = effBase.pow(player.gi.total);
 		eff = softcap(eff, new Decimal(SOFTCAPS.gi_eff[0]()), SOFTCAPS.gi_eff[1]);
 		return eff;
@@ -5117,7 +5117,7 @@ addLayer("gi", {
 	effectDescription() {
 		if (hasMilestone("gi", 19) && player.h.limitsBroken >= 4) {
 			return "which multiplies sanctum gain and glow gain by <h2 class='layer-gi'>" + format(tmp.gi.effect) + "</h2>x";
-		};
+		}
 		let text = "which multiplies prayer gain by <h2 class='layer-gi'>" + format(tmp.gi.effect) + "</h2>x (based on total)";
 		if (tmp.gi.effect.gte(SOFTCAPS.gi_eff[0]())) text += " (softcapped)";
 		return text;
@@ -5238,10 +5238,10 @@ addLayer("gi", {
 				obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " good influence";
 				obj[key].done = done.bind(null, obj[key].requirement);
 				delete obj[key].requirement;
-			};
+			}
 			if (+key >= 18) obj[key].unlocked = unlockedLimitsBroken.bind(null, +key);
 			else if (+key >= 2) obj[key].unlocked = unlocked.bind(null, +key);
-		};
+		}
 		return obj;
 	})(),
 	buyables: {
@@ -5364,17 +5364,11 @@ addLayer("ei", {
 	},
 	softcaps: [new Decimal(25_000_000), new Decimal(50_000_000), new Decimal(100_000_000)],
 	softcapPower() {
-		let power = 0.1;
-		if (getBuyableAmount("pl", 22).gte(10)) {
-			power = 0.41;
-		} else if (getBuyableAmount("pl", 22).gte(6)) {
-			power = 0.4;
-		} else if (getBuyableAmount("pl", 22).gte(5)) {
-			power = 0.3;
-		} else if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
-			power = 0.2;
-		}
-		return power;
+		if (getBuyableAmount("pl", 22).gte(10)) return 0.41;
+		if (getBuyableAmount("pl", 22).gte(6)) return 0.4;
+		if (getBuyableAmount("pl", 22).gte(5)) return 0.3;
+		if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) return 0.2;
+		return 0.1;
 	},
 	autoPrestige() { return (hasMilestone("w", 3) || hasUpgrade("pl", 64)) && (!hasMilestone("cl", 0) || player.ei.auto_prestige) },
 	hotkeys: [{key: "E", description: "Shift-E: Reset for evil influence", onPress() { if (canReset(this.layer)) doReset(this.layer) }}],
@@ -5384,8 +5378,8 @@ addLayer("ei", {
 		if (hasMilestone("w", 1) && player[this.layer].auto_upgrades) {
 			for (const id in tmp[this.layer].upgrades) {
 				buyUpgrade(this.layer, id);
-			};
-		};
+			}
+		}
 	},
 	effect() {
 		// first effect
@@ -5410,7 +5404,7 @@ addLayer("ei", {
 		let eff2 = newDecimalOne();
 		if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
 			eff2 = player.ei.points.div(1000).add(1).pow(0.015);
-		};
+		}
 		// return
 		return [eff1, eff2];
 	},
@@ -5418,7 +5412,7 @@ addLayer("ei", {
 		let text = "which generates <h2 class='layer-ei'>" + format(tmp.ei.effect[0]) + "</h2> evil power per second";
 		if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
 			text += " and divides the good influence cost of war by /<h2 class='layer-ei'>" + format(tmp.ei.effect[1]) + "</h2>";
-		};
+		}
 		return text;
 	},
 	doReset(resettingLayer) {
@@ -5435,7 +5429,7 @@ addLayer("ei", {
 	update(diff) {
 		if (tmp.ei.effect[0]?.gt(0) && !tmp.ei.deactivated) {
 			player.ei.power = player.ei.power.add(tmp.ei.effect[0].mul(diff));
-		};
+		}
 	},
 	tabFormat: {
 		"Cycle of Evil": {
@@ -5485,9 +5479,9 @@ addLayer("ei", {
 				obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " total evil influence";
 				obj[key].done = done.bind(null, obj[key].requirement);
 				delete obj[key].requirement;
-			};
+			}
 			if (+key >= 1) obj[key].unlocked = unlocked.bind(null, +key);
-		};
+		}
 		return obj;
 	})(),
 	upgrades: {
@@ -5826,7 +5820,7 @@ addLayer("ei", {
 				let text = "Unlock Wars";
 				if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
 					text += " and exponentiate <b" + getColorClass(this, REF, "s") + "Glow</b> gain by ^1.1";
-				};
+				}
 				return text;
 			},
 			rewardEffect: 1.1,
@@ -5911,7 +5905,7 @@ addLayer("w", {
 		let mult = newDecimalOne();
 		if (isAssimilated("ei") || player.mo.assimilating === "ei") {
 			mult = mult.div(tmp.ei.effect[1]);
-		};
+		}
 		return mult;
 	},
 	baseAmount() { return player.gi.points.div(this.giCostMult()).min(player.ei.points) },
@@ -5966,8 +5960,8 @@ addLayer("w", {
 			updateBuyableTemp(this.layer);
 			for (const id in layers[this.layer].buyables) {
 				buyBuyable(this.layer, id);
-			};
-		};
+			}
+		}
 	},
 	effect() { return [
 		new Decimal(1e10).pow(player.w.points),
@@ -5989,7 +5983,7 @@ addLayer("w", {
 		} else if (hasMilestone("ch", 0) && resettingLayer == "ch") {
 			save = player.ch.points;
 			if (save.gt(player.w.points)) save = player.w.points;
-		};
+		}
 		if (hasMilestone("ch", 1) && resettingLayer == "ch") keep.push("milestones");
 		if (layers[resettingLayer].row > this.row) {
 			layerDataReset("w", keep);
@@ -5997,8 +5991,8 @@ addLayer("w", {
 				player.w.points = save;
 				player.w.best = save;
 				player.w.total = save;
-			};
-		};
+			}
+		}
 	},
 	resetsNothing() { return hasMilestone("w", 17) || hasUpgrade("pl", 72) },
 	tabFormat: {
@@ -6108,7 +6102,7 @@ addLayer("w", {
 			obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " war" + (obj[key].requirement === 1 ? "" : "s");
 			obj[key].done = done.bind(null, obj[key].requirement);
 			delete obj[key].requirement;
-		};
+		}
 		return obj;
 	})(),
 	bars: {
@@ -6209,7 +6203,7 @@ addLayer("w", {
 				if (options.nerdMode) {
 					if (player.h.limitsBroken >= 1) text += "<br>formula: (y((x+1)^0.025)+1)^0.05";
 					else text += "<br>formula: (y((x+1)^0.025)+1)^0.025";
-				};
+				}
 				return text;
 			},
 			currencyDisplayName: "sanctums",
@@ -6237,7 +6231,7 @@ addLayer("w", {
 				if (options.nerdMode) {
 					if (hasMilestone("ch", 8)) text += "<br>formula: (x+1)^7.5 + 2.5^x - 1";
 					else text += "<br>formula: (x+1)^3.25";
-				};
+				}
 				return text;
 			},
 			costDisplay(cost) { return "Cost: " + formatWhole(cost) + " GI and " + formatWhole(cost) + " EI" },
@@ -6346,25 +6340,25 @@ addLayer("cl", {
 	automate() {
 		if (hasMilestone("w", 14) && player.cl.auto_tissues) {
 			[21, 13, 12, 11].forEach(id => buyBuyable("cl", id));
-		};
+		}
 		if (hasMilestone("ch", 1)) {
 			if (player.cl.auto_buyable_31) buyBuyable("cl", 31);
 			if (player.cl.auto_buyable_32) {
 				buyBuyable("cl", 32);
 				if (hasMilestone("ch", 22)) buyBuyable("cl", 32);
-			};
+			}
 			if (player.cl.auto_buyable_33) buyBuyable("cl", 33);
-		};
+		}
 		if (hasMilestone("ch", 6)) {
 			if (player.cl.auto_buyable_41) buyBuyable("cl", 41);
 			if (player.cl.auto_buyable_42) buyBuyable("cl", 42);
 			if (player.cl.auto_buyable_43) buyBuyable("cl", 43);
-		};
+		}
 		if (hasMilestone("ch", 7)) {
 			if (player.cl.auto_buyable_51) buyBuyable("cl", 51);
 			if (player.cl.auto_buyable_52) buyBuyable("cl", 52);
 			if (player.cl.auto_buyable_53) buyBuyable("cl", 53);
-		};
+		}
 	},
 	doReset(resettingLayer) {
 		let keep = ["auto_tissues", "auto_buyable_31", "auto_buyable_32", "auto_buyable_33", "auto_buyable_41", "auto_buyable_42", "auto_buyable_43", "auto_buyable_51", "auto_buyable_52", "auto_buyable_53"];
@@ -6476,8 +6470,8 @@ addLayer("cl", {
 				obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " total cellular life";
 				obj[key].done = done.bind(null, obj[key].requirement);
 				delete obj[key].requirement;
-			};
-		};
+			}
+		}
 		return obj;
 	})(),
 	buyables: {
@@ -6500,7 +6494,7 @@ addLayer("cl", {
 				if (options.nerdMode) {
 					if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) text += "<br>formulas: (x+1)^0.05<br>and 1.1^x";
 					else text += "<br>formulas: (x+1)^0.05<br>and (x+1)^1.5";
-				};
+				}
 				return text;
 			},
 		},
@@ -6523,7 +6517,7 @@ addLayer("cl", {
 				if (options.nerdMode) {
 					if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) text += "<br>formulas: (x+1)^0.0175<br>and (x+1)^0.55";
 					else text += "<br>formulas: (x+1)^0.0175<br>and (x+1)^0.5";
-				};
+				}
 				return text;
 			},
 			unlocked() { return hasMilestone("cl", 1) },
@@ -6547,7 +6541,7 @@ addLayer("cl", {
 				if (options.nerdMode) {
 					if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) text += "<br>formulas: (x+1)^0.025<br>and (x+1)^0.8";
 					else text += "<br>formulas: (x+1)^0.025<br>and (x+1)^0.75";
-				};
+				}
 				return text;
 			},
 			unlocked() { return hasMilestone("cl", 3) },
@@ -6662,7 +6656,7 @@ addLayer("cl", {
 					if (hasMilestone("w", 20)) text += "<br>formulas: 1,000((1.36^x)-1)<br>and (50x+1)^3";
 					else if (hasMilestone("w", 19)) text += "<br>formulas: 1,000((1.175^x)-1)<br>and (25x+1)^3";
 					else text += "<br>formulas: 1,000((1.025^x)-1)<br>and (7.5x+1)^2";
-				};
+				}
 				return text;
 			},
 			currencyDisplayName: "protein",
@@ -6714,7 +6708,7 @@ addLayer("cl", {
 				if (options.nerdMode) {
 					if (hasMilestone("w", 20)) text += "<br>formula: (x+1)^0.155";
 					else text += "<br>formula: (x+1)^0.125";
-				};
+				}
 				return text;
 			},
 			currencyDisplayName: "protein",
@@ -6753,7 +6747,7 @@ addLayer("ch", {
 		if (this.getResetGain().gt(0) || player.ch.unlocked) {
 			obj["background-image"] = "radial-gradient(#FFFFFF, #4CED13, #D2D237, #DB5196, #710CC4, #E36409, #BA0035, #4D2FE0, #FDBBFF, #AAFF00, #B9A975, #00CCCC, #08FF87, #FF4400, #A0A0A0, #008800, #FFFFFF, #FFFFFF, #FFFFFF, #FFFFFF, #FFFFFF, #FFFFFF, #FFFFFF, #FFFFFF)";
 			obj["border-width"] = 0;
-		};
+		}
 		return obj;
 	},
 	branches: ["pl"],
@@ -6775,7 +6769,7 @@ addLayer("ch", {
 	getResetGain() {
 		if (hasMilestone("pl", 0)) {
 			return getResetGain("ch", "static");
-		};
+		}
 		if (tmp.ch.baseAmount.lt(tmp.ch.requires)) return newDecimalZero();
 		let gain = tmp.ch.baseAmount.sub(tmp.ch.requires);
 		if (player.ch.points.gt(102)) gain = newDecimalZero();
@@ -6791,7 +6785,7 @@ addLayer("ch", {
 	getNextAt(canMax = false) {
 		if (hasMilestone("pl", 0)) {
 			return getNextAt("ch", canMax, "static");
-		};
+		}
 		let next = player.ch.points.div(tmp.ch.gainExp);
 		if (player.ch.points.gt(102)) next = newDecimalInf();
 		else if (player.ch.points.gt(97)) next = next.mul(400).sub(32870);
@@ -6823,7 +6817,7 @@ addLayer("ch", {
 			if (canCompleteChallenge("ch", 11)) player.ch.challenges[11]++;
 			if (canCompleteChallenge("ch", 12)) player.ch.challenges[12]++;
 			if (getBuyableAmount("pl", 21).gte(1) && canCompleteChallenge("ch", 21)) player.ch.challenges[21]++;
-		};
+		}
 	},
 	effect() { return [
 		new Decimal(hasMilestone("ch", 15) ? "e1e11" : "1e1000").pow(player.ch.points),
@@ -6928,7 +6922,7 @@ addLayer("ch", {
 					let base = (player.ch.challenges[11] + player.ch.challenges[12]) / 250 + 1;
 					if (getBuyableAmount("pl", 21).gte(1)) {
 						base = (player.ch.challenges[11] + player.ch.challenges[12] + player.ch.challenges[21]) / 250 + 1;
-					};
+					}
 					if (hasMilestone("ch", 21)) return base ** 6;
 					if (hasMilestone("ch", 20)) return base ** 3.5;
 					if (hasMilestone("ch", 19)) return base ** 3.325;
@@ -7128,10 +7122,10 @@ addLayer("ch", {
 				obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " chaos";
 				obj[key].done = done.bind(null, obj[key].requirement);
 				delete obj[key].requirement;
-			};
+			}
 			if (+key >= 33) obj[key].unlocked = unlockedPL;
 			else if (+key >= 11) obj[key].unlocked = unlockedMO;
-		};
+		}
 		return obj;
 	})(),
 	challenges: {
@@ -7188,7 +7182,7 @@ addLayer("ch", {
 				if (options.nerdMode) {
 					if (hasMilestone("ch", 13)) text += "<br>formula: (x+1)^0.2";
 					else text += "<br>formula: (6.32x+1)^0.005";
-				};
+				}
 				return text;
 			},
 			doReset: true,
@@ -7286,7 +7280,7 @@ addLayer("mo", {
 			let exp = 0.15;
 			if (hasMilestone("mo", 0)) exp = 0.1666;
 			return player.mo.points.add(1).pow(exp);
-		};
+		}
 		return newDecimalOne();
 	},
 	effectDescription() {
@@ -7329,7 +7323,7 @@ addLayer("mo", {
 					text += "<br><br>Click here to exit the search.";
 				} else {
 					text += "Begin an Assimilation search.<br><br>Req: " + formatWhole(c.req) + " multicellular organisms";
-				};
+				}
 				text += "<br><br>Assimilated layers: " + formatWhole(player.mo.assimilated.length) + "/" + formatWhole(c.limit);
 				return text;
 			},
@@ -7348,7 +7342,7 @@ addLayer("mo", {
 					player.points = newDecimalZero();
 					for (let index = 0; index < player.mo.assimilated.length; index++) {
 						tmp[player.mo.assimilated[index]].doReset("mo");
-					};
+					}
 					tmp[player.mo.assimilating].doReset("mo");
 					player.mo.assimilating = null;
 					unlockNonAssimilatedLayers();
@@ -7358,14 +7352,14 @@ addLayer("mo", {
 				} else {
 					setClickableState("mo", 11, true);
 					lockNonAssimilatedLayers();
-				};
+				}
 			},
 			style() {
 				let obj = {width: "200px", height: "200px"};
 				if (player.mo.assimilated.length >= tmp.mo.clickables[11].limit) {
 					obj["background-color"] = "#77bf5f";
 					obj.cursor = "default";
-				};
+				}
 				return obj;
 			},
 		},
@@ -7379,7 +7373,7 @@ addLayer("mo", {
 				if (getClickableState("mo", 21)) {
 					obj["background-color"] = "#77bf5f";
 					obj.cursor = "default";
-				};
+				}
 				return obj;
 			},
 			unlocked() { return player.mo.assimilated.length >= 15 },
@@ -7548,10 +7542,10 @@ addLayer("mo", {
 				obj[key].requirementDescription = "Tier " + ((+key) + 1) + ": [" + formatWhole(obj[key].requirement) + "]";
 				obj[key].done = done.bind(null, obj[key].requirement);
 				delete obj[key].requirement;
-			};
+			}
 			obj[key].popupTitle = "Attuning...";
 			obj[key].unlocked = unlocked;
-		};
+		}
 		return obj;
 	})(),
 });
@@ -7609,7 +7603,7 @@ addLayer("pl", {
 	update(diff) {
 		if (!inChallenge("ds", 101)) {
 			player.pl.air = player.pl.air.add(tmp.pl.effect.mul(diff));
-		};
+		}
 	},
 	tabFormat: {
 		Progress: {
@@ -7664,8 +7658,8 @@ addLayer("pl", {
 				obj[key].requirementDescription = simpleFormatWhole(obj[key].requirement) + " planet" + (obj[key].requirement === 1 ? "" : "s");
 				obj[key].done = done.bind(null, obj[key].requirement);
 				delete obj[key].requirement;
-			};
-		};
+			}
+		}
 		return obj;
 	})(),
 	buyables: {

@@ -19,7 +19,7 @@ function getStartOptions() {
 		disableGlitchText: false,
 		bgMode: 1,
 	});
-};
+}
 
 const optionGrid = [
 	[
@@ -53,7 +53,7 @@ const optionGrid = [
 function formatOpt(value) {
 	if (value) return "ON";
 	return "OFF";
-};
+}
 
 function toggleOpt(name) {
 	// toggle option
@@ -61,20 +61,20 @@ function toggleOpt(name) {
 	// special
 	if (name == "hqTree") changeTreeQuality();
 	else if (name == "forceOneTab") needsCanvasUpdate = true;
-};
+}
 
 const pausedDisplay = "Paused. Press = to unpause.";
 
 function togglePause() {
 	if (player.devSpeed == 0) player.devSpeed = 1;
 	else player.devSpeed = 0;
-};
+}
 
 function onKeyDown(key) {
 	if (focused || ctrlDown) return;
 	if (key == "-" || key == "_") options.nerdMode = !options.nerdMode;
 	if (key == "=" || key == "+") togglePause();
-};
+}
 
 const COLOR_DISPLAY_MODES = ["ALL (recommended)", "ONLY SPECIAL", "SPECIAL AND TITLES", "SPECIAL AND REFRENCES"];
 
@@ -85,12 +85,12 @@ let colorValue = [[true, true], "normal"];
 function adjustColorDispMode() {
 	options.colorDisplayMode = (options.colorDisplayMode + 1) % COLOR_DISPLAY_MODES.length;
 	calculateColorValue();
-};
+}
 
 function adjustColorDisp() {
 	options.colorDisplay = (options.colorDisplay + 1) % COLOR_DISPLAYS.length;
 	calculateColorValue();
-};
+}
 
 function calculateColorValue() {
 	switch (options.colorDisplayMode) {
@@ -106,7 +106,7 @@ function calculateColorValue() {
 		case 3:
 			colorValue[0] = [false, true];
 			break;
-	};
+	}
 	switch (options.colorDisplay) {
 		case 0:
 			colorValue[1] = "normal";
@@ -117,12 +117,12 @@ function calculateColorValue() {
 		case 2:
 			colorValue[1] = "none";
 			break;
-	};
-};
+	}
+}
 
 const BG_MODES = ["FANCY - ALL", "FANCY - ONLY UNLOCKED", "PLAIN"];
 
 function changeBgMode() {
 	options.bgMode = (options.bgMode + 1) % BG_MODES.length;
 	refreshParticles();
-};
+}

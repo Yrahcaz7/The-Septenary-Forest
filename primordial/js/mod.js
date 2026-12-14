@@ -202,7 +202,7 @@ function changelog() {
 			- Added six upgrades to essence.<br>
 			- Added one rebuyable to essence.<br>
 	<br>`;
-};
+}
 
 const LAYER_ORDER = ["", "e", "c", "q", "sp", "h", "ds", "a", "p", "s", "r", "m", "gi", "ei", "w", "cl", "ch", "mo", "pl"];
 
@@ -219,11 +219,11 @@ const REF = 1;
 function getColorClass(obj, type, layer = obj.layer, plain = false) {
 	if (!colorValue[0][type] || colorValue[1] == "none" || obj.layer === undefined) {
 		return ">";
-	};
+	}
 	if (colorValue[1] == "dark" || layer == "q" || layer == "h" || layer == "r" || layer == "ei" || layer == "w" || layer == "mo") {
 		if (plain) return ` class="layer-${layer}">`;
 		return ` class="layer-${layer}-dark">`;
-	};
+	}
 	const darkMax = (layer == "e" || layer == "m");
 	let isDark = false;
 	if (plain) {
@@ -239,22 +239,22 @@ function getColorClass(obj, type, layer = obj.layer, plain = false) {
 		isDark = (darkMax && hasMilestone(obj.layer, obj.id));
 	} else { // upgrades
 		isDark = ((canAffordUpgrade(obj.layer, obj.id) && !hasUpgrade(obj.layer, obj.id)) || (darkMax && hasUpgrade(obj.layer, obj.id)));
-	};
+	}
 	if (isDark) return ` class="layer-${layer}-dark">`;
 	if (layer == "m") return ` class="layer-${layer}-light">`;
 	return ` class="layer-${layer}">`;
-};
+}
 
 function simpleFormatWhole(num) {
 	if (typeof num === "string") {
 		let parts = num.split("e");
 		if (parts[1].length >= 5) parts[1] = parts[1].replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
 		return parts.join("e");
-	};
+	}
 	if (num >= 1e9) return num.toExponential().replace("+", "");
 	if (num >= 1e3) return num.toFixed(0).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1,");
 	return num.toFixed(0);
-};
+}
 
 function getDevotionBuyableBulk() {
 	let bulk = 1;
@@ -270,48 +270,48 @@ function getDevotionBuyableBulk() {
 	if (hasMilestone("ch", 10)) bulk *= 2;
 	if (isAssimilated("s") || player.mo.assimilating === "s") bulk *= 10;
 	return bulk;
-};
+}
 
 function relicsPermanentlyActive() {
 	return getBuyableAmount("pl", 31).gte(2);
-};
+}
 
 function hasActivatedMaxRelics() {
 	return maxedChallenge("r", 11) || relicsPermanentlyActive();
-};
+}
 
 function getActivatedRelics() {
 	if (relicsPermanentlyActive()) return player.r.points;
 	return Math.min(challengeCompletions("r", 11), player.r.points.toNumber());
-};
+}
 
 function getActivationReq() {
 	let scaleBase = new Decimal(5);
 	if (isAssimilated("r") || player.mo.assimilating === "r") scaleBase = scaleBase.sub(2);
 	if (hasMilestone("r", 0)) scaleBase = scaleBase.sub(1);
 	return scaleBase.pow(getActivatedRelics()).mul(20000);
-};
+}
 
 function getRelicActivationBulk() {
 	let bulk = 1;
 	if (hasMilestone("ch", 32)) bulk *= 10;
 	if (hasMilestone("pl", 1)) bulk *= 10;
 	return bulk;
-};
+}
 
 function getPurifiedDemonSouls() {
 	return Math.min(challengeCompletions("ds", 101), player.ds.points.toNumber());
-};
+}
 
 function getPurificationReq() {
 	return new Decimal(1000).pow(new Decimal(getPurifiedDemonSouls()).add(1));
-};
+}
 
 function getQuarkBuyableBulk() {
 	let bulk = 1;
 	if (hasMilestone("ch", 30)) bulk *= 10;
 	return bulk;
-};
+}
 
 function buyGoodInfluenceBuyable(obj) {
 	if (hasMilestone("ch", 27)) {
@@ -327,8 +327,8 @@ function buyGoodInfluenceBuyable(obj) {
 		if (hasMilestone("ch", 2)) player.gi.total = player.gi.total.add(obj.cost());
 		else player.gi.points = player.gi.points.sub(obj.cost());
 		player[obj.layer].buyables[obj.id] = player[obj.layer].buyables[obj.id].add(1);
-	};
-};
+	}
+}
 
 function getCellularLifeBuyableBulk() {
 	let bulk = 1;
@@ -337,14 +337,14 @@ function getCellularLifeBuyableBulk() {
 	if (hasMilestone("pl", 4)) bulk *= 10;
 	if (hasMilestone("pl", 6)) bulk *= 2;
 	return bulk;
-};
+}
 
 function getInfluenceBulk() {
 	let bulk = 1;
 	if (hasMilestone("pl", 3)) bulk *= 5;
 	if (hasMilestone("pl", 6)) bulk *= 2;
 	return bulk;
-};
+}
 
 function getKeepFromPlanets(resettingLayer) {
 	let keep = [];
@@ -356,13 +356,13 @@ function getKeepFromPlanets(resettingLayer) {
 		if (hasMilestone("pl", 0)) keep.push("milestones");
 		if (hasMilestone("pl", 1)) keep.push("challenges");
 		if (hasMilestone("pl", 2)) keep.push("upgrades");
-	};
+	}
 	return keep;
-};
+}
 
 function canGenPoints() {
 	return !inChallenge("r", 11);
-};
+}
 
 function getPointGen() {
 	// init
@@ -370,7 +370,7 @@ function getPointGen() {
 	// mul
 	for (const sequence of [["e", [11, 12, 33]], ["e", [21, 23, 31]], ["q", [12, 13]], ["q", [34, 35, 41]], ["h", [11, 21, 31, 41]]]) {
 		gain = applyUpgradeSquence(gain, ...sequence);
-	};
+	}
 	gain = applyUpgrades(gain, {e: [32], q: [55], h: [73], p: [72, 82], m: [52], pl: [11]});
 	if (hasBuyable("c", 11)) gain = gain.mul(buyableEffect("c", 11));
 	if (hasBuyable("sp", 13)) gain = gain.mul(buyableEffect("sp", 13)[0]);
@@ -395,9 +395,9 @@ function getPointGen() {
 	gain = softcap(gain, new Decimal(SOFTCAPS.points[0]), SOFTCAPS.points[1]());
 	// return
 	return gain;
-};
+}
 
-function addedPlayerData() { return {} };
+function addedPlayerData() { return {} }
 
 const displayThings = [
 	() => { if (tmp.gameEnded) return "You beat the game!<br>For now..." },
@@ -408,15 +408,17 @@ const endPoints = new Decimal("e1e264");
 function onLoad() {
 	calculateColorValue();
 	generateParticles();
-};
+}
 
 const generateParticles = (() => {
 	const minDist = 50;
 	const pointBulk = 5;
 	const cellSize = minDist / Math.SQRT2;
+
 	let points = [];
 	let activePoints = [];
 	let grid = [];
+
 	// if the point fits, returns true and adds the point
 	function addPoint(x, y) {
 		const coords = [Math.trunc(x / cellSize), Math.trunc(y / cellSize)];
@@ -425,15 +427,16 @@ const generateParticles = (() => {
 				const p_i = grid[p_x][p_y];
 				if (p_i >= 0 && (points[p_i][0] - x) ** 2 + (points[p_i][1] - y) ** 2 < minDist ** 2) {
 					return false;
-				};
-			};
-		};
+				}
+			}
+		}
 		const index = points.length;
 		points.push([x, y]);
 		activePoints.push(index);
 		grid[coords[0]][coords[1]] = index;
 		return true;
-	};
+	}
+
 	return () => {
 		// initialize variables
 		points = [];
@@ -443,8 +446,8 @@ const generateParticles = (() => {
 			grid[x] = [];
 			for (let y = 0; y <= innerHeight / cellSize; y++) {
 				grid[x][y] = -1;
-			};
-		};
+			}
+		}
 		// generate points using Bridson’s algorithm for Poisson disk sampling
 		addPoint(innerWidth / 2, innerHeight / 2);
 		while (activePoints.length > 0) {
@@ -457,12 +460,12 @@ const generateParticles = (() => {
 				const y = Math.min(Math.max(points[p_i][1] + dist * Math.sin(angle), 0), innerHeight);
 				if (addPoint(x, y)) {
 					pointsAddded++;
-				};
-			};
+				}
+			}
 			if (pointsAddded == 0) {
 				activePoints.pop();
-			};
-		};
+			}
+		}
 		// shuffle points using a modern Fisher–Yates shuffle
 		for (let i = points.length - 1; i > 0; i--) {
 			const j = Math.trunc(Math.random() * (i + 1));
@@ -474,8 +477,8 @@ const generateParticles = (() => {
 		for (const layer of LAYER_ORDER) {
 			if (options.bgMode != 1 || !layer || player[layer].unlocked) {
 				styles.push({background: "radial-gradient(" + (layer ? layers[layer].color : "var(--points)") + " 0%, transparent 66%)"});
-			};
-		};
+			}
+		}
 		for (let i = 0; i < points.length; i++) {
 			const size = 8 + Math.random() * 8;
 			data.x = points[i][0] - size / 2;
@@ -484,7 +487,7 @@ const generateParticles = (() => {
 			data.height = size;
 			data.style = styles[i % styles.length];
 			makeParticles(data);
-		};
+		}
 	};
 })();
 
@@ -499,7 +502,7 @@ const refreshParticles = (() => {
 			document.getElementById("particle-container").style.setProperty("opacity", 1);
 			if (options.bgMode < 2) {
 				generateParticles();
-			};
+			}
 			refreshing = false;
 		}, 0.5 * 1000);
 	};
@@ -512,16 +515,16 @@ addEventListener("resize", refreshParticles);
 
 function maxTickLength() {
 	return 1;
-};
+}
 
 function removeAchievement(id = NaN) {
 	for (let i = 0; i < player.A.achievements.length; i++) {
 		if (player.A.achievements[i] == id) {
 			player.A.achievements.splice(i, 1);
 			return;
-		};
-	};
-};
+		}
+	}
+}
 
 function removeMilestone(layer, id = NaN) {
 	for (let i = 0; i < player[layer].milestones.length; i++) {
@@ -529,11 +532,11 @@ function removeMilestone(layer, id = NaN) {
 			player[layer].milestones.splice(i, 1);
 			if (player[layer].lastMilestone == id) {
 				player[layer].lastMilestone = null;
-			};
+			}
 			return;
-		};
-	};
-};
+		}
+	}
+}
 
 function fixOldSave(oldVersion) {
 	// achievement fixes
@@ -549,9 +552,9 @@ function fixOldSave(oldVersion) {
 				player.ch.points = new Decimal(50);
 				player.ch.best = new Decimal(50);
 				player.ch.total = new Decimal(50);
-			};
+			}
 		});
-	};
+	}
 	// delete unused vars
 	delete player.ghost0;
 	delete player.blank;
@@ -579,37 +582,37 @@ function fixOldSave(oldVersion) {
 	if (player.q.basePointTotal !== undefined) {
 		player.q.basePointBest = player.q.basePointTotal;
 		delete player.q.basePointTotal;
-	};
+	}
 	if (player.p.hymn !== undefined) {
 		player.p.hymns = player.p.hymn;
 		delete player.p.hymn;
-	};
+	}
 	if (player.r.lightgainbest !== undefined) {
 		player.r.lightGainBest = player.r.lightgainbest;
 		delete player.r.lightgainbest;
-	};
+	}
 	if (options.tooltipForcing !== undefined) {
 		options.forceTooltips = options.tooltipForcing;
 		delete options.tooltipForcing;
-	};
+	}
 	if (options.extendplaces !== undefined) {
 		options.extendPlaces = options.extendplaces;
 		delete options.extendplaces;
-	};
+	}
 	if (player.nerdMode !== undefined) {
 		options.nerdMode = player.nerdMode;
 		delete player.nerdMode;
-	};
+	}
 	// relocate buyables
 	if (player.sp.buyables[21] !== undefined) {
 		player.sp.buyables[13] = player.sp.buyables[21];
 		delete player.sp.buyables[21];
-	};
-};
+	}
+}
 
 function randomChar() {
 	return "&#" + Math.floor((Math.random() * (126 - 33 + 1)) + 33) + ";";
-};
+}
 
 function randomStr(length = 1, sameChar = false) {
 	if (length > 10000) length = 10000;
@@ -619,6 +622,6 @@ function randomStr(length = 1, sameChar = false) {
 	let result = "";
 	for (let index = 0; index < length; index++) {
 		result += randomChar();
-	};
+	}
 	return result;
-};
+}

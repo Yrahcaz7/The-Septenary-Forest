@@ -2,18 +2,18 @@ const ASSIMILATION_ORDER = ["e", "c", "q", "sp", "h", "ds", "a", "p", "s", "r", 
 
 function isAssimilated(layer) {
 	return player.mo.assimilated.includes(layer);
-};
+}
 
 function canEnterAssimilationRun(layer) {
 	return getClickableState("mo", 11) && (isAssimilated(layer) || ASSIMILATION_ORDER[player.mo.assimilated.length] === layer);
-};
+}
 
 function enterAssimilationRun(layer) {
 	// confirmation and such
 	if (!tmp[layer]) {
 		console.error("'" + layer + "' is not a valid layer");
 		return false;
-	};
+	}
 	if (!confirm("Are you sure you want to start Assimilating " + (tmp[layer].pluralName || tmp[layer].name) + "? This will reset all Assimilated layers content, all " + tmp[layer].name + " content, and put you in a run where only Assimilated layers and this layer will be active!")) return false;
 	// enter assimilation
 	player.mo.assimilating = layer;
@@ -21,15 +21,15 @@ function enterAssimilationRun(layer) {
 	player.points = newDecimalZero();
 	for (let index = 0; index < player.mo.assimilated.length; index++) {
 		tmp[player.mo.assimilated[index]].doReset("mo");
-	};
+	}
 	tmp[layer].doReset("mo");
 	return true;
-};
+}
 
 // checks if the player is in a glitched assimilation search
 function inGlitchedAssimilationSearch() {
 	return getClickableState("mo", 11) && player.mo.assimilated.length >= tmp.mo.clickables[11].limit;
-};
+}
 
 // returns the input string, glitchifying it if neccessary
 function glitchify(string) {
@@ -42,17 +42,17 @@ function glitchify(string) {
 			if (substr == "<h") inHeader = true;
 			if (substr == "</") inHeader = false;
 			return substr;
-		};
+		}
 		if (substr == ">") {
 			inTag = false;
 			return substr;
-		};
+		}
 		if (inTag || inHeader || substr.startsWith("&") || substr.startsWith("Assimilat")) {
 			return substr;
-		};
+		}
 		return randomStr(substr.length);
 	});
-};
+}
 
 const ASSIMILATION_REQUIREMENTS = {
 	e: new Decimal("1e3555"),
@@ -82,10 +82,10 @@ function completeAssimilationRun(layer) {
 	player.points = newDecimalZero();
 	for (let index = 0; index < player.mo.assimilated.length; index++) {
 		tmp[player.mo.assimilated[index]].doReset("mo");
-	};
+	}
 	unlockNonAssimilatedLayers();
 	return true;
-};
+}
 
 function lockNonAssimilatedLayers() {
 	player.mo.hadLayers = [];
@@ -93,19 +93,19 @@ function lockNonAssimilatedLayers() {
 		if (player[layer]?.unlocked && !canEnterAssimilationRun(layer) && ASSIMILATION_ORDER.includes(layer)) {
 			player[layer].unlocked = false;
 			player.mo.hadLayers.push(layer);
-		};
-	};
+		}
+	}
 	onLayerLock();
 	needCanvasUpdate = true;
-};
+}
 
 function unlockNonAssimilatedLayers() {
 	for (const layer in player) {
 		if (player.mo.hadLayers.includes(layer)) player[layer].unlocked = true;
-	};
+	}
 	onLayerUnlock();
 	needCanvasUpdate = true;
-};
+}
 
 function overrideTooltip(layer) {
 	if (getClickableState("mo", 11) && player.mo.assimilating === null) {
@@ -114,18 +114,18 @@ function overrideTooltip(layer) {
 			if (isAssimilated(layer)) return glitchify("You have already Assimilated " + name);
 			if (ASSIMILATION_ORDER[player.mo.assimilated.length] === layer) return "You can Assimilate " + name;
 			return "You cannot Assimilate " + name + " yet";
-		};
+		}
 		if (!tmp[layer].tooltip) {
 			return glitchify(formatWhole(player[layer].points) + " " + tmp[layer].resource);
-		};
-	};
-};
+		}
+	}
+}
 
 function overridePointDisplay() {
 	if (getClickableState("mo", 11) && player.mo.assimilating === null) {
 		return glitchify("You have <h2 id='points'>" + formatWhole(player.mo.assimilated.length) + "</h2>/" + formatWhole(tmp.mo.clickables[11].limit) + " Assimilated layers");
-	};
-};
+	}
+}
 
 function overrideTreeNodeClick(layer) {
 	if (getClickableState("mo", 11) && ASSIMILATION_ORDER.includes(layer) && !(isAssimilated(layer) && player.mo.assimilating)) {
@@ -133,9 +133,9 @@ function overrideTreeNodeClick(layer) {
 			if (player.mo.assimilating === null) return () => { if (enterAssimilationRun(layer)) showTab(layer) };
 		} else {
 			return () => {};
-		};
-	};
-};
+		}
+	}
+}
 
 const ASSIMILATION_REWARDS = [[
 	["Makes all previous essence rebuyables and upgrades always unlockable"],
@@ -231,7 +231,7 @@ const ASSIMILATION_REWARDS = [[
 function getAssimilationRewardDisplay() {
 	if (player.mo.assimilated.length === 0) {
 		return "Assimilation rewards will be shown here.";
-	};
+	}
 	const colorless = (!colorValue[0][1] || colorValue[1] === "none");
 	let text = "";
 	for (let layerIndex = 0; layerIndex < ASSIMILATION_REWARDS.length; layerIndex++) {
@@ -244,7 +244,7 @@ function getAssimilationRewardDisplay() {
 				const newText = (reward[index] instanceof Array ? reward[index][1] : reward[index]);
 				if (index > 0 && !newText.startsWith(",") && !newText.startsWith(":")) {
 					text += " ";
-				};
+				}
 				if (reward[index] instanceof Array) {
 					text += "<b" + (colorless ? ">" : " class='layer-" + reward[index][0] + "'>") + newText;
 					if (reward[index].length > 2) text += " " + colorTag + reward[index][2] + "</b>";
@@ -253,17 +253,17 @@ function getAssimilationRewardDisplay() {
 					text += colorTag + newText + "</b>";
 				} else {
 					text += newText;
-				};
-			};
+				}
+			}
 			text += "<br>";
-		};
-	};
+		}
+	}
 	return text.replace(/^<br>/, "").replace(/<br>$/, "");
-};
+}
 
 function extraMainDisplay(layer) {
 	if (isAssimilated(layer)) return "<b class='layer-mo'>Assimilated</b> ";
-};
+}
 
 // gets the glitched "knowledge" variable
 function getGlitchKnowledge(tweak = false) {
@@ -290,17 +290,17 @@ function getGlitchKnowledge(tweak = false) {
 		const result = val * Math.sqrt((1 + (round ** 2)) / (1 + ((round ** 2) * (val ** 2))));
 		if (tweak && hasMilestone("ch", 13)) return new Decimal(1.395e12).mul((result + skew) * mult).add(1);
 		return player.points.max(player.q.basePointBest).add(1).log10().mul((result + skew) * mult).add(1);
-	};
+	}
 	// without rounding
 	if (tweak && hasMilestone("ch", 13)) return new Decimal(1.395e12).mul((val + skew) * mult).add(1);
 	return player.points.max(player.q.basePointBest).add(1).log10().mul((val + skew) * mult).add(1);
-};
+}
 
 // gets glitch text in The Decipherer
 function getGlitchDecipherText() {
 	if (getBuyableAmount("pl", 31).gte(1)) return "knowledge";
 	return randomStr(9);
-};
+}
 
 // gets the main text display of The Decipherer
 function getDeciphererDisplay() {
@@ -310,9 +310,9 @@ function getDeciphererDisplay() {
 	text += " deciphered, granting <h2 class='layer-q'>" + formatWhole(player.q.insight) + "</h2> insight";
 	text += "<br><br>Deciphered amount decays over time with a decay factor of " + (hasUpgrade("q", 65) ? "0.1" : "0.001");
 	return text;
-};
+}
 
 // gets glitch text in Attunement
 function getGlitchAttuneText() {
 	return randomStr(13) + " " + randomStr(8);
-};
+}
