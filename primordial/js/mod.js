@@ -514,7 +514,19 @@ const onLayerLock = refreshParticles;
 addEventListener("resize", refreshParticles);
 
 function maxTickLength() {
-	return 1;
+	// These Demon Soul challenges divide gain based on a currency
+	if (inChallenge("ds", 12) || inChallenge("ds", 31)) {
+		return 0.5;
+	}
+	// When deciphering is unlocked and incomplete, the decipher value flunctuates and decays based on time
+	if (player.q.decipher.gt(0) && player.q.decipher.lt(Infinity)) {
+		return 1;
+	}
+	// These Quark upgrades use a value that flunctuates based on time
+	if (hasUpgrade("q", 52) || hasUpgrade("q", 55) || hasUpgrade("q", 63)) {
+		return 2;
+	}
+	return 3600;
 }
 
 function removeAchievement(id = NaN) {
