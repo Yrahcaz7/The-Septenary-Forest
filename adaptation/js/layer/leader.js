@@ -99,8 +99,8 @@ addLayer("l", {
 		];
 		if (player.l.focusUnlocked) {
 			let svg = "<svg viewBox='0 0 500 50' style='width: 500px; height: 50px'>";
-			let maximum = (player.cy.unlocks[0] >= 6 ?
-				Math.max((getClickableState("l", 11) || 0) + (getClickableState("l", 12) || 0), tmp.l.effect[4] * 2)
+			let maximum = (player.cy.unlocks[0] >= 6
+				? Math.max((getClickableState("l", 11) || 0) + (getClickableState("l", 12) || 0), tmp.l.effect[4] * 2)
 				: Math.max((getClickableState("l", 11) || 0) + (getClickableState("l", 12) || 0), tmp.l.effect[4])
 			);
 			if (maximum > 0) {

@@ -2,17 +2,14 @@ const customComponents = {
 	'assimilate-button': {
 		props: ['layer'],
 		data() { return {canEnterAssimilationRun, player, ASSIMILATION_REQUIREMENTS, tmp, formatWhole, completeAssimilationRun} },
-		template: template(/*html*/`<button v-if="canEnterAssimilationRun(layer) && player.mo.assimilating === layer" :class="{
-			mo: true,
-			reset: true,
+		template: template(/*html*/`<button v-if="canEnterAssimilationRun(layer) && player.mo.assimilating === layer" class="reset mo" :class="{
 			locked: player[layer].points.lt(ASSIMILATION_REQUIREMENTS[layer]),
 			can: player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer]),
-		}" :style="[
-			{'margin-left': '16px'},
+		}" style="margin-left: 16px" :style="[
 			(player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer]) ? {'background-color': tmp.mo.color} : {}),
 			tmp[layer].componentStyles['prestige-button'],
-		]" v-html="player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer]) ?
-			'Assimilate this layer!'
+		]" v-html="player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer])
+			? 'Assimilate this layer!'
 			: 'Reach ' + formatWhole(ASSIMILATION_REQUIREMENTS[layer]) + ' ' + tmp[layer].resource + ' to fully Assimilate this layer.'
 		" @click="completeAssimilationRun(layer)"></button>`),
 	},
@@ -26,10 +23,10 @@ const customComponents = {
 				unlockNonAssimilatedLayers();
 			},
 		},
-		template: template(/*html*/`<button class="mo reset can" :style="[
-			{'margin-bottom': '8px', background: 'radial-gradient(#88CC44, #88CC44, #BA0035)'},
-			tmp[layer].componentStyles['prestige-button'],
-		]" v-html="glitchify('Assimilate this layer!')" @click="assimilate()"></button>`),
+		template: template(/*html*/`<button class="mo reset can"
+			style="margin-bottom: 8px; background: radial-gradient(#88CC44, #88CC44, #BA0035)" :style="tmp[layer].componentStyles['prestige-button']"
+			v-html="glitchify('Assimilate this layer!')" @click="assimilate()"
+		></button>`),
 	},
 	'glitch-display-text': {
 		props: ['layer', 'data'],
@@ -39,8 +36,8 @@ const customComponents = {
 	'glitch-upgrades': {
 		props: ['layer', 'data'],
 		data() { return {tmp} },
-		template: template(/*html*/`<div v-if="tmp[layer].upgrades" class="upgCol">
-			<div v-for="row in (data === undefined ? tmp[layer].upgrades.rows : data)" class="upgRow">
+		template: template(/*html*/`<div v-if="tmp[layer].upgrades" class="upgCol upgrades" :class="layer">
+			<div v-for="row in (data === undefined ? tmp[layer].upgrades.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].upgrades.cols">
 					<glitch-upgrade v-if="
 						tmp[layer].upgrades[row * 10 + col] !== undefined
@@ -57,17 +54,15 @@ const customComponents = {
 			tmp[layer].upgrades
 			&& tmp[layer].upgrades[data] !== undefined
 			&& tmp[layer].upgrades[data].unlocked
-		" :id='"upgrade-" + layer + "-" + data' @click="buyUpg(layer, data)" :class="{
+		" :id='"upgrade-" + layer + "-" + data' class="upg tooltipBox" :class="{
 			[layer]: true,
-			tooltipBox: true,
-			upg: true,
 			bought: hasUpgrade(layer, data),
 			locked: (!canAffordUpgrade(layer, data) && !hasUpgrade(layer, data)),
 			can: (canAffordUpgrade(layer, data) && !hasUpgrade(layer, data)),
 		}" :style="[
 			(!hasUpgrade(layer, data) && canAffordUpgrade(layer, data) ? {'background-color': tmp[layer].upgrades[data].color ?? tmp[layer].color} : {}),
 			tmp[layer].upgrades[data].style
-		]">
+		]" @click="buyUpg(layer, data)">
 			<template v-if="tmp[layer].upgrades[data].title">
 				<h3 v-html="tmp[layer].upgrades[data].title"></h3>
 				<br>
@@ -90,7 +85,7 @@ const customComponents = {
 	'glitch-milestones': {
 		props: ['layer', 'data'],
 		data() { return {tmp, milestoneShown} },
-		template: template(/*html*/`<div v-if="tmp[layer].milestones" class="milestones">
+		template: template(/*html*/`<div v-if="tmp[layer].milestones" class="milestones" :class="layer">
 			<table><tbody>
 				<template v-for="id in (data === undefined ? Object.keys(tmp[layer].milestones) : data)">
 					<tr v-if="tmp[layer].milestones[id] !== undefined && tmp[layer].milestones[id].unlocked && milestoneShown(layer, id)">
@@ -109,9 +104,8 @@ const customComponents = {
 			&& tmp[layer].milestones[data] !== undefined
 			&& tmp[layer].milestones[data].unlocked
 			&& milestoneShown(layer, data)
-		" :style="[tmp[layer].milestones[data].style]" :class="{
-			milestone: true,
-			tooltipBox: true,
+		" :style="tmp[layer].milestones[data].style ?? {}" class="milestone tooltipBox" :class="{
+			[layer]: true,
 			done: hasMilestone(layer, data),
 		}">
 			<h3 v-html="tmp[layer].milestones[data].requirementDescription"></h3>
@@ -127,14 +121,13 @@ const customComponents = {
 	'glitch-toggle': {
 		props: ['layer', 'data'],
 		data() { return {tmp, toggleAuto, glitchify, formatOpt, player} },
-		template: template(/*html*/`<button class="smallUpg can" :style="{'background-color': tmp[data[0]].color}" v-html="glitchify(formatOpt(player[data[0]][data[1]]))" @click="toggleAuto(data)"></button>`),
+		template: template(/*html*/`<button class="smallUpg can" :class="layer" :style="{'background-color': tmp[data[0]].color}" v-html="glitchify(formatOpt(player[data[0]][data[1]]))" @click="toggleAuto(data)"></button>`),
 	},
 	'glitch-prestige-button': {
 		props: ['layer'],
 		data() { return {tmp, glitchify, prestigeButtonText, doReset} },
-		template: template(/*html*/`<button v-if="tmp[layer].type !== 'none'" :class="{
+		template: template(/*html*/`<button v-if="tmp[layer].type !== 'none'" class="reset" :class="{
 			[layer]: true,
-			reset: true,
 			locked: !tmp[layer].canReset,
 			can: tmp[layer].canReset,
 		}" :style="[
@@ -180,15 +173,14 @@ const customComponents = {
 	'glitch-buyables': {
 		props: ['layer', 'data'],
 		data() { return {tmp} },
-		template: template(/*html*/`<div v-if="tmp[layer].buyables" class="upgCol">
+		template: template(/*html*/`<div v-if="tmp[layer].buyables" class="upgCol buyables" :class="layer">
 			<respec-button v-if="
 				tmp[layer].buyables.respec
 				&& !(tmp[layer].buyables.showRespec !== undefined && tmp[layer].buyables.showRespec == false)
-			" :layer :style="[
-				{'margin-bottom': '12px'},
-				tmp[layer].componentStyles['respec-button'],
-			]"></respec-button>
-			<div v-for="row in (data === undefined ? tmp[layer].buyables.rows : data)" class="upgRow">
+			"
+				:layer style="margin-bottom: 12px" :style="tmp[layer].componentStyles['respec-button'] || {}"
+			></respec-button>
+			<div v-for="row in (data === undefined ? tmp[layer].buyables.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].buyables.cols">
 					<glitch-buyable v-if="
 						tmp[layer].buyables[row * 10 + col] !== undefined
@@ -221,9 +213,8 @@ const customComponents = {
 			&& tmp[layer].buyables[data] !== undefined
 			&& tmp[layer].buyables[data].unlocked
 		" style="display: grid">
-			<button :class="{
-				buyable: true,
-				tooltipBox: true,
+			<button class="buyable tooltipBox" :class="{
+				[layer]: true,
 				can: tmp[layer].buyables[data].canBuy,
 				locked: !tmp[layer].buyables[data].canBuy,
 				bought: player[layer].buyables[data].gte(tmp[layer].buyables[data].purchaseLimit),
@@ -231,7 +222,7 @@ const customComponents = {
 				(tmp[layer].buyables[data].canBuy ? {'background-color': tmp[layer].buyables[data].color ?? tmp[layer].color} : {}),
 				tmp[layer].componentStyles.buyable,
 				tmp[layer].buyables[data].style,
-			]" @click="interval ? null : buyBuyable(layer, data)" :id='"buyable-" + layer + "-" + data' @mousedown="start" @mouseleave="stop" @mouseup="stop" @touchstart="start" @touchend="stop" @touchcancel="stop">
+			]" :id='"buyable-" + layer + "-" + data' @click="interval ? null : buyBuyable(layer, data)" @mousedown="start" @mouseleave="stop" @mouseup="stop" @touchstart="start" @touchend="stop" @touchcancel="stop">
 				<template v-if="tmp[layer].buyables[data].title">
 					<h2 v-html="tmp[layer].buyables[data].title"></h2>
 					<br>
@@ -293,15 +284,14 @@ const customComponents = {
 			tmp[layer].clickables
 			&& tmp[layer].clickables[data] !== undefined
 			&& tmp[layer].clickables[data].unlocked
-		" :class="{
-			upg: true,
-			tooltipBox: true,
+		" class="upg tooltipBox" :class="{
+			[layer]: true,
 			can: tmp[layer].clickables[data].canClick,
 			locked: !tmp[layer].clickables[data].canClick,
 		}" :style="[
 			(tmp[layer].clickables[data].canClick ? {'background-color': tmp[layer].clickables[data].color ?? tmp[layer].color} : {}),
 			tmp[layer].clickables[data].style,
-		]" @click="interval ? null : clickClickable(layer, data)" :id='"clickable-" + layer + "-" + data' @mousedown="start" @mouseleave="stop" @mouseup="stop" @touchstart="start" @touchend="stop" @touchcancel="stop">
+		]" :id='"clickable-" + layer + "-" + data' @click="interval ? null : clickClickable(layer, data)" @mousedown="start" @mouseleave="stop" @mouseup="stop" @touchstart="start" @touchend="stop" @touchcancel="stop">
 			<template v-if="tmp[layer].clickables[data].title">
 				<h2 v-html="tmp[layer].clickables[data].title"></h2>
 				<br>
@@ -314,8 +304,8 @@ const customComponents = {
 	'glitch-achievements': {
 		props: ['layer', 'data'],
 		data() { return {tmp} },
-		template: template(/*html*/`<div v-if="tmp[layer].achievements" class="upgCol">
-			<div v-for="row in (data === undefined ? tmp[layer].achievements.rows : data)" class="upgRow">
+		template: template(/*html*/`<div v-if="tmp[layer].achievements" class="upgCol achievements" :class="layer">
+			<div v-for="row in (data === undefined ? tmp[layer].achievements.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].achievements.cols">
 					<glitch-achievement v-if="
 						tmp[layer].achievements[row * 10 + col] !== undefined
@@ -345,10 +335,8 @@ const customComponents = {
 			tmp[layer].achievements
 			&& tmp[layer].achievements[data] !== undefined
 			&& tmp[layer].achievements[data].unlocked
-		" :class="{
+		" class="achievement tooltipBox" :class="{
 			[layer]: true,
-			achievement: true,
-			tooltipBox: true,
 			locked: !hasAchievement(layer, data),
 			bought: hasAchievement(layer, data),
 		}" :style="achievementStyle(layer, data)">

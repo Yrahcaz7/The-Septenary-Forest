@@ -57,13 +57,12 @@ function loadVue(mainPage = false) {
 			<div id="treeOverlay" v-if="
 				!gameEnded
 				&& (player.tab === 'none' || tmp.other.splitScreen || !readData(layoutInfo.showTree))
-			" @scroll.passive="resizeCanvas()" :class="{
-				treeOverlay: true,
+			" class="treeOverlay" :class="{
 				fullWidth: player.tab === 'none' || player.navTab === 'none',
 				col: player.tab !== 'none' && player.navTab !== 'none',
 				left: player.tab !== 'none' && player.navTab !== 'none',
-			}" :style="(!readData(layoutInfo.showTree) && player.tab === 'info-tab') ? {'margin-top': '50px'} : {}">
-				<div id="version" @click="showTab('changelog-tab')" class="overlayThing" style="margin-right: 13px">
+			}" :style="(!readData(layoutInfo.showTree) && player.tab === 'info-tab') ? {'margin-top': '50px'} : {}" @scroll.passive="resizeCanvas()">
+				<div id="version" class="overlayThing" style="margin-right: 13px" @click="showTab('changelog-tab')">
 					{{ VERSION.withoutName }}
 				</div>
 				<button v-if="getPrevTab(player.navTab !== 'none' ? player.navTab : player.tab) !== 'none'" class="big back overlayThing" @click="goBack(player.navTab !== 'none' ? player.navTab : player.tab)">
@@ -96,11 +95,11 @@ function loadVue(mainPage = false) {
 			<div v-if="
 				!gameEnded
 				&& (player.tab === 'none' || tmp.other.splitScreen)
-			" id="treeTab" @scroll.passive="resizeCanvas()" :class="{
+			" id="treeTab" :class="{
 				fullWidth: player.tab === 'none' || player.navTab === 'none',
 				col: player.tab !== 'none' && player.navTab !== 'none',
 				left: player.tab !== 'none' && player.navTab !== 'none',
-			}">
+			}" @scroll.passive="resizeCanvas()">
 				<br><br><br><br>
 				<overlay-head id="fakeHead" style="visibility: hidden"></overlay-head>
 				<layer-tab :layer="player.navTab === 'none' ? player.tab : player.navTab"></layer-tab>
@@ -125,12 +124,10 @@ function loadVue(mainPage = false) {
 				player.navTab !== 'none'
 				&& player.tab !== 'none'
 				&& !gameEnded
-			" @scroll.passive="resizeCanvas()" :class="{
+			" @scroll.passive="resizeCanvas()" class="fast tab" :class="{
 				fullWidth: player.navTab === 'none' || !tmp.other.splitScreen || !readData(layoutInfo.showTree),
 				col: player.navTab !== 'none',
 				right: player.navTab !== 'none',
-				fast: true,
-				tab: true,
 			}">
 				<template v-for="layer in LAYERS">
 					<layer-tab v-if="player.tab == layer" :layer back="none" spacing="50px"></layer-tab>
@@ -186,7 +183,7 @@ function loadVue(mainPage = false) {
 	addNormalComponent('row', {
 		props: ['layer', 'data'],
 		data() { return {tmp} },
-		template: template(/*html*/`<div class="upgRow instant">
+		template: template(/*html*/`<div class="upgRow instant" :class="layer">
 			<div v-for="item in data">
 				<component v-if="!Array.isArray(item)" :is="item" :layer :style="tmp[layer].componentStyles[item]"></component>
 				<component v-else-if="item.length == 3" :is="item[0]" :layer :data="item[1]" :style="[tmp[layer].componentStyles[item[0]], item[2] || {}]"></component>
@@ -199,7 +196,7 @@ function loadVue(mainPage = false) {
 	addNormalComponent('column', {
 		props: ['layer', 'data'],
 		data() { return {tmp} },
-		template: template(/*html*/`<div class="upgCol instant">
+		template: template(/*html*/`<div class="upgCol instant" :class="layer">
 			<template v-for="item in data">
 				<template v-if="item">
 					<component v-if="!Array.isArray(item)" :is="item" :layer :style="tmp[layer].componentStyles[item]"></component>
@@ -223,11 +220,11 @@ function loadVue(mainPage = false) {
 	addNormalComponent('infobox', {
 		props: ['layer', 'data'],
 		data() { return {tmp, player} },
-		template: template(/*html*/`<div class="story instant" v-if="
+		template: template(/*html*/`<div v-if="
 			tmp[layer].infoboxes
 			&& tmp[layer].infoboxes[data] !== undefined
 			&& tmp[layer].infoboxes[data].unlocked
-		" :style="[{
+		" class="story instant" :class="layer" :style="[{
 			'border-bottom-style': (player.infoboxes[layer][data] ? 'solid' : 'none'),
 			'border-color': tmp[layer].color,
 		}, tmp[layer].infoboxes[data].style]">
@@ -247,21 +244,21 @@ function loadVue(mainPage = false) {
 	// data = width in px, by default fills the full area
 	addNormalComponent('h-line', {
 		props: ['layer', 'data'],
-		template: template(/*html*/`<hr class="instant hl" :style="data ? {width: data} : {}">`),
+		template: template(/*html*/`<hr class="instant hl" :class="layer" :style="data ? {width: data} : {}">`),
 	});
 
 	// data = height in px, default is bad
 	addNormalComponent('v-line', {
 		props: ['layer', 'data'],
-		template: template(/*html*/`<div class="instant vl" :style="data ? {height: data} : {}"></div>`),
+		template: template(/*html*/`<div class="instant vl" :class="layer" :style="data ? {height: data} : {}"></div>`),
 	});
 
 	// data = array of rows to include, default is all
 	addNormalComponent('challenges', {
 		props: ['layer', 'data'],
 		data() { return {tmp} },
-		template: template(/*html*/`<div v-if="tmp[layer].challenges" class="upgCol">
-			<div v-for="row in (data === undefined ? tmp[layer].challenges.rows : data)" class="upgRow">
+		template: template(/*html*/`<div v-if="tmp[layer].challenges" class="upgCol challenges" :class="layer">
+			<div v-for="row in (data === undefined ? tmp[layer].challenges.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].challenges.cols">
 					<challenge v-if="
 						tmp[layer].challenges[row * 10 + col] !== undefined
@@ -281,15 +278,15 @@ function loadVue(mainPage = false) {
 			&& tmp[layer].challenges[data] !== undefined
 			&& tmp[layer].challenges[data].unlocked
 			&& !(options.hideChallenges && maxedChallenge(layer, data) && !inChallenge(layer, data))
-		" :class="[
-			'challenge',
+		" class="challenge" :class="[
+			[layer]: true,
 			challengeStyle(layer, data),
 			(player[layer].activeChallenge === data ? 'resetNotify' : ''),
 		]" :style="tmp[layer].challenges[data].style">
 			<br>
 			<h3 v-html="tmp[layer].challenges[data].title"></h3>
 			<br><br>
-			<button :class="{longUpg: true, can: canUseChallenge(layer, data), [layer]: true}" :style="{'background-color': tmp[layer].color}" @click="startChallenge(layer, data)">
+			<button class="longUpg" :class="{[layer]: true, can: canUseChallenge(layer, data)}" :style="{'background-color': tmp[layer].color}" @click="startChallenge(layer, data)">
 				{{ challengeButtonText(layer, data) }}
 			</button>
 			<br><br>
@@ -306,8 +303,8 @@ function loadVue(mainPage = false) {
 				<template v-if="layers[layer].challenges[data].rewardDisplay !== undefined">
 					<br>
 					<span v-html="getCurrentlyText()"></span>
-					<span v-html="tmp[layer].challenges[data].rewardDisplay ?
-						run(layers[layer].challenges[data].rewardDisplay, layers[layer].challenges[data], tmp[layer].challenges[data].rewardEffect)
+					<span v-html="tmp[layer].challenges[data].rewardDisplay
+						? run(layers[layer].challenges[data].rewardDisplay, layers[layer].challenges[data], tmp[layer].challenges[data].rewardEffect)
 						: format(tmp[layer].challenges[data].rewardEffect)
 					"></span>
 				</template>
@@ -320,8 +317,8 @@ function loadVue(mainPage = false) {
 	addNormalComponent('upgrades', {
 		props: ['layer', 'data'],
 		data() { return {tmp} },
-		template: template(/*html*/`<div v-if="tmp[layer].upgrades" class="upgCol">
-			<div v-for="row in (data === undefined ? tmp[layer].upgrades.rows : data)" class="upgRow">
+		template: template(/*html*/`<div v-if="tmp[layer].upgrades" class="upgCol upgrades" :class="layer">
+			<div v-for="row in (data === undefined ? tmp[layer].upgrades.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].upgrades.cols">
 					<upgrade v-if="
 						tmp[layer].upgrades[row * 10 + col] !== undefined
@@ -340,17 +337,15 @@ function loadVue(mainPage = false) {
 			tmp[layer].upgrades
 			&& tmp[layer].upgrades[data] !== undefined
 			&& tmp[layer].upgrades[data].unlocked
-		" :id="'upgrade-' + layer + '-' + data" @click="buyUpg(layer, data)" :class="{
+		" :id="'upgrade-' + layer + '-' + data" class="upg tooltipBox" :class="{
 			[layer]: true,
-			tooltipBox: true,
-			upg: true,
 			bought: hasUpgrade(layer, data),
 			locked: (!canAffordUpgrade(layer, data) && !hasUpgrade(layer, data)),
 			can: (canAffordUpgrade(layer, data) && !hasUpgrade(layer, data)),
 		}" :style="[
 			(!hasUpgrade(layer, data) && canAffordUpgrade(layer, data) ? {'background-color': tmp[layer].upgrades[data].color ?? tmp[layer].color} : {}),
 			tmp[layer].upgrades[data].style
-		]">
+		]" @click="buyUpg(layer, data)">
 			<template v-if="tmp[layer].upgrades[data].title">
 				<h3 v-html="tmp[layer].upgrades[data].title"></h3>
 				<br>
@@ -377,7 +372,7 @@ function loadVue(mainPage = false) {
 	addNormalComponent('milestones', {
 		props: ['layer', 'data'],
 		data() { return {tmp, milestoneShown} },
-		template: template(/*html*/`<div v-if="tmp[layer].milestones" class="milestones">
+		template: template(/*html*/`<div v-if="tmp[layer].milestones" class="milestones" :class="layer">
 			<table><tbody>
 				<template v-for="id in (data === undefined ? Object.keys(tmp[layer].milestones) : data)">
 					<tr v-if="tmp[layer].milestones[id] !== undefined && tmp[layer].milestones[id].unlocked && milestoneShown(layer, id)">
@@ -398,9 +393,8 @@ function loadVue(mainPage = false) {
 			&& tmp[layer].milestones[data] !== undefined
 			&& tmp[layer].milestones[data].unlocked
 			&& milestoneShown(layer, data)
-		" :style="[tmp[layer].milestones[data].style]" :class="{
-			milestone: true,
-			tooltipBox: true,
+		" :style="tmp[layer].milestones[data].style || {}" class="milestone tooltipBox" :class="{
+			[layer]: true,
 			done: hasMilestone(layer, data),
 		}">
 			<h3 v-html="tmp[layer].milestones[data].requirementDescription"></h3>
@@ -420,7 +414,7 @@ function loadVue(mainPage = false) {
 	addNormalComponent('toggle', {
 		props: ['layer', 'data'],
 		data() { return {tmp, toggleAuto, formatOpt, player} },
-		template: template(/*html*/`<button class="smallUpg can" :style="{'background-color': tmp[data[0]].color}" @click="toggleAuto(data)">
+		template: template(/*html*/`<button class="smallUpg can" :class="layer" :style="{'background-color': tmp[data[0]].color}" @click="toggleAuto(data)">
 			{{ formatOpt(player[data[0]][data[1]]) }}
 		</button>`),
 	});
@@ -428,9 +422,8 @@ function loadVue(mainPage = false) {
 	addNormalComponent('prestige-button', {
 		props: ['layer'],
 		data() { return {tmp, prestigeButtonText, doReset} },
-		template: template(/*html*/`<button v-if="tmp[layer].type !== 'none'" :class="{
+		template: template(/*html*/`<button v-if="tmp[layer].type !== 'none'" class="reset" :class="{
 			[layer]: true,
-			reset: true,
 			locked: !tmp[layer].canReset,
 			can: tmp[layer].canReset,
 		}" :style="[
@@ -494,7 +487,7 @@ function loadVue(mainPage = false) {
 	addNormalComponent('buyables', {
 		props: ['layer', 'data'],
 		data() { return {tmp} },
-		template: template(/*html*/`<div v-if="tmp[layer].buyables" class="upgCol">
+		template: template(/*html*/`<div v-if="tmp[layer].buyables" class="upgCol buyables" :class="layer">
 			<respec-button v-if="
 				tmp[layer].buyables.respec
 				&& !(tmp[layer].buyables.showRespec !== undefined && tmp[layer].buyables.showRespec == false)
@@ -502,7 +495,7 @@ function loadVue(mainPage = false) {
 				{'margin-bottom': '12px'},
 				tmp[layer].componentStyles['respec-button'],
 			]"></respec-button>
-			<div v-for="row in (data === undefined ? tmp[layer].buyables.rows : data)" class="upgRow">
+			<div v-for="row in (data === undefined ? tmp[layer].buyables.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].buyables.cols">
 					<buyable v-if="
 						tmp[layer].buyables[row * 10 + col] !== undefined
@@ -542,9 +535,8 @@ function loadVue(mainPage = false) {
 			&& tempBuyable !== undefined
 			&& tempBuyable.unlocked
 		" style="display: grid">
-			<button :class="{
-				buyable: true,
-				tooltipBox: true,
+			<button class="buyable tooltipBox" :class="{
+				[layer]: true,
 				can: tempBuyable.canBuy,
 				locked: !tempBuyable.canBuy,
 				bought: player[layer].buyables[data].gte(tempBuyable.purchaseLimit),
@@ -593,12 +585,12 @@ function loadVue(mainPage = false) {
 			&& tmp[layer].buyables.respec
 			&& (tmp[layer].buyables.showRespec === undefined || tmp[layer].buyables.showRespec)
 		">
-			<div class="tooltipBox respecCheckbox">
+			<div class="tooltipBox respecCheckbox" :class="layer">
 				<input type="checkbox" v-model="player[layer].noRespecConfirm">
 				<tooltip text="Disable respec confirmation"></tooltip>
 			</div>
-			<button @click="respecBuyables(layer)" :class="{
-				longUpg: true,
+			<button @click="respecBuyables(layer)" class="longUpg" :class="{
+				[layer]: true,
 				can: player[layer].unlocked,
 				locked: !player[layer].unlocked
 			}" style="margin-right: 18px">
@@ -611,7 +603,7 @@ function loadVue(mainPage = false) {
 	addNormalComponent('clickables', {
 		props: ['layer', 'data'],
 		data() { return {tmp} },
-		template: template(/*html*/`<div v-if="tmp[layer].clickables" class="upgCol">
+		template: template(/*html*/`<div v-if="tmp[layer].clickables" class="upgCol clickables" :class="layer">
 			<master-button v-if="
 				tmp[layer].clickables.masterButtonPress
 				&& (tmp[layer].clickables.showMasterButton === undefined || tmp[layer].clickables.showMasterButton)
@@ -619,7 +611,7 @@ function loadVue(mainPage = false) {
 				{'margin-bottom': '12px'},
 				tmp[layer].componentStyles['master-button'],
 			]"></master-button>
-			<div v-for="row in (data === undefined ? tmp[layer].clickables.rows : data)" class="upgRow">
+			<div v-for="row in (data === undefined ? tmp[layer].clickables.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].clickables.cols">
 					<clickable v-if="
 						tmp[layer].clickables[row * 10 + col] !== undefined
@@ -657,9 +649,8 @@ function loadVue(mainPage = false) {
 			tmp[layer].clickables
 			&& tmp[layer].clickables[data] !== undefined
 			&& tmp[layer].clickables[data].unlocked
-		" :class="{
-			upg: true,
-			tooltipBox: true,
+		" class="upg tooltipBox" :class="{
+			[layer]: true,
 			can: tmp[layer].clickables[data].canClick,
 			locked: !tmp[layer].clickables[data].canClick,
 		}" :style="[
@@ -683,11 +674,11 @@ function loadVue(mainPage = false) {
 			tmp[layer].clickables
 			&& tmp[layer].clickables.masterButtonPress
 			&& (tmp[layer].clickables.showMasterButton === undefined || tmp[layer].clickables.showMasterButton)
-		" @click="run(tmp[layer].clickables.masterButtonPress, tmp[layer].clickables)" :class="{
-			longUpg: true,
+		" class="longUpg" :class="{
+			[layer]: true,
 			can: player[layer].unlocked,
 			locked: !player[layer].unlocked,
-		}">
+		}" @click="run(tmp[layer].clickables.masterButtonPress, tmp[layer].clickables)">
 			{{ tmp[layer].clickables.masterButtonText || "Click me!" }}
 		</button>`),
 	});
@@ -696,8 +687,8 @@ function loadVue(mainPage = false) {
 	addNormalComponent('grid', {
 		props: ['layer', 'data'],
 		data() { return {tmp, run, layers} },
-		template: template(/*html*/`<div v-if="tmp[layer].grid" class="upgCol">
-			<div v-for="row in (data === undefined ? tmp[layer].grid.rows : data)" class="upgRow">
+		template: template(/*html*/`<div v-if="tmp[layer].grid" class="upgCol grid" :class="layer">
+			<div v-for="row in (data === undefined ? tmp[layer].grid.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].grid.cols">
 					<gridable v-if="run(layers[layer].grid.getUnlocked, layers[layer].grid, row * 100 + col)" :layer :data="row * 100 + col" :style="[
 						{margin: '1px'},
@@ -713,16 +704,14 @@ function loadVue(mainPage = false) {
 	addNormalComponent('contained-grid', {
 		props: ['layer', 'data'],
 		data() { return {tmp, run, layers} },
-		template: template(/*html*/`<div v-if="tmp[layer].grid" class="upgCol" :style="{
-			width: 'fit-content',
-			'max-width': (Array.isArray(data) ? data[0] : data),
-			overflow: 'auto',
-			'overscroll-behavior-x': 'none',
-		}">
-			<div v-for="row in (Array.isArray(data) ?
-				data[1]
+		template: template(/*html*/`<div v-if="tmp[layer].grid"
+			class="upgCol grid" :class="layer"
+			style="width: fit-content; overflow: auto; overscroll-behavior-x: none" :style="{'max-width': (Array.isArray(data) ? data[0] : data)}"
+		>
+			<div v-for="row in (Array.isArray(data)
+				? data[1]
 				: Math.min(tmp[layer].grid.rows, tmp[layer].grid.maxRows)
-			)" class="upgRow" style="max-width: none; flex-wrap: nowrap; justify-content: initial">
+			)" class="upgRow" :class="layer" style="max-width: none; flex-wrap: nowrap; justify-content: initial">
 				<template v-for="col in Math.min(tmp[layer].grid.cols, tmp[layer].grid.maxCols)">
 					<gridable v-if="run(layers[layer].grid.getUnlocked, layers[layer].grid, row * 100 + col)" :layer :data="row * 100 + col" :style="[
 						{margin: '1px'},
@@ -763,11 +752,10 @@ function loadVue(mainPage = false) {
 			tmp[layer].grid
 			&& player[layer].grid[data] !== undefined
 			&& run(layers[layer].grid.getUnlocked, layers[layer].grid, data)
-		" :class="{
-			tile: true,
+		" class="tile tooltipBox" :class="{
+			[layer]: true,
 			can: canClick,
 			locked: !canClick,
-			tooltipBox: true,
 		}" :style="[
 			(canClick ? {'background-color': tmp[layer].color} : {}),
 			gridRun(layer, 'getStyle', player[this.layer].grid[this.data], this.data),
@@ -789,7 +777,7 @@ function loadVue(mainPage = false) {
 			currentTab() { return player.subtabs[layer][data] },
 		},
 		template: template(/*html*/`<div v-if="tmp[layer].microtabs" style="border-style: solid">
-			<div class="upgCol instant">
+			<div class="upgCol instant" :class="layer">
 				<tab-buttons :layer :data="tmp[layer].microtabs[data]" :name="data" :style="tmp[layer].componentStyles['tab-buttons']"></tab-buttons>
 			</div>
 			<layer-tab v-if="tmp[layer].microtabs[data][player.subtabs[layer][data]].embedLayer" :layer="tmp[layer].microtabs[data][player.subtabs[layer][data]].embedLayer" :embedded="true"></layer-tab>
@@ -804,11 +792,10 @@ function loadVue(mainPage = false) {
 		computed: {
 			style() { return constructBarStyle(this.layer, this.data) },
 		},
-		template: template(/*html*/`<div v-if="tmp[layer].bars && tmp[layer].bars[data].unlocked" style="position: relative">
-			<div :style="[
+		template: template(/*html*/`<div v-if="tmp[layer].bars && tmp[layer].bars[data].unlocked" class="bar" :class="layer" style="position: relative">
+			<div style="display: table" :style="[
 				tmp[layer].bars[data].style,
 				style.dims,
-				{display: 'table'},
 			]">
 				<div class="overlayTextContainer barBorder" :style="[
 					tmp[layer].bars[data].borderStyle,
@@ -839,8 +826,8 @@ function loadVue(mainPage = false) {
 	addNormalComponent('achievements', {
 		props: ['layer', 'data'],
 		data() { return {tmp} },
-		template: template(/*html*/`<div v-if="tmp[layer].achievements" class="upgCol">
-			<div v-for="row in (data === undefined ? tmp[layer].achievements.rows : data)" class="upgRow">
+		template: template(/*html*/`<div v-if="tmp[layer].achievements" class="upgCol achievements" :class="layer">
+			<div v-for="row in (data === undefined ? tmp[layer].achievements.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].achievements.cols">
 					<achievement v-if="
 						tmp[layer].achievements[row * 10 + col] !== undefined
@@ -872,10 +859,8 @@ function loadVue(mainPage = false) {
 			tmp[layer].achievements
 			&& tmp[layer].achievements[data] !== undefined
 			&& tmp[layer].achievements[data].unlocked
-		" :class="{
+		" class="achievement tooltipBox" :class="{
 			[layer]: true,
-			achievement: true,
-			tooltipBox: true,
 			locked: !hasAchievement(layer, data),
 			bought: hasAchievement(layer, data),
 		}" :style="achievementStyle(layer, data)">
@@ -896,7 +881,7 @@ function loadVue(mainPage = false) {
 			updateBranches() { updateHTMLBranchStyles(this.$refs.branch) },
 		},
 		template: template(/*html*/`<div>
-			<div v-for="row in data" class="treeRow">
+			<div v-for="row in data" class="treeRow" :class="layer">
 				<div v-for="node in row" class="stackingContext">
 					<tree-node :node :prev="layer"></tree-node>
 					<div v-if="layoutInfo.htmlBranches" class="branches">
@@ -948,7 +933,7 @@ function loadVue(mainPage = false) {
 			updateBranches() { updateHTMLBranchStyles(this.$refs.branch, this.type + "-" + this.layer + "-") },
 		},
 		template: template(/*html*/`<div>
-			<div v-for="row in data" class="treeRow">
+			<div v-for="row in data" class="treeRow" :class="layer">
 				<div v-for="id in row" class="stackingContext">
 					<component v-if="
 						tmp[layer][type + 's'][id] !== undefined
@@ -957,8 +942,8 @@ function loadVue(mainPage = false) {
 					<div v-if="layoutInfo.htmlBranches" class="branches">
 						<template v-for="branch in tmp[layer][type + 's'][id].branches">
 							<div v-if="
-								tmp[layer][type + 's'][Array.isArray(branch) ?
-									branch[0]
+								tmp[layer][type + 's'][Array.isArray(branch)
+									? branch[0]
 									: branch].unlocked
 							" class="branch" :style="getNormalHTMLBranchStyles(branch)" ref="branch" :data-id="id" :data-data="branch"></div>
 						</template>
@@ -988,14 +973,14 @@ function loadVue(mainPage = false) {
 				player[this.layer][this.data] = toValue(value, player[this.layer][this.data]);
 			},
 		},
-		template: template(/*html*/`<input class="instant" :id="'input-' + layer + '-' + data" :value="player[layer][data].toString()" @focus="focused = true" @blur="focused = false" @change="updateValue()">`),
+		template: template(/*html*/`<input type="text" :id="'input-' + layer + '-' + data" :value="player[layer][data].toString()" class="instant" :class="layer" @focus="focused = true" @blur="focused = false" @change="updateValue()">`),
 	});
 
 	// Updates the value in player[layer][data[0]] (min=data[1], max=data[2])
 	addNormalComponent('slider', {
 		props: ['layer', 'data'],
 		data() { return {player} },
-		template: template(/*html*/`<div class="tooltipBox">
+		template: template(/*html*/`<div class="tooltipBox" :class="layer">
 			<tooltip :text="player[layer][data[0]]"></tooltip>
 			<input type="range" v-model="player[layer][data[0]]" :min="data[1]" :max="data[2]">
 		</div>`),
@@ -1005,7 +990,7 @@ function loadVue(mainPage = false) {
 	addNormalComponent('drop-down', {
 		props: ['layer', 'data'],
 		data() { return {player} },
-		template: template(/*html*/`<select v-model="player[layer][data[0]]">
+		template: template(/*html*/`<select v-model="player[layer][data[0]]" :class="layer">
 			<option v-for="item in data[1]" :value="item">
 				{{ item }}
 			</option>
@@ -1020,11 +1005,11 @@ function loadVue(mainPage = false) {
 			tmp[layer].buyables
 			&& tmp[layer].buyables[data].sellOne
 			&& (tmp[layer].buyables[data].canSellOne === undefined || tmp[layer].buyables[data].canSellOne)
-		" @click="run(tmp[layer].buyables[data].sellOne, tmp[layer].buyables[data])" :class="{
-			longUpg: true,
+		" class="longUpg" :class="{
+			[layer]: true,
 			can: player[layer].unlocked,
 			locked: !player[layer].unlocked,
-		}">
+		}" @click="run(tmp[layer].buyables[data].sellOne, tmp[layer].buyables[data])">
 			{{ tmp[layer].buyables.sellOneText || "Sell One" }}
 		</button>`),
 	});
@@ -1037,11 +1022,11 @@ function loadVue(mainPage = false) {
 			tmp[layer].buyables
 			&& tmp[layer].buyables[data].sellAll
 			&& (tmp[layer].buyables[data].canSellAll === undefined || tmp[layer].buyables[data].canSellAll)
-		" @click="run(tmp[layer].buyables[data].sellAll, tmp[layer].buyables[data])" :class="{
-			longUpg: true,
+		" class="longUpg" :class="{
+			[layer]: true,
 			can: player[layer].unlocked,
 			locked: !player[layer].unlocked,
-		}">
+		}" @click="run(tmp[layer].buyables[data].sellAll, tmp[layer].buyables[data])">
 			{{ tmp[layer].buyables.sellAllText || "Sell All" }}
 		</button>`),
 	});
@@ -1050,19 +1035,19 @@ function loadVue(mainPage = false) {
 
 	addNormalComponent('node-mark', {
 		props: {layer: {}, data: {}, offset: {default: 0}, scale: {default: 1}},
-		template: template(/*html*/`<div v-if='data'>
-			<div v-if='data === true' class='star' :style='{
+		template: template(/*html*/`<div v-if="data">
+			<div v-if="data === true" class="star" :class="layer" :style='{
 				position: "absolute",
 				left: (offset - 10) + "px",
 				top: (offset - 10) + "px",
 				transform: "scale(" + (scale || 1) + ")",
 			}'></div>
-			<img v-else class='mark' :style='{
+			<img v-else :src="data" class="mark" :class="layer" :style='{
 				position: "absolute",
 				left: (offset - 22) + "px",
 				top: (offset - 15) + "px",
 				transform: "scale(" + (scale || 1) + ")",
-			}' :src="data">
+			}'>
 		</div>`),
 	});
 
@@ -1076,16 +1061,16 @@ function loadVue(mainPage = false) {
 				needCanvasUpdate = true;
 			},
 		},
-		template: template(/*html*/`<div class="upgRow">
+		template: template(/*html*/`<div class="upgRow tabs" :class="layer">
 			<div v-for="tab in Object.keys(data)">
-				<button v-if="data[tab].unlocked === undefined || data[tab].unlocked" :class="{
-					tabButton: true,
+				<button v-if="data[tab].unlocked === undefined || data[tab].unlocked" class="tabButton" :class="{
+					[layer]: true,
 					notify: subtabShouldNotify(layer, name, tab),
 					resetNotify: subtabResetNotify(layer, name, tab),
 				}" :style="[
 					{'border-color': tmp[layer].color},
-					(subtabShouldNotify(layer, name, tab) ?
-						{'box-shadow': 'var(--hqProperty2a), 0 0 20px' + (data[tab].glowColor || defaultGlow)}
+					(subtabShouldNotify(layer, name, tab)
+						? {'box-shadow': 'var(--hqProperty2a), 0 0 20px' + (data[tab].glowColor || defaultGlow)}
 						: {}),
 					tmp[layer].componentStyles['tab-button'],
 					data[tab].buttonStyle,
@@ -1141,20 +1126,19 @@ function loadVue(mainPage = false) {
 				}
 			},
 		},
-		template: template(/*html*/`<button v-if="nodeShown(layer)" :id="layer + (isAlias ? '-alias' : '')" @click="onClick" :class="{
+		template: template(/*html*/`<button v-if="nodeShown(layer)" :id="layer + (isAlias ? '-alias' : '')" class="tooltipBox" :class="{
 			treeNode: tmp[layer].isLayer,
 			treeButton: !tmp[layer].isLayer,
-			smallNode: size == 'small',
+			smallNode: size === 'small',
 			[layer]: true,
-			tooltipBox: true,
 			forceTooltip: player[layer].forceTooltip,
-			ghost: tmp[layer].layerShown == 'ghost',
+			ghost: tmp[layer].layerShown === 'ghost',
 			hidden: !tmp[layer].layerShown,
 			locked: !(tmp[layer].isLayer ? (player[layer].unlocked || tmp[layer].canReset) : tmp[layer].canClick),
 			notify: tmp[layer].notify && player[layer].unlocked,
 			resetNotify: tmp[layer].prestigeNotify,
 			can: (tmp[layer].isLayer ? (player[layer].unlocked || tmp[layer].canReset) : tmp[layer].canClick),
-		}" :style="constructNodeStyle(layer, isAlias)">
+		}" :style="constructNodeStyle(layer, isAlias)" @click="onClick">
 			<span class="nodeLabel" v-html="(symbol && tmp[layer].image === undefined) ? symbol : ''"></span>
 			<tooltip :text="tooltipText"></tooltip>
 			<node-mark :layer :data='tmp[layer].marked'></node-mark>
@@ -1164,23 +1148,22 @@ function loadVue(mainPage = false) {
 	addNormalComponent('layer-tab', {
 		props: ['layer', 'back', 'spacing', 'embedded'],
 		data() { return {tmp, player, goBack} },
-		template: template(/*html*/`<div :style="[
+		template: template(/*html*/`<div class="noBackground" :style="[
 			tmp[layer].style || {},
-			(tmp[layer].tabFormat && !Array.isArray(tmp[layer].tabFormat)) ?
-				tmp[layer].tabFormat[player.subtabs[layer].mainTabs].style
+			(tmp[layer].tabFormat && !Array.isArray(tmp[layer].tabFormat))
+				? tmp[layer].tabFormat[player.subtabs[layer].mainTabs].style
 				: {}
-		]" class="noBackground">
-			<button v-if="back" :class="back == 'big' ? 'big back' : 'back'" @click="goBack(layer)">&#8592;</button>
+		]">
+			<button v-if="back" :class="back === 'big' ? 'big back' : 'back'" @click="goBack(layer)">&#8592;</button>
 			<template v-if="tmp[layer].tabFormat">
 				<template v-if="Array.isArray(tmp[layer].tabFormat)">
 					<div v-if="spacing" :style="{height: spacing}"></div>
 					<column :layer :data="tmp[layer].tabFormat"></column>
 				</template>
 				<template v-else>
-					<div class="upgCol" :style="{
+					<div class="upgCol" :class="layer" style="margin-bottom: 24px" :style="{
 						'padding-top': (embedded ? 0 : '25px'),
 						'margin-top': (embedded ? '-10px' : 0),
-						'margin-bottom': '24px',
 					}">
 						<tab-buttons :style="tmp[layer].componentStyles['tab-buttons']" :layer :data="tmp[layer].tabFormat" name="mainTabs"></tab-buttons>
 					</div>
@@ -1355,10 +1338,10 @@ function loadVue(mainPage = false) {
 	addNormalComponent('bg', {
 		props: ['layer'],
 		data() { return {tmp, player} },
-		template: template(/*html*/`<div class="bg" :style="[
+		template: template(/*html*/`<div class="bg" :class="layer" :style="[
 			tmp[layer].style || {},
-			(tmp[layer].tabFormat && !Array.isArray(tmp[layer].tabFormat) ?
-				tmp[layer].tabFormat[player.subtabs[layer].mainTabs].style
+			(tmp[layer].tabFormat && !Array.isArray(tmp[layer].tabFormat)
+				? tmp[layer].tabFormat[player.subtabs[layer].mainTabs].style
 				: {}),
 		]"></div>`),
 	});

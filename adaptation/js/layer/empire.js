@@ -140,8 +140,8 @@ addLayer("em", {
 				content() {
 					if (player.em.points.lt(8)) return [["display-text", "Reach 8 empires to unlock Sectors"]];
 					return [
-						["display-text", "You have taken over <h2 style='color: #B44990; text-shadow: #B44990 0px 0px 10px'>" + formatWhole(getClickableState("em", 22) || 0) + "</h2>/5 economic sectors, which decreases the cost exponent of <b>Political Pressure</b> by -" + format(tmp.em.effect[5]) + (hasMilestone("em", 34) ?
-							"; divides claim amount, <b>Grand Schemes</b> cost, and <b>Begin the Hunt</b> cost by /" + format(tmp.em.effect[6]) + "; and provides " + formatWhole(tmp.em.effect[7]) + " extra cyclical cores and aspect points"
+						["display-text", "You have taken over <h2 style='color: #B44990; text-shadow: #B44990 0px 0px 10px'>" + formatWhole(getClickableState("em", 22) || 0) + "</h2>/5 economic sectors, which decreases the cost exponent of <b>Political Pressure</b> by -" + format(tmp.em.effect[5]) + (hasMilestone("em", 34)
+							? "; divides claim amount, <b>Grand Schemes</b> cost, and <b>Begin the Hunt</b> cost by /" + format(tmp.em.effect[6]) + "; and provides " + formatWhole(tmp.em.effect[7]) + " extra cyclical cores and aspect points"
 							: " and divides claim amount, <b>Grand Schemes</b> cost, and <b>Begin the Hunt</b> cost by /" + format(tmp.em.effect[6])
 						) + "<br><br>You are <h2 style='color: #B44990; text-shadow: #B44990 0px 0px 10px'>" + format((getClickableState("em", 21) || 0) * 100, 3) + "</h2>% of the way to taking over an economic sector"],
 						"blank",

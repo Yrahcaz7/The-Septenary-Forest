@@ -5,14 +5,13 @@ const customComponents = {
 		computed: {
 			bulkAmount() { return new Decimal(10).pow(this.data) },
 		},
-		template: template(/*html*/`<button :class="'upg tooltipBox ' + (player[layer].bulk.eq(bulkAmount) ? 'locked' : 'can')" :style="[
-			(player[layer].bulk.eq(bulkAmount) ? {} : {'background-color': tmp[layer].color}),
-			{
-				width: 'min-content',
-				'min-height': '30px',
-				'border-radius': '5px',
-			},
-		]" @click="player[layer].bulk = bulkAmount">
+		template: template(/*html*/`<button
+			class="upg tooltipBox"
+			:class="player[layer].bulk.eq(bulkAmount) ? 'locked' : 'can'"
+			style="width: min-content; min-height: 30px; border-radius: 5px"
+			:style="player[layer].bulk.eq(bulkAmount) ? {} : {'background-color': tmp[layer].color}"
+			@click="player[layer].bulk = bulkAmount"
+		>
 			<h2>{{ formatWhole(bulkAmount) }}x</h2>
 		</button>`),
 	},
@@ -30,15 +29,13 @@ const customComponents = {
 		computed: {
 			spellCasts() { return player[this.layer].mana.div(getSpellCost(this.data - 11)).floor() },
 		},
-		template: template(/*html*/`<button :class="'upg tooltipBox ' + (tmp[layer].clickables[data].canClick ? 'can' : 'locked')" :style="[
-			(tmp[layer].clickables[data].canClick ? {'background-color': tmp[layer].clickables[data].color} : {}),
-			{
-				'border-radius': 0,
-				width: '125px',
-				'min-height': '25px',
-				transform: 'none',
-			},
-		]" @click="castSpell(data - 11, spellCasts)">
+		template: template(/*html*/`<button
+			class="upg tooltipBox"
+			:class="tmp[layer].clickables[data].canClick ? 'can' : 'locked'"
+			style="border-radius: 0; width: 125px; min-height: 25px; transform: none"
+			:style="tmp[layer].clickables[data].canClick ? {'background-color': tmp[layer].clickables[data].color} : {}"
+			@click="castSpell(data - 11, spellCasts)"
+		>
 			Cast Max ({{ formatWhole(spellCasts) }}x)
 		</button>`),
 	},
@@ -60,15 +57,14 @@ const customComponents = {
 			},
 		},
 		template: template(/*html*/`<div>
-			<button v-for="mode in unlockedModes" :class="'upg tooltipBox ' + (canClick ? 'can' : 'locked')" :style="[
-				(canClick ?
-					{'background-color': (mode === 2 ? tmp[layer].color : tmp[layer].clickables[data].color)}
+			<button v-for="mode in unlockedModes" class="upg tooltipBox" :class="canClick ? 'can' : 'locked'" style="transform: none" :style="[
+				(canClick
+					? {'background-color': (mode === 2 ? tmp[layer].color : tmp[layer].clickables[data].color)}
 					: {}),
 				{
 					'border-radius': '0px 0px ' + (mode < unlockedModes ? '0' : '25') + 'px ' + (mode > 1 ? '0' : '25') + 'px',
 					width: (125 / unlockedModes) + 'px',
 					'min-height': 'min-content',
-					transform: 'none',
 				},
 			]" @click="toggle(mode)">
 				<svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#000000" stroke-width="2">

@@ -96,8 +96,8 @@ addLayer("cb", {
 		];
 		if (player.cb.focusUnlocked) {
 			let svg = "<svg viewBox='0 0 500 50' style='width: 500px; height: 50px'>";
-			let maximum = (hasChallenge("sp", 17) ?
-				Math.max((getClickableState("cb", 11) || 0) + (getClickableState("cb", 12) || 0), tmp.cb.effect[3] * 2)
+			let maximum = (hasChallenge("sp", 17)
+				? Math.max((getClickableState("cb", 11) || 0) + (getClickableState("cb", 12) || 0), tmp.cb.effect[3] * 2)
 				: Math.max((getClickableState("cb", 11) || 0) + (getClickableState("cb", 12) || 0), tmp.cb.effect[3])
 			);
 			if (maximum > 0) {

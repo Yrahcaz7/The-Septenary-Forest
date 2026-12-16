@@ -82,8 +82,8 @@ addLayer("ec", {
 			else html += " class='locked' style='position: absolute; top: calc(50% - 50px); left: calc(50% - 50px); width: 100px; height: 100px; border: 5px solid #116022; border-radius: 50%; background-color: var(--locked); color: #116022; z-index: 1; transform: none; box-shadow: none'";
 			html += " onclick='if (tmp.ec.challenges[11].enterable) startChallenge(\"ec\", 11)'>";
 			html += challengeButtonText("ec", 11) + "</button>";
-			let rotation = (player.ec.activeChallenge == 11 ?
-				Math.floor(player.ec.chronoTime - Date.now() / 1000) % 60 * 6
+			let rotation = (player.ec.activeChallenge == 11
+				? Math.floor(player.ec.chronoTime - Date.now() / 1000) % 60 * 6
 				: Math.floor(Date.now() / 1000 - player.ec.chronoTime) % 60 * 6
 			);
 			html += "<div style='position: absolute; top: -2px; left: 247.5px; width: 5px; height: 252px; background-color: #116022C0; transform-origin: 50% 100%; transform: rotate(" + rotation + "deg)'></div>";

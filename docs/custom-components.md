@@ -12,17 +12,15 @@ const customComponents = {
     "assimilate-button": {
         props: ["layer", "data"],
         data() { return {canEnterAssimilationRun, player, ASSIMILATION_REQUIREMENTS, tmp, format, completeAssimilationRun} },
-        template: template(/*html*/`<button v-if="canEnterAssimilationRun(layer) && player[data].assimilating === layer" :class="{
+        template: template(/*html*/`<button v-if="canEnterAssimilationRun(layer) && player[data].assimilating === layer" class="reset" :class="{
             [data]: true,
-            reset: true,
             locked: player[layer].points.lt(ASSIMILATION_REQUIREMENTS[layer]),
             can: player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer]),
-        }" :style="[
-            {'margin-left': '16px'},
-            (player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer]) ? {'background-color': tmp[data].color} : {}),
+        }" style="margin-left: 16px" :style="[
+            (player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer]) ? {'background-color': tmp.mo.color} : {}),
             tmp[layer].componentStyles['prestige-button'],
-        ]" v-html="player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer]) ?
-            'Assimilate this layer!'
+        ]" v-html="player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer])
+            ? 'Assimilate this layer!'
             : 'Reach ' + format(ASSIMILATION_REQUIREMENTS[layer]) + ' ' + tmp[layer].resource + ' to fully Assimilate this layer.'
         " @click="completeAssimilationRun(layer)"></button>`),
     },
