@@ -137,7 +137,7 @@ addLayer("cy", {
 	update(diff) {
 		for (let cycle = 0; cycle < player.cy.points.toNumber() && cycle < cycleUnlocks.length; cycle++) {
 			if (cycleUnlocks[cycle][player.cy.unlocks[cycle]] && player.r.points.gte(cycleUnlocks[cycle][player.cy.unlocks[cycle]][0])) {
-				if (cycleUnlocks[cycle][player.cy.unlocks[cycle]][2]) cycleUnlocks[cycle][player.cy.unlocks[cycle]][2]();
+				cycleUnlocks[cycle][player.cy.unlocks[cycle]][2]?.();
 				player.cy.unlocks[cycle]++;
 			};
 		};

@@ -241,9 +241,7 @@ function updateMilestones(layer) {
 		}
 		if (!hasMilestone(layer, id) && layers[layer].milestones[id].done()) {
 			player[layer].milestones.push(id);
-			if (layers[layer].milestones[id].onComplete) {
-				layers[layer].milestones[id].onComplete();
-			}
+			layers[layer].milestones[id].onComplete?.();
 			let color = tmp[layer].color;
 			if (layers[layer].milestones[id].popupColor) {
 				color = layers[layer].milestones[id].popupColor;
@@ -262,9 +260,7 @@ function updateAchievements(layer) {
 	for (const id in layers[layer].achievements) {
 		if (isPlainObject(layers[layer].achievements[id]) && !hasAchievement(layer, id) && layers[layer].achievements[id].done()) {
 			player[layer].achievements.push(id);
-			if (layers[layer].achievements[id].onComplete) {
-				layers[layer].achievements[id].onComplete();
-			}
+			layers[layer].achievements[id].onComplete?.();
 			let color = tmp[layer].color;
 			if (layers[layer].achievements[id].popupColor) {
 				color = layers[layer].achievements[id].popupColor;

@@ -369,8 +369,7 @@ function gameLoop(diff) {
 		clearParticles();
 	}
 	if (maxTickLength) {
-		const limit = maxTickLength();
-		if (diff > limit) diff = limit;
+		diff = Math.min(diff, maxTickLength());
 	}
 	addTime(diff);
 	if (typeof getPoints === "function" && getPoints() instanceof Decimal) {
@@ -405,7 +404,7 @@ function gameLoop(diff) {
 				const layer = TREE_LAYERS[x][item];
 				if (isPlainObject(layer)) continue;
 				if (tmp[layer].autoPrestige && tmp[layer].canReset) doReset(layer);
-				if (layers[layer].automate) layers[layer].automate();
+				layers[layer].automate?.();
 				if (tmp[layer].autoUpgrade) autobuyUpgrades(layer);
 			}
 		}
@@ -414,7 +413,7 @@ function gameLoop(diff) {
 				const layer = OTHER_LAYERS[row][item];
 				if (isPlainObject(layer)) continue;
 				if (tmp[layer].autoPrestige && tmp[layer].canReset) doReset(layer);
-				if (layers[layer].automate) layers[layer].automate();
+				layers[layer].automate?.();
 				if (player[layer].best instanceof Decimal) player[layer].best = player[layer].best.max(player[layer].points);
 				if (tmp[layer].autoUpgrade) autobuyUpgrades(layer);
 			}
@@ -447,9 +446,7 @@ const INTERVAL = setInterval(() => {
 	let diff = (now - player.time) / 1000;
 	const trueDiff = diff;
 	if (player.offTime !== undefined) {
-		if (player.offTime.remain > modInfo.offlineLimit * 3600) {
-			player.offTime.remain = modInfo.offlineLimit * 3600;
-		}
+		player.offTime.remain = Math.min(player.offTime.remain, modInfo.offlineLimit * 3600);
 		if (player.offTime.remain > 0) {
 			let offlineDiff = Math.max(player.offTime.remain / 10, diff);
 			player.offTime.remain -= offlineDiff;

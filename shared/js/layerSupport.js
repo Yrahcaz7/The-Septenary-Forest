@@ -223,7 +223,7 @@ function setupLayer(layer) {
 	if (!isNaN(displayRow) && displayRow >= 0) {
 		if (!TREE_LAYERS[displayRow]) TREE_LAYERS[displayRow] = [];
 		TREE_LAYERS[displayRow].push({layer: layer, position: pos});
-		if (maxTreeRow < displayRow) maxTreeRow = displayRow;
+		maxTreeRow = Math.max(maxTreeRow, displayRow);
 	} else {
 		if (!OTHER_LAYERS[displayRow]) OTHER_LAYERS[displayRow] = [];
 		OTHER_LAYERS[displayRow].push({layer: layer, position: pos});
@@ -255,7 +255,7 @@ function setupLayer(layer) {
 		if (!isNaN(aliasDisplayRow) && aliasDisplayRow >= 0) {
 			if (!TREE_LAYERS[aliasDisplayRow]) TREE_LAYERS[aliasDisplayRow] = [];
 			TREE_LAYERS[aliasDisplayRow].push({layer: layer, position: aliasPos, isAlias: true});
-			if (maxTreeRow < aliasDisplayRow) maxTreeRow = aliasDisplayRow;
+			maxTreeRow = Math.max(maxTreeRow, aliasDisplayRow);
 		} else {
 			if (!OTHER_LAYERS[aliasDisplayRow]) OTHER_LAYERS[aliasDisplayRow] = [];
 			OTHER_LAYERS[aliasDisplayRow].push({layer: layer, position: aliasPos, isAlias: true});

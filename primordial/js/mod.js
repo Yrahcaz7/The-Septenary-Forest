@@ -615,7 +615,7 @@ function randomChar() {
 }
 
 function randomStr(length = 1, sameChar = false) {
-	if (length > 10000) length = 10000;
+	length = Math.min(length, 10000);
 	if (length <= 0) return "";
 	if (options.disableGlitchText) return "?".repeat(length);
 	if (sameChar) return randomChar().repeat(length);
