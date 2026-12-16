@@ -119,7 +119,7 @@ function showTab(name) {
 	if (player.tab !== name) {
 		clearParticles(p => p.layer === player.tab);
 	}
-	if (tmp[name] && player.tab === name && isPlainObject(tmp[name].tabFormat)) {
+	if (player.tab === name && isPlainObject(tmp[name]?.tabFormat)) {
 		player.subtabs[name].mainTabs = Object.keys(layers[name].tabFormat)[0];
 	}
 	player.tab = name;
@@ -133,27 +133,36 @@ function showTab(name) {
 
 function showNavTab(name, prev) {
 	console.log(prev);
-	if (LAYERS.includes(name) && !layerUnlocked(name)) return;
-	if (player.navTab !== name) clearParticles(p => p.layer === player.navTab);
-	if (tmp[name] && tmp[name].previousTab !== undefined) prev = tmp[name].previousTab;
+	if (LAYERS.includes(name) && !layerUnlocked(name)) {
+		return;
+	}
+	if (player.navTab !== name) {
+		clearParticles(p => p.layer === player.navTab);
+	}
+	if (tmp[name] && tmp[name].previousTab !== undefined) {
+		prev = tmp[name].previousTab;
+	}
 	console.log(name, prev);
-	if (name !== 'none' && prev && !tmp[prev]?.leftTab === !tmp[name]?.leftTab) player[name].prevTab = prev;
-	else if (player[name]) player[name].prevTab = '';
+	if (name !== 'none' && prev && !tmp[prev]?.leftTab === !tmp[name]?.leftTab) {
+		player[name].prevTab = prev;
+	} else if (player[name]) {
+		player[name].prevTab = '';
+	}
 	player.navTab = name;
 	updateTabFormats();
 	needCanvasUpdate = true;
 }
 
-function goBack(layer) {
-	let nextTab = 'none';
-	if (player[layer].prevTab) {
-		nextTab = player[layer].prevTab;
-	}
+function getPrevTab(layer) {
 	if (player.navTab === 'none' && (tmp[layer]?.row === 'side' || tmp[layer].row === 'otherside')) {
-		nextTab = player.lastSafeTab;
+		return player.lastSafeTab || 'none';
 	}
-	if (tmp[layer].leftTab) showNavTab(nextTab, layer);
-	else showTab(nextTab, layer);
+	return player[layer]?.prevTab || 'none';
+}
+
+function goBack(layer) {
+	if (tmp[layer].leftTab) showNavTab(getPrevTab(layer), layer);
+	else showTab(getPrevTab(layer));
 }
 
 function layOver(obj1, obj2) {

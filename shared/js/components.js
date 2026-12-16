@@ -16,7 +16,7 @@ function getCurrentlyText() {
 
 function loadVue(mainPage = false) {
 	app = Vue.createApp({
-		data() { return {player, tmp, modInfo, VERSION, formatTime, hardReset, keepGoing, readData, layoutInfo, resizeCanvas, showTab, goBack, OTHER_LAYERS, activePopups, particles, LAYERS} },
+		data() { return {player, tmp, modInfo, VERSION, formatTime, hardReset, keepGoing, readData, layoutInfo, resizeCanvas, showTab, getPrevTab, goBack, OTHER_LAYERS, activePopups, particles, LAYERS} },
 		computed: {
 			gameEnded() { return tmp.gameEnded && !player.keepGoing },
 		},
@@ -66,15 +66,11 @@ function loadVue(mainPage = false) {
 				<div id="version" @click="showTab('changelog-tab')" class="overlayThing" style="margin-right: 13px">
 					{{ VERSION.withoutName }}
 				</div>
-				<button v-if="
-					(player.navTab == 'none'
-						&& (tmp[player.tab].row == 'side' || tmp[player.tab].row == 'otherside' || player[player.tab].prevTab)
-					) || player[player.navTab]?.prevTab
-				" class="big back overlayThing" @click="goBack(player.navTab === 'none' ? player.tab : player.navTab)">
+				<button v-if="getPrevTab(player.navTab !== 'none' ? player.navTab : player.tab) !== 'none'" class="big back overlayThing" @click="goBack(player.navTab !== 'none' ? player.navTab : player.tab)">
 					&#8592;
 				</button>
-				<img id="optionWheel" class="overlayThing" v-if="player.tab != 'options-tab'" src="${mainPage ? "" : "../"}shared/images/options_wheel.png" @click="showTab('options-tab')">
-				<div id="info" v-if="player.tab != 'info-tab'" class="overlayThing" @click="showTab('info-tab')">i</div>
+				<img id="optionWheel" class="overlayThing" v-if="player.tab !== 'options-tab'" src="${mainPage ? "" : "../"}shared/images/options_wheel.png" @click="showTab('options-tab')">
+				<div id="info" v-if="player.tab !== 'info-tab'" class="overlayThing" @click="showTab('info-tab')">i</div>
 				<div id="discord" class="overlayThing" style="z-index: 30001">
 					<img src="${mainPage ? "" : "../"}shared/images/discord.png">
 					<ul id="discordLinks">
