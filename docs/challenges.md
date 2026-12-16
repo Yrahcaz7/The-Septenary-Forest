@@ -72,12 +72,13 @@ Usually, each challenge should have an id where the first digit is the row and t
     The player is effectively in all of those challenges when in the current one.
 
 - `completionLimit`: **optional**. The amount of times you can complete this challenge. Default is 1 completion.
+    (Can also be a function.)
 
 - `style`: **optional**. A ["CSS object"](other.md#css) which styles this challenge.
 
 - `marked`: **optional** Adds a mark to the corner of the challenge.
     If it's `true` it will be a star, but it can also be an image URL.
-    By default, if the challenge has multiple completions, it will be starred at max completions.
+    By default, if `completionLimit` is greater than 1 (or it is a function), the challenge will be starred at max completions.
 
 - `layer`: **assigned automagically**. It's the same value as the name of this layer, so you can do `player[this.layer].points` or similar.
 

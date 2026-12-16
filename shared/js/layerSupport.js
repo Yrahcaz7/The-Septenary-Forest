@@ -81,110 +81,51 @@ function updateLayers() {
 
 function setupLayer(layer) {
 	layers[layer].layer = layer;
-	if (layers[layer].upgrades) {
-		setRowCol(layers[layer].upgrades);
-		for (const thing in layers[layer].upgrades) {
-			if (isPlainObject(layers[layer].upgrades[thing])) {
-				layers[layer].upgrades[thing].id = thing;
-				layers[layer].upgrades[thing].layer = layer;
-				if (layers[layer].upgrades[thing].unlocked === undefined) {
-					layers[layer].upgrades[thing].unlocked = true;
-				}
-			}
-		}
-	}
-	if (layers[layer].milestones) {
-		for (const thing in layers[layer].milestones) {
-			if (isPlainObject(layers[layer].milestones[thing])) {
-				layers[layer].milestones[thing].id = thing;
-				layers[layer].milestones[thing].layer = layer;
-				if (layers[layer].milestones[thing].unlocked === undefined) {
-					layers[layer].milestones[thing].unlocked = true;
-				}
-			}
-		}
-	}
-	if (layers[layer].achievements) {
-		setRowCol(layers[layer].achievements)
-		for (const thing in layers[layer].achievements) {
-			if (isPlainObject(layers[layer].achievements[thing])) {
-				layers[layer].achievements[thing].id = thing;
-				layers[layer].achievements[thing].layer = layer;
-				if (layers[layer].achievements[thing].unlocked === undefined) {
-					layers[layer].achievements[thing].unlocked = true;
-				}
-			}
-		}
-	}
-	if (layers[layer].challenges) {
-		setRowCol(layers[layer].challenges);
-		for (const thing in layers[layer].challenges) {
-			if (isPlainObject(layers[layer].challenges[thing])) {
-				layers[layer].challenges[thing].id = thing;
-				layers[layer].challenges[thing].layer = layer;
-				if (layers[layer].challenges[thing].unlocked === undefined) {
-					layers[layer].challenges[thing].unlocked = true;
-				}
-				if (layers[layer].challenges[thing].title === undefined) {
-					layers[layer].challenges[thing].title = layers[layer].challenges[thing].name;
-				}
-				if (layers[layer].challenges[thing].completionLimit === undefined) {
-					layers[layer].challenges[thing].completionLimit = 1;
-				} else if (layers[layer].challenges[thing].marked === undefined) {
-					layers[layer].challenges[thing].marked = function() { return maxedChallenge(this.layer, this.id) };
-				}
-			}
-		}
-	}
-	if (layers[layer].buyables) {
-		layers[layer].buyables.layer = layer;
-		setRowCol(layers[layer].buyables);
-		for (const thing in layers[layer].buyables) {
-			if (isPlainObject(layers[layer].buyables[thing])) {
-				layers[layer].buyables[thing].id = thing;
-				layers[layer].buyables[thing].layer = layer;
-				if (layers[layer].buyables[thing].unlocked === undefined) {
-					layers[layer].buyables[thing].unlocked = true;
-				}
-				layers[layer].buyables[thing].canBuy = function() { return canBuyBuyable(this.layer, this.id) };
-				if (layers[layer].buyables[thing].purchaseLimit === undefined) {
-					layers[layer].buyables[thing].purchaseLimit = newDecimalInf();
-				}
-			}
-		}
-	}
-	if (layers[layer].clickables) {
-		layers[layer].clickables.layer = layer;
-		setRowCol(layers[layer].clickables);
-		for (const thing in layers[layer].clickables) {
-			if (isPlainObject(layers[layer].clickables[thing])) {
-				layers[layer].clickables[thing].id = thing;
-				layers[layer].clickables[thing].layer = layer;
-				if (layers[layer].clickables[thing].unlocked === undefined) {
-					layers[layer].clickables[thing].unlocked = true;
-				}
-			}
-		}
-	}
-	if (layers[layer].bars) {
-		layers[layer].bars.layer = layer;
-		for (const thing in layers[layer].bars) {
-			layers[layer].bars[thing].id = thing;
-			layers[layer].bars[thing].layer = layer;
-			if (layers[layer].bars[thing].unlocked === undefined) {
-				layers[layer].bars[thing].unlocked = true;
-			}
-		}
-	}
-	if (layers[layer].infoboxes) {
-		for (const thing in layers[layer].infoboxes) {
-			layers[layer].infoboxes[thing].id = thing;
-			layers[layer].infoboxes[thing].layer = layer;
-			if (layers[layer].infoboxes[thing].unlocked === undefined) {
-				layers[layer].infoboxes[thing].unlocked = true;
-			}
-		}
-	}
+	setupFeature(layer, "upgrades", {
+		defaults: { unlocked: true },
+		hasGrid: true,
+	});
+	setupFeature(layer, "milestones", {
+		defaults: { unlocked: true },
+	});
+	setupFeature(layer, "achievements", {
+		defaults: { unlocked: true },
+		hasGrid: true,
+	});
+	setupFeature(layer, "challenges", {
+		defaults: {
+			title: { getValue: obj => obj.name },
+			unlocked: true,
+			completionLimit: 1,
+			marked: {
+				condition: obj => obj.completionLimit instanceof Function || obj.completionLimit > 1,
+				value: function() { return maxedChallenge(this.layer, this.id) },
+			},
+		},
+		hasGrid: true,
+	});
+	setupFeature(layer, "buyables", {
+		defaults: {
+			unlocked: true,
+			purchaseLimit: { getValue: newDecimalInf },
+		},
+		properties: {
+			canBuy: function() { return canBuyBuyable(this.layer, this.id) },
+		},
+		hasLayer: true,
+		hasGrid: true,
+	});
+	setupFeature(layer, "clickables", {
+		defaults: { unlocked: true },
+		hasLayer: true,
+		hasGrid: true,
+	});
+	setupFeature(layer, "bars", {
+		defaults: { unlocked: true },
+	});
+	setupFeature(layer, "infoboxes", {
+		defaults: { unlocked: true },
+	});
 	if (layers[layer].grid) {
 		layers[layer].grid.layer = layer;
 		if (layers[layer].grid.getUnlocked === undefined) {
@@ -257,11 +198,65 @@ function setupLayer(layer) {
 		const aliasPos = alias.position ?? layer;
 		if (!isNaN(aliasDisplayRow) && aliasDisplayRow >= 0) {
 			if (!TREE_LAYERS[aliasDisplayRow]) TREE_LAYERS[aliasDisplayRow] = [];
-			TREE_LAYERS[aliasDisplayRow].push({layer: layer, position: aliasPos, isAlias: true});
+			TREE_LAYERS[aliasDisplayRow].push({ layer: layer, position: aliasPos, isAlias: true });
 			maxTreeRow = Math.max(maxTreeRow, aliasDisplayRow);
 		} else {
 			if (!OTHER_LAYERS[aliasDisplayRow]) OTHER_LAYERS[aliasDisplayRow] = [];
-			OTHER_LAYERS[aliasDisplayRow].push({layer: layer, position: aliasPos, isAlias: true});
+			OTHER_LAYERS[aliasDisplayRow].push({ layer: layer, position: aliasPos, isAlias: true });
+		}
+	}
+}
+
+/**
+ * Sets up a Big Feature.
+ * @param {string} layer - A layer ID.
+ * @param {string} featureName - The name of the Big Feature to set up.
+ * @param {{defaults?: Object, properties?: Object, hasLayer?: boolean, hasGrid?: boolean}} options
+ * An object containing any of the following options:
+ * - `defaults`: For each key-value pair in this object, if the key is not present on an item in the feature, it is set to the value.
+ *   A value can optionally be a special object instead of a raw value.
+ *   These objects can have a `value` property for the raw value, or a `getValue` method that returns the raw value.
+ *   The object can also have a `condition` method that makes the default only apply when it is true.
+ * - `properties`: For each key-value pair in this object, the key is set to the value on each item in the feature.
+ * - `hasLayer`: If this is true, the main feature object will get a `layer` property.
+ * - `hasGrid`: If this is true, the main feature object will get `rows` and `cols` properties.
+ */
+function setupFeature(layer, featureName, options = {}) {
+	const feature = layers[layer][featureName];
+	if (!feature) {
+		return;
+	}
+	if (options.hasLayer) {
+		feature.layer = layer;
+	}
+	if (options.hasGrid) {
+		setRowCol(feature);
+	}
+	for (const thing in feature) {
+		if (!isPlainObject(feature[thing])) continue;
+		feature[thing].id = thing;
+		feature[thing].layer = layer;
+		if (options.defaults) {
+			for (const prop in options.defaults) {
+				if (feature[thing][prop] !== undefined) {
+					continue;
+				}
+				if (options.defaults[prop]?.condition instanceof Function && !options.defaults[prop].condition(feature[thing])) {
+					continue;
+				}
+				if (options.defaults[prop]?.getValue instanceof Function) {
+					feature[thing][prop] = options.defaults[prop].getValue();
+				} else if (options.defaults[prop]?.value !== undefined) {
+					feature[thing][prop] = options.defaults[prop].value;
+				} else {
+					feature[thing][prop] = options.defaults[prop];
+				}
+			}
+		}
+		if (options.properties) {
+			for (const prop in options.properties) {
+				feature[thing][prop] = options.properties[prop];
+			}
 		}
 	}
 }
@@ -274,18 +269,17 @@ function addLayer(layerName, layerData, tabLayers = null) {
 		const format = {};
 		for (const id in tabLayers) {
 			const layer = tabLayers[id];
-			format[layers[layer].name ? layers[layer].name : layer] = {
+			format[layers[layer].name ?? layer] = {
 				embedLayer: layer,
 				buttonStyle() {
 					if (!tmp[this.embedLayer].nodeStyle) {
 						return { "border-color": tmp[this.embedLayer].color };
-					} else {
-						const style = tmp[this.embedLayer].nodeStyle;
-						if (style["border-color"] === undefined) {
-							style["border-color"] = tmp[this.embedLayer].color;
-						}
-						return style;
 					}
+					const style = tmp[this.embedLayer].nodeStyle;
+					if (style["border-color"] === undefined) {
+						style["border-color"] = tmp[this.embedLayer].color;
+					}
+					return style;
 				},
 				unlocked() { return tmp[this.embedLayer].layerShown },
 			};
