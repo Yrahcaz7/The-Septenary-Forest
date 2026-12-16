@@ -104,8 +104,9 @@ Here's a breakdown of what's in it:
 - `backgroundStyle`: **optional**. A ["CSS object"](other.md#css) which styles the background of the full game.
     Can be a function.
 
-- `maxTickLength()`: Returns the maximum tick length in seconds.
+- `maxTickLength()`: **optional**. Returns the maximum tick length in seconds.
     Only really useful if you have something that reduces over time, which long ticks mess up (usually a challenge).
+    (Additional feature: Can also be a variable with a constant value.)
 
 - `fixOldSave(oldVersion)`: Can be used to modify a save file when loading into a new version of the game.
     Use this to undo inflation, never forcibly hard reset your players.

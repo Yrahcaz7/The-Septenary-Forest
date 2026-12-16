@@ -204,9 +204,7 @@ function update(diff) {
 	player.stats.forEach(obj => obj.time = obj.time.add(diff));
 };
 
-function maxTickLength() {
-	return 15;
-};
+const maxTickLength = 15;
 
 function fixOldSave(oldVersion) {
 	// remove old save data

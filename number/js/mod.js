@@ -102,9 +102,7 @@ const displayThings = [
 
 const endPoints = new Decimal("ee16");
 
-function maxTickLength() {
-	return 1;
-};
+const maxTickLength = 1;
 
 function fixOldSave(oldVersion) {
 	// remove unused vars

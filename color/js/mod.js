@@ -57,9 +57,7 @@ function isEndgame() {
 	return player.m.points.gte(4096);
 };
 
-function maxTickLength() {
-	return 1;
-};
+const maxTickLength = 1;
 
 function fixOldSave(oldVersion) {
 	// some kind of reset thing? don't know what this was about

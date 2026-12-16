@@ -87,9 +87,7 @@ function update(diff) {
 	};
 };
 
-function maxTickLength() {
-	return 1;
-};
+const maxTickLength = 1;
 
 function fixOldSave(oldVersion) {
 	delete player.blank;

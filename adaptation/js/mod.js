@@ -177,9 +177,7 @@ function onReset(resettingLayer) {
 	player.adaptationTime = 0;
 };
 
-function maxTickLength() {
-	return 1;
-};
+const maxTickLength = 1;
 
 function fixOldSave(oldVersion) {
 	// change vars to decimals

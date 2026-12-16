@@ -368,8 +368,8 @@ function gameLoop(diff) {
 		diff = 0;
 		clearParticles();
 	}
-	if (maxTickLength) {
-		diff = Math.min(diff, maxTickLength());
+	if (typeof maxTickLength !== "undefined") {
+		diff = Math.min(diff, readData(maxTickLength));
 	}
 	addTime(diff);
 	if (typeof getPoints === "function" && getPoints() instanceof Decimal) {

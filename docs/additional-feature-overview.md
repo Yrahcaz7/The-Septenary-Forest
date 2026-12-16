@@ -170,6 +170,8 @@ For use in [custom tab layouts](custom-tab-layouts.md).
 - `onReset(resettingLayer)`: **optional**. This function is called whenever any layer resets.
     Use this to reset any added player data that needs resetting based on `resettingLayer`.
 
+- `maxTickLength` is now **optional** and can be a variable (in addition to being a function).
+
 - `getPoints()`: **OVERRIDE**. If this function returns a `Decimal`, `game.points` is set to that amount every tick instead of increasing based on `getPointGen()`.
     Can be used to implement a different method of point gain.
 
