@@ -80,9 +80,11 @@ Features on the main buyables/challenges/clickables/grid object:
 
 - `popupTitle`: **optional**. The title of the popup generated when the achievement/milestone is gotten.
     Default is "Achievement Unlocked!"/"Milestone Achieved!"
+    (Can be a function, but an already created popup cannot dynamically change its title.)
 
 - `popupColor`: **optional**. The color of the popup generated when the achievement/milestone is gotten.
     Default is the layer's color.
+    (Can be a function, but an already created popup cannot dynamically change its color.)
 
 ## [Buyable Features](buyables.md)
 

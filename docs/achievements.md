@@ -63,9 +63,11 @@ Usually, each achievement should have an id where the first digit is the row and
 ## Popup features
 
 > - `popupTitle` (additional feature): **optional**. The title of the popup generated when the achievement is gotten.
->     The default title is "Achievement Unlocked!"
+>     Default is "Achievement Unlocked!"
+>     (Can be a function, but an already created popup cannot dynamically change its title.)
 >
 > - `popupColor` (additional feature): **optional**. The color of the popup generated when the achievement is gotten.
->     The default color is the layer's color.
+>     Default is the layer's color.
+>     (Can be a function, but an already created popup cannot dynamically change its color.)
 
 You can disable achievement popups by adding `achievementsPopups: false` to the layer.

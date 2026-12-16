@@ -68,8 +68,10 @@ milestones: {
 
 > - `popupTitle` (additional feature): **optional**. The title of the popup generated when the milestone is gotten.
 >     Default is "Milestone Achieved!"
+>     (Can be a function, but an already created popup cannot dynamically change its title.)
 >
 > - `popupColor` (additional feature): **optional**. The color of the popup generated when the milestone is gotten.
 >     Default is the layer's color.
+>     (Can be a function, but an already created popup cannot dynamically change its color.)
 
 You can disable milestone popups by adding `milestonePopups: false` to the layer.

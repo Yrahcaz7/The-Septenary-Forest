@@ -242,12 +242,9 @@ function updateMilestones(layer) {
 		if (!hasMilestone(layer, id) && layers[layer].milestones[id].done()) {
 			player[layer].milestones.push(id);
 			layers[layer].milestones[id].onComplete?.();
-			let color = tmp[layer].color;
-			if (layers[layer].milestones[id].popupColor) {
-				color = layers[layer].milestones[id].popupColor;
-			}
-			const popupTitle = (tmp[layer].milestones[id].popupTitle !== undefined ? tmp[layer].milestones[id].popupTitle : '');
 			if ((tmp[layer].milestonePopups || tmp[layer].milestonePopups === undefined) && !options.hideMilestonePopups) {
+				const popupTitle = tmp[layer].milestones[id].popupTitle ?? '';
+				const color = tmp[layer].milestones[id].popupColor ?? tmp[layer].color;
 				doPopup('milestone', tmp[layer].milestones[id].requirementDescription, popupTitle, 3, color);
 			}
 			player[layer].lastMilestone = id;
@@ -261,12 +258,9 @@ function updateAchievements(layer) {
 		if (isPlainObject(layers[layer].achievements[id]) && !hasAchievement(layer, id) && layers[layer].achievements[id].done()) {
 			player[layer].achievements.push(id);
 			layers[layer].achievements[id].onComplete?.();
-			let color = tmp[layer].color;
-			if (layers[layer].achievements[id].popupColor) {
-				color = layers[layer].achievements[id].popupColor;
-			}
-			const popupTitle = (tmp[layer].achievements[id].popupTitle !== undefined ? tmp[layer].achievements[id].popupTitle : '');
 			if (tmp[layer].achievementPopups || tmp[layer].achievementPopups === undefined) {
+				const popupTitle = tmp[layer].achievements[id].popupTitle ?? '';
+				const color = tmp[layer].achievements[id].popupColor ?? tmp[layer].color;
 				doPopup('achievement', tmp[layer].achievements[id].name, popupTitle, 3, color);
 			}
 		}
