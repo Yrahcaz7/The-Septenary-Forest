@@ -1,7 +1,12 @@
+// Return a boolean indicating if friendly errors are enabled.
+function friendlyErrorsEnabled() {
+	return modInfo.friendlyErrors === undefined || modInfo.friendlyErrors
+}
+
 //#region state
 
 function hasUpgrade(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.upgrades || !layers[layer].upgrades[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.upgrades || !layers[layer].upgrades[id])) {
 		console.warn("There was an attempt to check if the player has an upgrade with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].upgrades ? "upgrade does not exist" : "layer does not have any upgrades") : "layer does not exist") + ".");
 		return false;
 	}
@@ -10,7 +15,7 @@ function hasUpgrade(layer, id) {
 }
 
 function hasMilestone(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.milestones || !layers[layer].milestones[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.milestones || !layers[layer].milestones[id])) {
 		console.warn("There was an attempt to check if the player has a milestone with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].milestones ? "milestone does not exist" : "layer does not have any milestones") : "layer does not exist") + ".");
 		return false;
 	}
@@ -19,7 +24,7 @@ function hasMilestone(layer, id) {
 }
 
 function hasAchievement(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.achievements || !layers[layer].achievements[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.achievements || !layers[layer].achievements[id])) {
 		console.warn("There was an attempt to check if the player has an achievement with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].achievements ? "achievement does not exist" : "layer does not have any achievements") : "layer does not exist") + ".");
 		return false;
 	}
@@ -28,7 +33,7 @@ function hasAchievement(layer, id) {
 }
 
 function hasChallenge(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
 		console.warn("There was an attempt to check if the player has a challenge with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].challenges ? "challenge does not exist" : "layer does not have any challenges") : "layer does not exist") + ".");
 		return false;
 	}
@@ -37,7 +42,7 @@ function hasChallenge(layer, id) {
 }
 
 function maxedChallenge(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
 		console.warn("There was an attempt to check if the player has maxed a challenge with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].challenges ? "challenge does not exist" : "layer does not have any challenges") : "layer does not exist") + ".");
 		return false;
 	}
@@ -46,7 +51,7 @@ function maxedChallenge(layer, id) {
 }
 
 function challengeCompletions(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
 		console.warn("There was an attempt to get the completion count of a challenge with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].challenges ? "challenge does not exist" : "layer does not have any challenges") : "layer does not exist") + ".");
 		return 0;
 	}
@@ -60,7 +65,7 @@ function canUseChallenge(layer, id) {
 }
 
 function canEnterChallenge(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
 		console.warn("There was an attempt to check if the player can enter a challenge with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].challenges ? "challenge does not exist" : "layer does not have any challenges") : "layer does not exist") + ".");
 		return false;
 	}
@@ -69,7 +74,7 @@ function canEnterChallenge(layer, id) {
 }
 
 function canExitChallenge(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
 		console.warn("There was an attempt to check if the player can exit a challenge with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].challenges ? "challenge does not exist" : "layer does not have any challenges") : "layer does not exist") + ".");
 		return false;
 	}
@@ -78,7 +83,7 @@ function canExitChallenge(layer, id) {
 }
 
 function hasBuyable(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.buyables || !layers[layer].buyables[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.buyables || !layers[layer].buyables[id])) {
 		console.warn("There was an attempt to check if the player has a buyable with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].buyables ? "buyable does not exist" : "layer does not have any buyables") : "layer does not exist") + ".");
 		return false;
 	}
@@ -87,7 +92,7 @@ function hasBuyable(layer, id) {
 }
 
 function getBuyableAmount(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.buyables || !layers[layer].buyables[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.buyables || !layers[layer].buyables[id])) {
 		console.warn("There was an attempt to get the bought amount of a buyable with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].buyables ? "buyable does not exist" : "layer does not have any buyables") : "layer does not exist") + ".");
 		return newDecimalZero();
 	}
@@ -96,7 +101,7 @@ function getBuyableAmount(layer, id) {
 }
 
 function setBuyableAmount(layer, id, amt) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.buyables || !layers[layer].buyables[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.buyables || !layers[layer].buyables[id])) {
 		console.warn("There was an attempt to set the bought amount of a buyable with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].buyables ? "buyable does not exist" : "layer does not have any buyables") : "layer does not exist") + ".");
 		return;
 	}
@@ -105,7 +110,7 @@ function setBuyableAmount(layer, id, amt) {
 }
 
 function addBuyables(layer, id, amt) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.buyables || !layers[layer].buyables[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.buyables || !layers[layer].buyables[id])) {
 		console.warn("There was an attempt to add to the bought amount of a buyable with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].buyables ? "buyable does not exist" : "layer does not have any buyables") : "layer does not exist") + ".");
 		return;
 	}
@@ -114,7 +119,7 @@ function addBuyables(layer, id, amt) {
 }
 
 function getClickableState(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.clickables || !layers[layer].clickables[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.clickables || !layers[layer].clickables[id])) {
 		console.warn("There was an attempt to get the state of a clickable with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].clickables ? "clickable does not exist" : "layer does not have any clickables") : "layer does not exist") + ".");
 		return undefined;
 	}
@@ -123,7 +128,7 @@ function getClickableState(layer, id) {
 }
 
 function setClickableState(layer, id, state) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.clickables || !layers[layer].clickables[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.clickables || !layers[layer].clickables[id])) {
 		console.warn("There was an attempt to set the state of a clickable with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].clickables ? "clickable does not exist" : "layer does not have any clickables") : "layer does not exist") + ".");
 		return;
 	}
@@ -132,7 +137,7 @@ function setClickableState(layer, id, state) {
 }
 
 function getGridData(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && !layers[layer]?.grid) {
+	if (friendlyErrorsEnabled() && !layers[layer]?.grid) {
 		console.warn("There was an attempt to get the data of a gridable with id '" + id + "' in layer '" + layer + "', but that layer does not " + (layers[layer] ? "have a grid" : "exist") + ".");
 		return undefined;
 	}
@@ -141,7 +146,7 @@ function getGridData(layer, id) {
 }
 
 function setGridData(layer, id, data) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && !layers[layer]?.grid) {
+	if (friendlyErrorsEnabled() && !layers[layer]?.grid) {
 		console.warn("There was an attempt to set the data of a gridable with id '" + id + "' in layer '" + layer + "', but that layer does not " + (layers[layer] ? "have a grid" : "exist") + ".");
 		return;
 	}
@@ -152,7 +157,7 @@ function setGridData(layer, id, data) {
 //#region effects
 
 function upgradeEffect(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.upgrades || !layers[layer].upgrades[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.upgrades || !layers[layer].upgrades[id])) {
 		console.error("There was an attempt to get the effect of an upgrade with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].upgrades ? "upgrade does not exist" : "layer does not have any upgrades") : "layer does not exist") + ".");
 		return undefined;
 	}
@@ -160,7 +165,7 @@ function upgradeEffect(layer, id) {
 }
 
 function challengeEffect(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.challenges || !layers[layer].challenges[id])) {
 		console.error("There was an attempt to get the effect of a challenge with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].challenges ? "challenge does not exist" : "layer does not have any challenges") : "layer does not exist") + ".");
 		return undefined;
 	}
@@ -168,7 +173,7 @@ function challengeEffect(layer, id) {
 }
 
 function buyableEffect(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.buyables || !layers[layer].buyables[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.buyables || !layers[layer].buyables[id])) {
 		console.error("There was an attempt to get the effect of a buyable with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].buyables ? "buyable does not exist" : "layer does not have any buyables") : "layer does not exist") + ".");
 		return undefined;
 	}
@@ -176,7 +181,7 @@ function buyableEffect(layer, id) {
 }
 
 function clickableEffect(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.clickables || !layers[layer].clickables[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.clickables || !layers[layer].clickables[id])) {
 		console.error("There was an attempt to get the effect of a clickable with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].clickables ? "clickable does not exist" : "layer does not have any clickables") : "layer does not exist") + ".");
 		return undefined;
 	}
@@ -184,7 +189,7 @@ function clickableEffect(layer, id) {
 }
 
 function milestoneEffect(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.milestones || !layers[layer].milestones[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.milestones || !layers[layer].milestones[id])) {
 		console.error("There was an attempt to get the effect of a milestone with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].milestones ? "milestone does not exist" : "layer does not have any milestones") : "layer does not exist") + ".");
 		return undefined;
 	}
@@ -192,7 +197,7 @@ function milestoneEffect(layer, id) {
 }
 
 function achievementEffect(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[layer]?.achievements || !layers[layer].achievements[id])) {
+	if (friendlyErrorsEnabled() && (!layers[layer]?.achievements || !layers[layer].achievements[id])) {
 		console.error("There was an attempt to get the effect of a achievement with id '" + id + "' in layer '" + layer + "', but that " + (layers[layer] ? (layers[layer].achievements ? "achievement does not exist" : "layer does not have any achievements") : "layer does not exist") + ".");
 		return undefined;
 	}
@@ -200,7 +205,7 @@ function achievementEffect(layer, id) {
 }
 
 function gridEffect(layer, id) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && !layers[layer]?.grid) {
+	if (friendlyErrorsEnabled() && !layers[layer]?.grid) {
 		console.error("There was an attempt to get the effect of a gridable with id '" + id + "' in layer '" + layer + "', but that layer does not " + (layers[layer] ? "have a grid" : "exist") + ".");
 		return undefined;
 	}
@@ -218,7 +223,7 @@ function gridEffect(layer, id) {
  * @param {boolean} limitAmount - If true, the buyable amount is capped at its `purchaseLimit`.
  */
 function buyStandardBuyable(obj, currencyLayer = obj.layer, currencyName = "points", bulk = 1, limitAmount = false) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[obj.layer]?.buyables || !layers[obj.layer].buyables[obj.id])) {
+	if (friendlyErrorsEnabled() && (!layers[obj.layer]?.buyables || !layers[obj.layer].buyables[obj.id])) {
 		console.warn("There was an attempt to use buyStandardBuyable() on a buyable with id '" + obj.id + "' in layer '" + obj.layer + "', but that " + (layers[obj.layer] ? (layers[obj.layer].buyables ? "buyable does not exist" : "layer does not have any buyables") : "layer does not exist") + ".");
 		return;
 	}
@@ -246,7 +251,7 @@ function buyStandardBuyable(obj, currencyLayer = obj.layer, currencyName = "poin
  * @param {boolean} limitAmount - If true, the buyable amount is capped at its `purchaseLimit`.
  */
 function buyMultiCurrencyBuyable(obj, currencyLayers = [], costless = false, bulk = 1, limitAmount = false) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && (!layers[obj.layer]?.buyables || !layers[obj.layer].buyables[obj.id])) {
+	if (friendlyErrorsEnabled() && (!layers[obj.layer]?.buyables || !layers[obj.layer].buyables[obj.id])) {
 		console.warn("There was an attempt to use buyMultiCurrencyBuyable() on a buyable with id '" + obj.id + "' in layer '" + obj.layer + "', but that " + (layers[obj.layer] ? (layers[obj.layer].buyables ? "buyable does not exist" : "layer does not have any buyables") : "layer does not exist") + ".");
 		return;
 	}

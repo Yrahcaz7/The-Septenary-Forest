@@ -248,11 +248,11 @@ function exportSave() {
 			alert("Your save has been successfully copied to the clipboard.");
 		}, err => {
 			alert("Could not copy save: " + err);
-			console.error("Could not copy save: " + err);
+			console.warn("Could not copy save: " + err);
 		});
 	} else {
 		alert("Could not copy save: navigator.clipboard is not supported in this context.");
-		console.error("Could not copy save: navigator.clipboard is not supported in this context.");
+		console.warn("Could not copy save: navigator.clipboard is not supported in this context.");
 	}
 }
 

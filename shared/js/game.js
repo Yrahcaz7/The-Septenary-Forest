@@ -109,8 +109,8 @@ function applyInverseSoftcapsToNextAt(layer, next) {
 }
 
 function checkSoftcapLengths(layer) {
-	if ((modInfo.friendlyErrors === undefined || modInfo.friendlyErrors) && tmp[layer].softcaps.length !== tmp[layer].softcapPowers.length) {
-		console.error("There was an attempt to apply softcaps to reset gain in layer '" + layer + "', but that layer's softcaps and softcapPowers had differing lengths (" + tmp[layer].softcaps.length + " and " + tmp[layer].softcapPowers.length + ", respectively).");
+	if (friendlyErrorsEnabled() && tmp[layer].softcaps.length !== tmp[layer].softcapPowers.length) {
+		console.warn("There was an attempt to apply softcaps to reset gain in layer '" + layer + "', but that layer's softcaps and softcapPowers had differing lengths (" + tmp[layer].softcaps.length + " and " + tmp[layer].softcapPowers.length + ", respectively).");
 	}
 }
 
