@@ -115,7 +115,7 @@ You are gaining 2 points per second!
 Now that you know how to make a simple upgrade, let's make a more interesting one, that scales its effect based on your prestige currency!
 
 Copying things is often the easiest way to do things, so copy upgrade 11 and paste it afterwards.
-Replace the 11 with a 12, and change the name and description as you see fit, and bump the cost up to 2.
+Replace the 11 with a 12, and change the title and description as you see fit, and bump the cost up to 2.
 
 Now, let's add an effect.
 `effect()` is a function that calculates the bonus from an upgrade, and `effectDisplay()` lets you display the effect:
@@ -152,7 +152,7 @@ Refresh it to see that it works!
 
 Now, for one last upgrade, let's make points boost prestige currency gain!
 Copy the last upgrade, and replace the 12 with a 13.
-Change the title and name, set the cost to 5.
+Change the title and description, set the cost to 5.
 (This is balanced to be fast-paced and easy to test).
 
 We can reuse the `effectDisplay()`, so we just need to change the effect:

@@ -127,7 +127,7 @@ addLayer("sp", {
 	},
 	challenges: {
 		11: {
-			name: "1st Hybridization",
+			title: "1st Hybridization",
 			fullDisplay() {
 				if (player.sp.points.gte(this.unlockReq) || hasChallenge("sp", this.id)) return "Entering this hybridization does a species reset.<br>While in this hybridization, you cannot buy CRA, FER, or SOV.<br><br>Goal: " + formatWhole(this.goal) + " evolutions<br><br>Rewards: The base of the first species effect is multiplied by 2, the exponent of the last species effect is increased by 0.075, and acclimation requirement is divided based on species (currently&nbsp;/" + format(this.rewardEffect()) + ")";
 				return "You need " + formatWhole(this.unlockReq) + " species to unlock this hybridization.";
@@ -142,7 +142,7 @@ addLayer("sp", {
 			style: {width: "250px"},
 		},
 		12: {
-			name: "2nd Hybridization",
+			title: "2nd Hybridization",
 			fullDisplay() {
 				if (player.sp.points.gte(this.unlockReq) || hasChallenge("sp", this.id)) return "Entering this hybridization does a species reset.<br>While in this hybridization, you cannot buy ANA.<br><br>Goal: " + formatWhole(this.goal) + " evolutions<br><br>Rewards: The extra STR, WIS, and AGI from evolutions is multiplied by 10, the base of the first species effect is multiplied based on hybridizations completed (" + (this.rewardEffect().gte(10) ? "maxed at 10" : "currently&nbsp;" + formatWhole(this.rewardEffect())) + "x), and something new is unlocked for consciousness" + (player.cb.focusUnlocked ? " (already unlocked)" : "");
 				return "You need " + formatWhole(this.unlockReq) + " species to unlock this hybridization.";
@@ -164,7 +164,7 @@ addLayer("sp", {
 			style: {width: "250px"},
 		},
 		13: {
-			name: "3rd Hybridization",
+			title: "3rd Hybridization",
 			fullDisplay() {
 				if (player.sp.points.gte(this.unlockReq) || hasChallenge("sp", this.id)) return "Entering this hybridization does a species reset.<br>While in this hybridization, the original evolution requirement base is set to 2.<br><br>Goal: " + formatWhole(this.goal) + " evolutions<br><br>Rewards: The base of the first species effect is multiplied by 2, focus requirement is divided by 2, and acclimation requirement is divided based on conscious beings (currently&nbsp;/" + format(this.rewardEffect()) + ")";
 				return "You need " + formatWhole(this.unlockReq) + " species to unlock this hybridization.";
@@ -180,7 +180,7 @@ addLayer("sp", {
 			style: {width: "250px"},
 		},
 		14: {
-			name: "4th Hybridization",
+			title: "4th Hybridization",
 			fullDisplay() {
 				if (player.sp.points.gte(this.unlockReq) || hasChallenge("sp", this.id)) return "Entering this hybridization does a species reset.<br>While in this hybridization, the original acclimation requirement base is set to 10.<br><br>Goal: " + formatWhole(this.goal) + " evolutions<br><br>Rewards: The base of the first species effect is multiplied by 2, the last conscious being effect is powered to 1.5, and species requirement is divided based on acclimation points past 200 (currently&nbsp;/" + format(this.rewardEffect()) + ")";
 				return "You need " + formatWhole(this.unlockReq) + " species to unlock this hybridization.";
@@ -196,7 +196,7 @@ addLayer("sp", {
 			style: {width: "250px"},
 		},
 		15: {
-			name: "5th Hybridization",
+			title: "5th Hybridization",
 			fullDisplay() {
 				if (player.sp.points.gte(this.unlockReq) || hasChallenge("sp", this.id)) return "Entering this hybridization does a species reset.<br>While in this hybridization, all previous in hybridization effects are applied.<br><br>Goal: " + formatWhole(this.goal) + " evolutions<br><br>Rewards: The base of the first species effect is multiplied by 2, acclimation requirement base is decreased by 0.0505, focus requirement is divided by 1.5, and a new layer is unlocked" + (player.d.unlocked ? " (already unlocked)" : "");
 				return "You need " + formatWhole(this.unlockReq) + " species to unlock this hybridization.";
@@ -213,7 +213,7 @@ addLayer("sp", {
 			style: {width: "250px"},
 		},
 		16: {
-			name: "6th Hybridization",
+			title: "6th Hybridization",
 			fullDisplay() {
 				if (player.sp.points.gte(this.unlockReq) || hasChallenge("sp", this.id)) return "Entering this hybridization does a species reset.<br>While in this hybridization, conscious beings and focus do nothing.<br><br>Goal: " + formatWhole(this.goal) + " evolutions<br><br>Rewards: The base of the first species effect is multiplied by 5, acclimation requirement base is decreased by 0.01, and the 4th hybridization's last effect is improved.";
 				return "You need " + formatWhole(this.unlockReq) + " species to unlock this hybridization.";
@@ -229,7 +229,7 @@ addLayer("sp", {
 			style: {width: "250px"},
 		},
 		17: {
-			name: "7th Hybridization",
+			title: "7th Hybridization",
 			fullDisplay() {
 				if (player.sp.points.gte(this.unlockReq) || hasChallenge("sp", this.id)) return "Entering this hybridization does a species reset.<br>While in this hybridization, species effects do nothing.<br><br>Goal: " + formatWhole(this.goal) + " evolutions<br><br>Rewards: The first species effect is greatly improved, focus can be allocated to both evolution and acclimation, focus points are automatically allocated, and domination point requirement is divided based on hybridizations completed (currently&nbsp;/" + format(this.rewardEffect()) + ")";
 				return "You need " + formatWhole(this.unlockReq) + " species to unlock this hybridization.";
@@ -252,7 +252,7 @@ addLayer("sp", {
 			style: {width: "250px"},
 		},
 		18: {
-			name: "8th Hybridization",
+			title: "8th Hybridization",
 			fullDisplay() {
 				if (player.sp.points.gte(this.unlockReq) || hasChallenge("sp", this.id)) return "Entering this hybridization does a species reset.<br>While in this hybridization, the original growth requirement base is set to 1e100.<br><br>Goal: " + formatWhole(this.goal) + " evolutions<br><br>Rewards: The first two conscious being effects are improved; the costs of CRA, FER, ANA, and SOV are reduced by one level; and the 7th hybridization's last effect is improved.";
 				return "You need " + formatWhole(this.unlockReq) + " species to unlock this hybridization.";
@@ -267,7 +267,7 @@ addLayer("sp", {
 			style: {width: "250px"},
 		},
 		19: {
-			name: "9th Hybridization",
+			title: "9th Hybridization",
 			fullDisplay() {
 				if (player.sp.points.gte(this.unlockReq) || hasChallenge("sp", this.id)) return "Entering this hybridization does a species reset.<br>While in this hybridization, all previous in hybridization effects are applied.<br><br>Goal: " + formatWhole(this.goal) + " evolutions<br><br>Rewards: The 4th hybridization's last effect is improved again; the base conscious being and domination requirements are decreased by 2 and 0.16 respectively; and a new layer is unlocked" + (player.ec.unlocked ? " (already unlocked)" : "");
 				return "You need " + formatWhole(this.unlockReq) + " species to unlock this hybridization.";
@@ -283,7 +283,7 @@ addLayer("sp", {
 			style: {width: "250px"},
 		},
 		21: {
-			name: "10th Hybridization",
+			title: "10th Hybridization",
 			fullDisplay() {
 				if (player.sp.points.gte(this.unlockReq) || hasChallenge("sp", this.id)) return "Entering this hybridization does a species reset.<br>While in this hybridization, all previous in hybridization effects are applied; the original evolution requirement base is set to 10; and each acclimation point, acclimation enhancement, species, conscious being, focus point, and domination point divides evolution requirement by 5.<br><br>Goal: " + formatWhole(this.goal()) + " evolutions<br><br>Completions: " + formatWhole(challengeCompletions("sp", this.id)) + "/" + formatWhole(this.completionLimit()) + "<br><br>Rewards: evolution requirement is divided (currently&nbsp;/" + format(this.rewardEffect()[0]) + "), population maximum is multiplied (currently&nbsp;" + format(this.rewardEffect()[1]) + "x), conscious being requirement is divided (currently&nbsp;/" + format(this.rewardEffect()[2]) + "), focus requirement is divided (currently&nbsp;/" + format(this.rewardEffect()[3]) + "), " + (hasMilestone("d", 9) ? "domination requirement is divided (currently&nbsp;/" + format(this.rewardEffect()[4]) + "), and species requirement is divided (currently&nbsp;/" + format(this.rewardEffect()[5]) + ")" : "and domination requirement is divided (currently&nbsp;/" + format(this.rewardEffect()[4]) + ")") + "<div><br></div>";
 				return "You need " + formatWhole(this.unlockReq) + " evolutions to unlock this hybridization. It is the very last one. Are you ready?";

@@ -33,7 +33,7 @@ function getChopBulk() {
 };
 
 addLayer("t", {
-	name: "trees",
+	name: "Trees",
 	symbol: "T",
 	row: 0,
 	position: 0,
@@ -53,7 +53,7 @@ addLayer("t", {
 	requires: new Decimal(10),
 	resource: "trees",
 	baseResource: "points",
-	baseAmount() {return player.points},
+	baseAmount() { return player.points },
 	type: "static",
 	exponent: 1,
 	base: 10,
@@ -160,7 +160,7 @@ addLayer("t", {
 				if (bulk == 1) return "Chop up " + formatWhole(bulk) + " tree, converting it into " + formatWhole(bulk) + " wood.";
 				return "Chop up " + formatWhole(bulk) + " trees, converting them into " + formatWhole(bulk) + " wood.";
 			},
-			canClick() {return player.t.points.gte(getChopBulk()) && (getClickableState("t", 11) || 0) === 0},
+			canClick() { return player.t.points.gte(getChopBulk()) && (getClickableState("t", 11) || 0) === 0 },
 			onClick() {
 				player.t.points = player.t.points.sub(getChopBulk());
 				player.t.pendingChopBulk = getChopBulk();

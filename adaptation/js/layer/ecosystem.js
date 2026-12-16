@@ -76,7 +76,7 @@ addLayer("ec", {
 		} else {
 			let html = "<div class='challenge " + challengeStyle("ec", 11);
 			html += "' style='width: 500px; height: 500px; border-radius: 50%; border-color: #116022; color: #116022'>";
-			html += "<div style='height: 210px; display: flex'><h1>" + tmp.ec.challenges[11].name + "</h1></div>";
+			html += "<div style='height: 210px; display: flex'><h1>" + tmp.ec.challenges[11].title + "</h1></div>";
 			html += "<div style='height: 210px; display: flex; margin-top: 80px'><span>" + layers.ec.challenges[11].fullDisplay() + "</span></div><button";
 			if (tmp.ec.challenges[11].enterable) html += " class='can' style='position: absolute; top: calc(50% - 50px); left: calc(50% - 50px); width: 100px; height: 100px; border: none; border-radius: 50%; background-color: #116022; color: #FFFFFF; z-index: 1; transform: none; box-shadow: none'";
 			else html += " class='locked' style='position: absolute; top: calc(50% - 50px); left: calc(50% - 50px); width: 100px; height: 100px; border: 5px solid #116022; border-radius: 50%; background-color: var(--locked); color: #116022; z-index: 1; transform: none; box-shadow: none'";
@@ -99,7 +99,7 @@ addLayer("ec", {
 			for (let index = 0; index < challengeCompletions("ec", 11); index++) {
 				rewards += "<br>";
 				const reward = layers.ec.challenges[11].rewards[index];
-				rewards += layers.ec.challenges[11].name(index + 1, true) + ": " + (reward instanceof Function ? reward() : reward);
+				rewards += layers.ec.challenges[11].title(index + 1, true) + ": " + (reward instanceof Function ? reward() : reward);
 			};
 			arr.push(["display-text", rewards], "blank");
 		};
@@ -126,7 +126,7 @@ addLayer("ec", {
 	},
 	challenges: {
 		11: {
-			name(x = Math.min(challengeCompletions("ec", 11) + 1, tmp.ec.challenges[11].completionLimit), short = false) {
+			title(x = Math.min(challengeCompletions("ec", 11) + 1, tmp.ec.challenges[11].completionLimit), short = false) {
 				let text = "";
 				if (!short) text += "ANACHRONISM ";
 				if (x >= 10) text += ["X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"][Math.floor(x / 10) % 10 - 1];
@@ -138,7 +138,7 @@ addLayer("ec", {
 					let text = "";
 					if (challengeCompletions("ec", 11) >= 12 && tmp.ec.challenges[11].completionLimit > 12) text += "Entering any ANACHRONISM past XII does an ecosystem reset.";
 					else text += "Entering any ANACHRONISM does a species reset.";
-					text += "<br><br>While in " + tmp.ec.challenges[11].name + ", the evolution and acclimation<br>requirement bases are multipled by " + formatWhole(tmp.ec.challenges[11].penalty) + "."
+					text += "<br><br>While in " + tmp.ec.challenges[11].title + ", the evolution and acclimation<br>requirement bases are multipled by " + formatWhole(tmp.ec.challenges[11].penalty) + "."
 					text += "<br><br>While in any ANACHRONISM, you are trapped in<br>the 10th retrogression and hybridization.";
 					text += "<br><br>Goal: " + formatWhole(tmp.ec.challenges[11].goal) + " growth points";
 					text += "<br><br>Completed: " + formatWhole(challengeCompletions("ec", 11)) + "/" + formatWhole(tmp.ec.challenges[11].completionLimit);

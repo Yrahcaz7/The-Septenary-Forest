@@ -125,6 +125,9 @@ function setupLayer(layer) {
 				if (layers[layer].challenges[thing].unlocked === undefined) {
 					layers[layer].challenges[thing].unlocked = true;
 				}
+				if (layers[layer].challenges[thing].title === undefined) {
+					layers[layer].challenges[thing].title = layers[layer].challenges[thing].name;
+				}
 				if (layers[layer].challenges[thing].completionLimit === undefined) {
 					layers[layer].challenges[thing].completionLimit = 1;
 				} else if (layers[layer].challenges[thing].marked === undefined) {
@@ -343,6 +346,6 @@ addLayer("options-tab", {
 });
 
 addLayer("changelog-tab", {
-	tabFormat() {return [["raw-html", run(modInfo.changelog, modInfo)]]},
+	tabFormat() { return [["raw-html", run(modInfo.changelog, modInfo)]] },
 	row: "otherside",
 });

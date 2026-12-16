@@ -108,6 +108,8 @@ Here it has been renamed to `fullDisplay()` for consistency with the other Big F
 
 ## [Challenge Features](challenges.md)
 
+- `title`: Replaces `name`. (This was renamed for consistency with the other Big Features. Old code using `name` should still work.)
+
 - `doReset`: **optional**. A boolean to determine if the challenge does a reset of its layer on enter and exit. Default is to not.
 
 - `noAutoExit`: **optional**. A boolean to determine if the challenge should stay active on resets. Default is to not.

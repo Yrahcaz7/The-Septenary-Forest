@@ -14,7 +14,7 @@ Challenges are stored in the following format:
 ```js
 challenges: {
     11: {
-        name: "Ouch",
+        title: "Ouch",
         challengeDescription: "description of ouchie",
         canComplete() { return player.points.gte(100) },
         etc
@@ -27,7 +27,10 @@ Usually, each challenge should have an id where the first digit is the row and t
 
 ## Features
 
-- `name`: Name of the challenge, can be a string or a function. (Can use basic HTML.)
+- `title` (additional feature): Displayed above the "start challenge" button in a larger font.
+    Can also be a function. (Can use basic HTML.)
+
+- `name`: **deprecated**. The same as `title`, but is only used when `title` is not present.
 
 - `challengeDescription`: A description of what makes the challenge a challenge.
     *You will need to implement these elsewhere.*
@@ -52,7 +55,7 @@ Usually, each challenge should have an id where the first digit is the row and t
     Default is to just display the number appropriately formatted.
     (Additional feature: Can have an argument `eff`, which holds the current reward effect of the challenge.)
 
-- `fullDisplay()`: **OVERRIDE**. Overrides the other displays and descriptions, and lets you set the full text for the challenge.
+- `fullDisplay()`: **OVERRIDE**. Overrides the other displays and descriptions (except `title`), and lets you set the full text for the challenge.
     (Can use basic HTML.)
 
 - `unlocked()`: **optional**. A function returning a bool to determine if the challenge is visible or not.

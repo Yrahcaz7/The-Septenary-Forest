@@ -291,7 +291,7 @@ function loadVue(mainPage = false) {
 			(player[layer].activeChallenge === data ? 'resetNotify' : ''),
 		]" :style="tmp[layer].challenges[data].style">
 			<br>
-			<h3 v-html="tmp[layer].challenges[data].name"></h3>
+			<h3 v-html="tmp[layer].challenges[data].title"></h3>
 			<br><br>
 			<button :class="{longUpg: true, can: canUseChallenge(layer, data), [layer]: true}" :style="{'background-color': tmp[layer].color}" @click="startChallenge(layer, data)">
 				{{ challengeButtonText(layer, data) }}

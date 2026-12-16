@@ -124,7 +124,7 @@ addLayer("co", {
 	},
 	challenges: {
 		11: {
-			name: "Migration",
+			title: "Migration",
 			fullDisplay() {
 				let text = "";
 				text += "Entering the Migration does a continent reset.";

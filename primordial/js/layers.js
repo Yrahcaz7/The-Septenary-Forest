@@ -2167,7 +2167,7 @@ addLayer("ds", {
 	},
 	challenges: {
 		11: {
-			name() { return "<h3" + getColorClass(this, REF) + "Blazing Curse" },
+			title() { return "<h3" + getColorClass(this, REF) + "Blazing Curse" },
 			challengeDescription: " - Forces a Demon Soul reset<br> - Quark gain is divided by 100,000<br> - Point gain is divided by 10,000<br> - Hex gain is divided by 1,000<br> - Core gain is divided by 100<br> - Quark gain is divided by 10",
 			goalDescription() {
 				if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
@@ -2189,7 +2189,7 @@ addLayer("ds", {
 			doReset: true,
 		},
 		12: {
-			name() { return "<h3" + getColorClass(this, REF) + "Hellfire" },
+			title() { return "<h3" + getColorClass(this, REF) + "Hellfire" },
 			challengeDescription: " - Forces a Demon Soul reset<br> - Point gain is divided by 1,000,000<br> - Hex gain is divided by 1e10<br> - Subatomic Particle gain is divided based on your Quarks",
 			goalDescription() {
 				if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
@@ -2212,7 +2212,7 @@ addLayer("ds", {
 			unlocked() { return hasChallenge("ds", 11) },
 		},
 		21: {
-			name() { return "<h3" + getColorClass(this, REF) + "Opposite Polarity" },
+			title() { return "<h3" + getColorClass(this, REF) + "Opposite Polarity" },
 			challengeDescription: " - Forces a Demon Soul reset<br> - Hex gain is divided by 100,000<br> - Point gain is divided by 1e10<br> - Core gain is divided by 1e15<br> - Essence gain is divided by 1e20",
 			goalDescription() {
 				if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
@@ -2235,7 +2235,7 @@ addLayer("ds", {
 			unlocked() { return hasChallenge("ds", 12) },
 		},
 		22: {
-			name() { return "<h3" + getColorClass(this, REF) + "Dreaded Science" },
+			title() { return "<h3" + getColorClass(this, REF) + "Dreaded Science" },
 			challengeDescription: " - Forces a Demon Soul reset<br> - Point gain is divided by 1e10<br> - Quark gain and Subatomic Particle gain are divided by 1e40<br>",
 			goalDescription() {
 				if (isAssimilated(this.layer) || player.mo.assimilating === this.layer) {
@@ -2253,7 +2253,7 @@ addLayer("ds", {
 			unlocked() { return (hasMilestone("a", 7) || isAssimilated(this.layer) || player.mo.assimilating === this.layer) && hasChallenge("ds", 21) },
 		},
 		31: {
-			name() { return "<h3" + getColorClass(this, REF) + "Reversed Hexes" },
+			title() { return "<h3" + getColorClass(this, REF) + "Reversed Hexes" },
 			challengeDescription: " - Forces a Demon Soul reset<br> - Hex gain multiplier divides hex gain instead of multipling it<br>",
 			goalDescription() { return format("e3.88e13") + " hexes<br>" },
 			canComplete() { return player.h.points.gte("e3.88e13") },
@@ -2262,7 +2262,7 @@ addLayer("ds", {
 			unlocked() { return hasUpgrade("ds", 32) && hasChallenge("ds", 22) },
 		},
 		32: {
-			name() { return "<h3" + getColorClass(this, REF) + "Point Deficiency" },
+			title() { return "<h3" + getColorClass(this, REF) + "Point Deficiency" },
 			challengeDescription: "- Applies all previous demon soul challenge effects at once<br> - Point gain is log10(log10(gain+1)+1)<br>",
 			countsAs: [11, 12, 21, 22, 31],
 			goalDescription() { return format("e5.29e13") + " hexes and " + formatWhole(666) + " points<br>" },
@@ -2272,7 +2272,7 @@ addLayer("ds", {
 			unlocked() { return hasUpgrade("ds", 32) && hasChallenge("ds", 31) },
 		},
 		101: {
-			name() { return "<h3" + getColorClass(this, TITLE, "ds", true) + "Purify Souls" },
+			title() { return "<h3" + getColorClass(this, TITLE, "ds", true) + "Purify Souls" },
 			buttonText: ["Purify", "Cannot purify", "Enter purification", "Enter purification"],
 			challengeDescription: "Temporarily converts all your air production into Thread production. Get enough Threads, and you can purify your demon souls for rewards.<br>",
 			goalDescription() {
@@ -4344,7 +4344,7 @@ addLayer("r", {
 	},
 	challenges: {
 		11: {
-			name() { return "<h3" + getColorClass(this, TITLE, "r", true) + "Activate Relics" },
+			title() { return "<h3" + getColorClass(this, TITLE, "r", true) + "Activate Relics" },
 			buttonText: ["Activate", "Cannot activate", "Enter activation", "Enter activation"],
 			challengeDescription() {
 				let text = "Temporarily converts all your point production into light production.";
@@ -5775,7 +5775,7 @@ addLayer("ei", {
 	},
 	challenges: {
 		11: {
-			name() { return "<h3" + getColorClass(this, TITLE) + "Build the Gate" },
+			title() { return "<h3" + getColorClass(this, TITLE) + "Build the Gate" },
 			challengeDescription: "- Resets evil influence milestones<br>- Resets evil influence upgrades<br>- Resets your evil power to 0<br>- Forces an evil influence reset<br>- Divides evil power gain by 1,000<br>",
 			goalDescription: "1e230 evil power<br>",
 			canComplete() { return player.ei.power.gte(1e230) },
@@ -5790,7 +5790,7 @@ addLayer("ei", {
 			noAutoExit: true,
 		},
 		12: {
-			name() { return "<h3" + getColorClass(this, TITLE) + "Power the Gate" },
+			title() { return "<h3" + getColorClass(this, TITLE) + "Power the Gate" },
 			challengeDescription: "- Resets evil influence upgrades<br>- Resets your evil power to 0<br>- Forces an evil influence reset<br>- Divides evil power gain by 1e8",
 			goalDescription: "1e21 evil power",
 			canComplete() { return player.ei.power.gte(1e21) },
@@ -5805,7 +5805,7 @@ addLayer("ei", {
 			unlocked() { return hasChallenge("ei", 11) },
 		},
 		21: {
-			name() { return "<h3" + getColorClass(this, TITLE) + "Enter the Gate" },
+			title() { return "<h3" + getColorClass(this, TITLE) + "Enter the Gate" },
 			challengeDescription: "- Resets evil influence upgrades<br>- Resets your evil power to 0<br>- Resets your relics to 0<br>- Divides evil power gain by 1e15<br>",
 			goalDescription: "1e18 evil power and 93 relics<br>",
 			canComplete() { return player.ei.power.gte(1e18) && player.r.points.gte(93) },
@@ -5828,7 +5828,7 @@ addLayer("ei", {
 			unlocked() { return hasChallenge("ei", 12) },
 		},
 		22: {
-			name() { return "<h3" + getColorClass(this, TITLE) + "And Repeat" },
+			title() { return "<h3" + getColorClass(this, TITLE) + "And Repeat" },
 			challengeDescription() { return "Endure the negative effects of all the previous <b" + getColorClass(this, REF) + "Gate of Evil</b> challenges except the forced evil influence reset.<br>(It is recommended to turn the evil influence upgrade autobuyer off.)<br>" },
 			goalDescription: "1e500 evil power and 144 relics<br>",
 			canComplete() { return player.ei.power.gte("1e500") && player.r.points.gte(144) },
@@ -5847,7 +5847,7 @@ addLayer("ei", {
 			unlocked() { return hasChallenge("ei", 21) && (hasMilestone("w", 1) || isAssimilated(this.layer) || player.mo.assimilating === this.layer) },
 		},
 		31: {
-			name() { return "<h3" + getColorClass(this, TITLE) + "A Demonic Deal" },
+			title() { return "<h3" + getColorClass(this, TITLE) + "A Demonic Deal" },
 			challengeDescription: "- Forces a chaos reset<br>- Evil power gain is log10(gain+1)<br>- Prayer gain is log10(gain+1)<br>- Sanctum requirement is set to 1e13<br>",
 			goalDescription: "1.5e327 relics<br>",
 			canComplete() { return player.r.points.gte("1.5e327") },
@@ -5866,7 +5866,7 @@ addLayer("ei", {
 			unlocked() { return getBuyableAmount("pl", 31).gte(3) },
 		},
 		32: {
-			name() { return "<h3" + getColorClass(this, TITLE) + "Coming Soon" },
+			title() { return "<h3" + getColorClass(this, TITLE) + "Coming Soon" },
 			challengeDescription: "- Forces a chaos reset<br>",
 			goalDescription: "???<br>",
 			canComplete() { return false },
@@ -7130,7 +7130,7 @@ addLayer("ch", {
 	})(),
 	challenges: {
 		11: {
-			name() { return "<h3" + getColorClass(this, TITLE) + "Tide of Evil" },
+			title() { return "<h3" + getColorClass(this, TITLE) + "Tide of Evil" },
 			challengeDescription: "- Forces a chaos reset<br>- Disables good influence<br>- Multiplies demon soul gain by 1e3200<br>- Multiplies evil influence gain by 1.1",
 			goalLayers: [17, 18, 60, 70, 80, 100, 120, 140, 64175, 64500, 64888, 65250, 70750, 71250, 71750, 94250, 95250, 96750, 98000, 99500],
 			goal() { return this.goalLayers[challengeCompletions(this.layer, this.id)] || Infinity },
@@ -7153,7 +7153,7 @@ addLayer("ch", {
 			doReset: true,
 		},
 		12: {
-			name() { return "<h3" + getColorClass(this, TITLE) + "Tide of Good" },
+			title() { return "<h3" + getColorClass(this, TITLE) + "Tide of Good" },
 			challengeDescription: "- Forces a chaos reset<br>- Disables evil influence<br>",
 			goal() {
 				const completions = challengeCompletions(this.layer, this.id);
@@ -7189,7 +7189,7 @@ addLayer("ch", {
 			unlocked() { return hasMilestone("ch", 2) },
 		},
 		21: {
-			name() { return "<h3" + getColorClass(this, TITLE) + "Tide of Science" },
+			title() { return "<h3" + getColorClass(this, TITLE) + "Tide of Science" },
 			challengeDescription() { return "- Applies all previous <b" + getColorClass(this, REF) + "Tides</b> at once<br>" },
 			goal() {
 				const completions = challengeCompletions(this.layer, this.id);

@@ -403,7 +403,7 @@ addLayer("e", {
 	},
 	challenges: {
 		11: {
-			name: "1st Retrogression",
+			title: "1st Retrogression",
 			fullDisplay() {return "Entering this retrogression does an evolution reset.<br>While in this retrogression, you cannot buy INT.<br><br>Goal: " + formatWhole(this.goal) + " growth points<br><br>Rewards: You always have all stimulation upgrades unlocked, you keep the first fifteen stimulation upgrades on growth resets, and the effects of <b>Growth enhancement I</b>, <b>Evolution enhancement III</b>, and INT are changed"},
 			goal: 290,
 			canComplete() {return player.g.points.gte(this.goal)},
@@ -413,7 +413,7 @@ addLayer("e", {
 			style: {width: "250px"},
 		},
 		12: {
-			name: "2nd Retrogression",
+			title: "2nd Retrogression",
 			fullDisplay() {
 				if (player.e.points.gte(this.unlockReq) || hasChallenge("e", this.id)) return "Entering this retrogression does an evolution reset.<br>While in this retrogression, you cannot buy STR, WIS, or AGI.<br><br>Goal: " + formatWhole(this.goal) + " growth points<br><br>Rewards: The costs of STR, WIS, AGI, and INT are reduced by one level, the extra INT from evolutions is multiplied by 4, and you keep the first sixteen growth enhancements on evolve resets";
 				return "You need " + formatWhole(this.unlockReq) + " evolutions to unlock this retrogression.";
@@ -428,7 +428,7 @@ addLayer("e", {
 			style: {width: "250px"},
 		},
 		13: {
-			name: "3rd Retrogression",
+			title: "3rd Retrogression",
 			fullDisplay() {
 				if (player.e.points.gte(this.unlockReq) || hasChallenge("e", this.id)) return "Entering this retrogression does an evolution reset.<br>While in this retrogression, you cannot buy stimulation upgrades.<br><br>Goal: " + formatWhole(this.goal) + " growth points<br><br>Rewards: The extra AGI from evolutions is multiplied by 2, unlock 5 more stimulation upgrades, and unlock a new effect for evolution" + (hasChallenge("e", this.id) ? " (already unlocked)" : "");
 				return "You need " + formatWhole(this.unlockReq) + " evolutions to unlock this retrogression.";
@@ -443,7 +443,7 @@ addLayer("e", {
 			style: {width: "250px"},
 		},
 		14: {
-			name: "4th Retrogression",
+			title: "4th Retrogression",
 			fullDisplay() {
 				if (player.e.points.gte(this.unlockReq) || hasChallenge("e", this.id)) return "Entering this retrogression does an evolution reset.<br>While in this retrogression, your power gain will not increase.<br><br>Goal: " + formatWhole(this.goal) + " growth points<br><br>Rewards: The extra WIS from evolutions is multiplied by 1.6 and if STR, WIS, AGI, and INT are all level 100 not counting extra levels, the maximum levels of STR, WIS, AGI, and INT will increase by 60 but their costs will increase much faster";
 				return "You need " + formatWhole(this.unlockReq) + " evolutions to unlock this retrogression.";
@@ -458,7 +458,7 @@ addLayer("e", {
 			style: {width: "250px"},
 		},
 		15: {
-			name: "5th Retrogression",
+			title: "5th Retrogression",
 			fullDisplay() {
 				if (player.e.points.gte(this.unlockReq) || hasChallenge("e", this.id)) return "Entering this retrogression does an evolution reset.<br>While in this retrogression, all previous in retrogression effects are applied, but growth enhancements past 16 multiply power by 1e10 after that.<br><br>Goal: " + formatWhole(this.goal) + " growth points<br><br>Rewards: The base of the last evolution effect is multiplied by 10,000 and the extra STR from evolutions is multiplied by 1.6";
 				return "You need " + formatWhole(this.unlockReq) + " evolutions to unlock this retrogression.";
@@ -474,7 +474,7 @@ addLayer("e", {
 			style: {width: "250px"},
 		},
 		16: {
-			name: "6th Retrogression",
+			title: "6th Retrogression",
 			fullDisplay() {return "Entering this retrogression does an evolution reset.<br>While in this retrogression, you cannot buy STR, WIS, AGI, or INT.<br><br>Goal: " + formatWhole(this.goal) + " growth points<br><br>Rewards: evolution requirement base is decreased by 0.052545, the extra STR, WIS, AGI, and INT from evolutions is multiplied by 1.25, and acclimation requirement is divided based on evolutions (currently&nbsp;/" + format(this.rewardEffect()) + ")"},
 			rewardEffect() {
 				let exp = new Decimal(0.439);
@@ -490,7 +490,7 @@ addLayer("e", {
 			style: {width: "250px"},
 		},
 		17: {
-			name: "7th Retrogression",
+			title: "7th Retrogression",
 			fullDisplay() {
 				if (player.e.points.gte(this.unlockReq) || hasChallenge("e", this.id)) return "Entering this retrogression does an evolution reset.<br>While in this retrogression, the original growth requirement base is set to 10.<br><br>Goal: " + formatWhole(this.goal) + " growth points<br><br>Rewards: The extra STR and WIS from evolutions is multiplied by 1.25 and evolution and acclimation requirements are divided based on retrogressions completed (currently&nbsp;/" + format(this.rewardEffect()) + ")";
 				return "You need " + formatWhole(this.unlockReq) + " evolutions to unlock this retrogression.";
@@ -516,7 +516,7 @@ addLayer("e", {
 			style: {width: "250px"},
 		},
 		18: {
-			name: "8th Retrogression",
+			title: "8th Retrogression",
 			fullDisplay() {
 				if (player.e.points.gte(this.unlockReq) || hasChallenge("e", this.id)) return "Entering this retrogression does an evolution reset.<br>While in this retrogression, the growth requirement cannot be modified by effects.<br><br>Goal: " + formatWhole(this.goal) + " growth points<br><br>Rewards: growth requirement base is decreased by 0.01, evolution requirement base is decreased by 0.02, and the last population effect is multiplied based on retrogressions completed (currently&nbsp;" + format(this.rewardEffect()) + "x)";
 				return "You need " + formatWhole(this.unlockReq) + " evolutions to unlock this retrogression.";
@@ -542,7 +542,7 @@ addLayer("e", {
 			style: {width: "250px"},
 		},
 		19: {
-			name: "9th Retrogression",
+			title: "9th Retrogression",
 			fullDisplay() {
 				if (player.e.points.gte(this.unlockReq) || hasChallenge("e", this.id)) return "Entering this retrogression does an evolution reset.<br>While in this retrogression, all previous in retrogression effects are applied.<br><br>Goal: " + formatWhole(this.goal) + " growth points<br><br>Rewards: Power gain is exponentiated by 1.02, the first population effect's exponent is multiplied by 100, and evolution requirement is divided based on evolutions (currently&nbsp;/" + format(this.rewardEffect()) + ")";
 				return "You need " + formatWhole(this.unlockReq) + " evolutions to unlock this retrogression.";
@@ -563,7 +563,7 @@ addLayer("e", {
 			style: {width: "250px"},
 		},
 		21: {
-			name: "10th Retrogression",
+			title: "10th Retrogression",
 			fullDisplay() {
 				if (player.e.points.gte(this.unlockReq) || hasChallenge("e", this.id)) return "Entering this retrogression does an evolution reset" + (player.e.points.gte(1547) ? "" : " and forcibly removes all of your growth enhancements") + ".<br>While in this retrogression, the original growth requirement base is set to 10; growth requirement cannot be modified by effects except the effect of AGI; extra STR, WIS, AGI, and INT levels are nullified; the costs of STR, WIS, AGI, and INT are multiplied by 10 but buying them does not spend any growth points;" + (player.cb.unlocked ? "" : " you always keep stimulation upgrades on growth resets;") + " and each evolution past " + (player.e.points.gte(1425) ? "1,000 divides growth requirement by 1e1,000,000" : (player.e.points.gte(940) ? "900 divides growth requirement by 1e100,000" : "200 divides growth requirement by 1e10")) + ".<br><br>Goal: " + formatWhole(this.goal()) + " growth points<br><br>Completions: " + formatWhole(challengeCompletions("e", this.id)) + "/" + formatWhole(this.completionLimit()) + "<br><br>Rewards: evolution requirement is divided (currently&nbsp;/" + format(this.rewardEffect()[0]) + "), population maximum is multiplied (currently&nbsp;" + format(this.rewardEffect()[1]) + "x), " + (player.e.points.gte(270) ? " effects based on retrogressions completed are multiplied (currently&nbsp;" + format(this.rewardEffect()[2]) + "x), and power gain is multiplied based on your population" + (player.e.points.gte(282) ? " and acclimation points" : "") + " (currently&nbsp;" + format(this.rewardEffect()[3]) + "x)" : "and effects based on retrogressions completed are multiplied (currently&nbsp;" + format(this.rewardEffect()[2]) + "x)") + "<div><br></div>";
 				return "You need " + formatWhole(this.unlockReq) + " evolutions to unlock this retrogression. It is the very last one. Are you ready?";

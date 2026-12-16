@@ -19,7 +19,7 @@ Clickables should be formatted like this:
 ```js
 clickables: {
     11: {
-        display() {return "Blah"},
+        display() { return "Blah" },
         etc
     },
     etc
@@ -29,7 +29,7 @@ clickables: {
 ## Features
 
 - `title`: **optional**. Displayed at the top in a larger font.
-    Can also be a function.
+    Can also be a function. (Can use basic HTML.)
 
 - `effect()`: **optional**. A function that calculates and returns the current values of bonuses of this clickable.
     Can return a value or an object containing multiple values.

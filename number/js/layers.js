@@ -2331,7 +2331,7 @@ addLayer('i', {
 	},
 	challenges: {
 		11: {
-			name: 'Feat of Binary',
+			title: 'Feat of Binary',
 			fullDisplay() {
 				return 'Restriction: you cannot buy Base Ups<br>' + 'Goal: ' + format(new Decimal('1e100').pow(challengeCompletions(this.layer, this.id)).mul('1e1000')) + ' arabic numerals<br>Reward: increase <b>Up Even More</b>\'s cap by 1<br>Currently: +' + formatWhole(challengeEffect(this.layer, this.id)) + '<br>Completions: ' + formatWhole(challengeCompletions(this.layer, this.id)) + '/' + this.completionLimit();
 			},
@@ -2348,7 +2348,7 @@ addLayer('i', {
 			unlocked() { return hasMilestone('i', 9) },
 		},
 		12: {
-			name: 'Feat of Limits',
+			title: 'Feat of Limits',
 			fullDisplay() {
 				return 'Restriction: you can only buy the first Limit Break upgrade<br>' + 'Goal: ' + format(new Decimal('1e100').pow(challengeCompletions(this.layer, this.id)).mul('1e1100')) + ' arabic numerals<br>Reward: increase <b>Up the Up</b>\'s cap by 25<br>Currently: +' + formatWhole(challengeEffect(this.layer, this.id)) + '<br>Completions: ' + formatWhole(challengeCompletions(this.layer, this.id)) + '/' + this.completionLimit();
 			},
@@ -2365,7 +2365,7 @@ addLayer('i', {
 			unlocked() { return hasMilestone('i', 9) },
 		},
 		21: {
-			name: 'Feat of History',
+			title: 'Feat of History',
 			fullDisplay() {
 				return 'Restriction: you cannot gain roman numerals, but arabic numeral gain 750x<br>' + 'Goal: ' + format(new Decimal(200).pow(challengeCompletions(this.layer, this.id)).mul(1e13)) + ' arabic numerals<br>Reward: multiply roman numeral gain by 10,000<br>Currently: ' + formatWhole(challengeEffect(this.layer, this.id)) + 'x<br>Completions: ' + formatWhole(challengeCompletions(this.layer, this.id)) + '/' + this.completionLimit;
 			},
@@ -2378,7 +2378,7 @@ addLayer('i', {
 			unlocked() { return hasMilestone('i', 9) },
 		},
 		22: {
-			name: 'Feat of Space',
+			title: 'Feat of Space',
 			fullDisplay() {
 				return 'Restriction: the unit effect is disabled<br>' + 'Goal: ' + format(new Decimal('1e1000').pow(challengeCompletions(this.layer, this.id)).mul('1e4000')) + ' arabic numerals<br>Reward: multiply the unit effect exponent by 2<br>Currently: ' + formatWhole(challengeEffect(this.layer, this.id)) + 'x<br>Completions: ' + formatWhole(challengeCompletions(this.layer, this.id)) + '/' + this.completionLimit;
 			},
@@ -2391,7 +2391,7 @@ addLayer('i', {
 			unlocked() { return hasMilestone('i', 9) && hasMilestone('i', 11) },
 		},
 		31: {
-			name: 'Feat of Dimensions',
+			title: 'Feat of Dimensions',
 			fullDisplay() {
 				return 'Restrictions: Feat of Limits and Feat of Space\'s restrictions<br>' + 'Goal: ' + format(new Decimal('1e50').pow(challengeCompletions(this.layer, this.id)).mul('1e1200')) + ' arabic numerals<br>Reward: divide the intelligence cost requirement by 1.666<br>Currently: /' + format(challengeEffect(this.layer, this.id)) + '<br>Completions: ' + formatWhole(challengeCompletions(this.layer, this.id)) + '/' + this.completionLimit();
 			},
@@ -2409,7 +2409,7 @@ addLayer('i', {
 			unlocked() { return hasMilestone('i', 9) && hasMilestone('i', 12) },
 		},
 		32: {
-			name: 'Feat of Forgotten History',
+			title: 'Feat of Forgotten History',
 			fullDisplay() {
 				return 'Restrictions: Feat of History\'s restriction and Studies are useless<br>' + 'Goal: ' + format(new Decimal(1e5).pow(challengeCompletions(this.layer, this.id)).mul(1e50)) + ' arabic numerals<br>Reward: divide the intelligence cost requirement by 2<br>Currently: /' + format(challengeEffect(this.layer, this.id)) + '<br>Completions: ' + formatWhole(challengeCompletions(this.layer, this.id)) + '/' + this.completionLimit;
 			},
@@ -2423,7 +2423,7 @@ addLayer('i', {
 			unlocked() { return hasMilestone('i', 9) && hasMilestone('gn', 4) },
 		},
 		41: {
-			name: 'Feat of Past and Present',
+			title: 'Feat of Past and Present',
 			fullDisplay() {
 				return 'Restrictions: Feat of Binary and Feat of Forgotten History\'s restrictions<br>' + 'Goal: ' + format(new Decimal(1e25).pow(challengeCompletions(this.layer, this.id)).mul(1e200)) + ' arabic numerals<br>Reward: divide the intelligence cost requirement by 1.5<br>Currently: /' + format(challengeEffect(this.layer, this.id)) + '<br>Completions: ' + formatWhole(challengeCompletions(this.layer, this.id)) + '/' + this.completionLimit();
 			},
@@ -2442,7 +2442,7 @@ addLayer('i', {
 			unlocked() { return hasMilestone('i', 9) && hasMilestone('i', 20) },
 		},
 		42: {
-			name: 'Feat of Time',
+			title: 'Feat of Time',
 			fullDisplay() {
 				return 'Restrictions: all previous intelligence Feat restrictions<br>' + 'Goal: ' + format(new Decimal(1e10).pow(challengeCompletions(this.layer, this.id)).mul(1e240)) + ' arabic numerals<br>Reward: divide the intelligence cost requirement by 1.75<br>Currently: /' + format(challengeEffect(this.layer, this.id)) + '<br>Completions: ' + formatWhole(challengeCompletions(this.layer, this.id)) + '/' + this.completionLimit();
 			},
