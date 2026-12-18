@@ -22,7 +22,7 @@ const customComponents = {
         ]" v-html="player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer])
             ? 'Assimilate this layer!'
             : 'Reach ' + format(ASSIMILATION_REQUIREMENTS[layer]) + ' ' + tmp[layer].resource + ' to fully Assimilate this layer.'
-        " @click="completeAssimilationRun(layer)"></button>`),
+        " @click="completeAssimilationRun(layer)"/>`),
     },
 };
 ```

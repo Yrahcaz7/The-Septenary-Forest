@@ -11,7 +11,7 @@ const customComponents = {
 		]" v-html="player[layer].points.gte(ASSIMILATION_REQUIREMENTS[layer])
 			? 'Assimilate this layer!'
 			: 'Reach ' + formatWhole(ASSIMILATION_REQUIREMENTS[layer]) + ' ' + tmp[layer].resource + ' to fully Assimilate this layer.'
-		" @click="completeAssimilationRun(layer)"></button>`),
+		" @click="completeAssimilationRun(layer)"/>`),
 	},
 	'glitch-assimilate-button': {
 		props: ['layer'],
@@ -26,12 +26,12 @@ const customComponents = {
 		template: template(/*html*/`<button class="mo reset can"
 			style="margin-bottom: 8px; background: radial-gradient(#88CC44, #88CC44, #BA0035)" :style="tmp[layer].componentStyles['prestige-button']"
 			v-html="glitchify('Assimilate this layer!')" @click="assimilate()"
-		></button>`),
+		/>`),
 	},
 	'glitch-display-text': {
 		props: ['layer', 'data'],
 		data() { return {glitchify} },
-		template: template(/*html*/`<span class="instant" v-html="glitchify(data)"></span>`),
+		template: template(/*html*/`<span class="instant" v-html="glitchify(data)"/>`),
 	},
 	'glitch-upgrades': {
 		props: ['layer', 'data'],
@@ -42,7 +42,7 @@ const customComponents = {
 					<glitch-upgrade v-if="
 						tmp[layer].upgrades[row * 10 + col] !== undefined
 						&& tmp[layer].upgrades[row * 10 + col].unlocked
-					" :layer :data="row * 10 + col" :style="tmp[layer].componentStyles.upgrade"></glitch-upgrade>
+					" :layer :data="row * 10 + col" :style="tmp[layer].componentStyles.upgrade"/>
 				</template>
 			</div>
 		</div>`),
@@ -64,22 +64,22 @@ const customComponents = {
 			tmp[layer].upgrades[data].style
 		]" @click="buyUpg(layer, data)">
 			<template v-if="tmp[layer].upgrades[data].title">
-				<h3 v-html="tmp[layer].upgrades[data].title"></h3>
+				<h3 v-html="tmp[layer].upgrades[data].title"/>
 				<br>
 			</template>
-			<span v-if="layers[layer].upgrades[data].fullDisplay" v-html="glitchify(run(layers[layer].upgrades[data].fullDisplay, layers[layer].upgrades[data]))"></span>
+			<span v-if="layers[layer].upgrades[data].fullDisplay" v-html="glitchify(run(layers[layer].upgrades[data].fullDisplay, layers[layer].upgrades[data]))"/>
 			<template v-else>
-				<span v-html="glitchify(tmp[layer].upgrades[data].description)"></span>
+				<span v-html="glitchify(tmp[layer].upgrades[data].description)"/>
 				<template v-if="layers[layer].upgrades[data].effectDisplay">
 					<br>
-					<span v-html="glitchify(getCurrentlyText())"></span>
-					<span v-html="glitchify(run(layers[layer].upgrades[data].effectDisplay, layers[layer].upgrades[data], tmp[layer].upgrades[data].effect))"></span>
+					<span v-html="glitchify(getCurrentlyText())"/>
+					<span v-html="glitchify(run(layers[layer].upgrades[data].effectDisplay, layers[layer].upgrades[data], tmp[layer].upgrades[data].effect))"/>
 				</template>
 				<br><br>
-				<span v-if="layers[layer].upgrades[data].costDisplay" v-html="glitchify(run(layers[layer].upgrades[data].costDisplay, layers[layer].upgrades[data], tmp[layer].upgrades[data].cost))"></span>
-				<span v-else v-html="glitchify('Cost: ' + formatWhole(tmp[layer].upgrades[data].cost) + ' ' + (tmp[layer].upgrades[data].currencyDisplayName || tmp[layer].upgrades[data].currencyInternalName || tmp[layer].resource))"></span>
+				<span v-if="layers[layer].upgrades[data].costDisplay" v-html="glitchify(run(layers[layer].upgrades[data].costDisplay, layers[layer].upgrades[data], tmp[layer].upgrades[data].cost))"/>
+				<span v-else v-html="glitchify('Cost: ' + formatWhole(tmp[layer].upgrades[data].cost) + ' ' + (tmp[layer].upgrades[data].currencyDisplayName || tmp[layer].upgrades[data].currencyInternalName || tmp[layer].resource))"/>
 			</template>
-			<tooltip :text="glitchify(tmp[layer].upgrades[data].tooltip)"></tooltip>
+			<tooltip :text="glitchify(tmp[layer].upgrades[data].tooltip)"/>
 		</button>`),
 	},
 	'glitch-milestones': {
@@ -89,7 +89,7 @@ const customComponents = {
 			<table><tbody>
 				<template v-for="id in (data === undefined ? Object.keys(tmp[layer].milestones) : data)">
 					<tr v-if="tmp[layer].milestones[id] !== undefined && tmp[layer].milestones[id].unlocked && milestoneShown(layer, id)">
-						<glitch-milestone :layer :data="id" :style="tmp[layer].componentStyles.milestone"></glitch-milestone>
+						<glitch-milestone :layer :data="id" :style="tmp[layer].componentStyles.milestone"/>
 					</tr>
 				</template>
 			</tbody></table>
@@ -108,20 +108,20 @@ const customComponents = {
 			[layer]: true,
 			done: hasMilestone(layer, data),
 		}">
-			<h3 v-html="tmp[layer].milestones[data].requirementDescription"></h3>
+			<h3 v-html="tmp[layer].milestones[data].requirementDescription"/>
 			<br>
-			<span v-html="glitchify(run(layers[layer].milestones[data].effectDescription, layers[layer].milestones[data], tmp[layer].milestones[data].effect))"></span>
+			<span v-html="glitchify(run(layers[layer].milestones[data].effectDescription, layers[layer].milestones[data], tmp[layer].milestones[data].effect))"/>
 			<br>
-			<tooltip :text="glitchify(tmp[layer].milestones[data].tooltip)"></tooltip>
+			<tooltip :text="glitchify(tmp[layer].milestones[data].tooltip)"/>
 			<template v-if="tmp[layer].milestones[data].toggles && hasMilestone(layer, data)" v-for="toggle in tmp[layer].milestones[data].toggles">
-				<glitch-toggle :layer :data="toggle" :style="tmp[layer].componentStyles.toggle"></glitch-toggle>&nbsp;
+				<glitch-toggle :layer :data="toggle" :style="tmp[layer].componentStyles.toggle"/>&nbsp;
 			</template>
 		</td>`),
 	},
 	'glitch-toggle': {
 		props: ['layer', 'data'],
 		data() { return {tmp, toggleAuto, glitchify, formatOpt, player} },
-		template: template(/*html*/`<button class="smallUpg can" :class="layer" :style="{'background-color': tmp[data[0]].color}" v-html="glitchify(formatOpt(player[data[0]][data[1]]))" @click="toggleAuto(data)"></button>`),
+		template: template(/*html*/`<button class="smallUpg can" :class="layer" :style="{'background-color': tmp[data[0]].color}" v-html="glitchify(formatOpt(player[data[0]][data[1]]))" @click="toggleAuto(data)"/>`),
 	},
 	'glitch-prestige-button': {
 		props: ['layer'],
@@ -133,7 +133,7 @@ const customComponents = {
 		}" :style="[
 			(tmp[layer].canReset ? {'background-color': tmp[layer].color} : {}),
 			tmp[layer].componentStyles['prestige-button'],
-		]" v-html="glitchify(prestigeButtonText(layer))" @click="doReset(layer)"></button>`),
+		]" v-html="glitchify(prestigeButtonText(layer))" @click="doReset(layer)"/>`),
 	},
 	'glitch-main-display': {
 		props: ['layer', 'data'],
@@ -149,13 +149,13 @@ const customComponents = {
 			},
 		},
 		template: template(/*html*/`<div>
-			<span v-if="player[layer].points.lt('1e1000')" v-html="glitchify('You have ')"></span>
+			<span v-if="player[layer].points.lt('1e1000')" v-html="glitchify('You have ')"/>
 			<h2 :style="{color: tmp[layer].color, 'text-shadow': tmp[layer].color + ' 0px 0px 10px'}">
 				{{ data ? format(player[layer].points, data) : formatWhole(player[layer].points) }}
 			</h2>&nbsp;
-			<span v-if="extraMainDisplay" v-html="glitchify(extraMainDisplay)"></span>
-			<span v-html="glitchify(tmp[layer].resource)"></span>
-			<span v-if="effectDescription" v-html="glitchify(', ' + effectDescription)"></span>
+			<span v-if="extraMainDisplay" v-html="glitchify(extraMainDisplay)"/>
+			<span v-html="glitchify(tmp[layer].resource)"/>
+			<span v-if="effectDescription" v-html="glitchify(', ' + effectDescription)"/>
 			<br><br>
 		</div>`),
 	},
@@ -163,11 +163,11 @@ const customComponents = {
 		props: ['layer'],
 		data() { return {tmp, glitchify, formatWhole, format, player} },
 		template: template(/*html*/`<div style="margin-top: -13px">
-			<span v-if="tmp[layer].baseAmount" v-html="glitchify('<br>You have ' + formatWhole(tmp[layer].baseAmount) + ' ' + tmp[layer].baseResource)"></span>
-			<span v-if="tmp[layer].passiveGeneration" v-html="glitchify('<br>You are gaining ' + format(tmp[layer].resetGain.times(tmp[layer].passiveGeneration)) + ' ' + tmp[layer].resource + ' per second')"></span>
+			<span v-if="tmp[layer].baseAmount" v-html="glitchify('<br>You have ' + formatWhole(tmp[layer].baseAmount) + ' ' + tmp[layer].baseResource)"/>
+			<span v-if="tmp[layer].passiveGeneration" v-html="glitchify('<br>You are gaining ' + format(tmp[layer].resetGain.times(tmp[layer].passiveGeneration)) + ' ' + tmp[layer].resource + ' per second')"/>
 			<br><br>
-			<span v-if="tmp[layer].showBest" v-html="glitchify('Your best ' + tmp[layer].resource + ' is ' + formatWhole(player[layer].best)) + '<br>'"></span>
-			<span v-if="tmp[layer].showTotal" v-html="glitchify('You have made a total of ' + formatWhole(player[layer].total) + ' ' + tmp[layer].resource) + '<br>'"></span>
+			<span v-if="tmp[layer].showBest" v-html="glitchify('Your best ' + tmp[layer].resource + ' is ' + formatWhole(player[layer].best)) + '<br>'"/>
+			<span v-if="tmp[layer].showTotal" v-html="glitchify('You have made a total of ' + formatWhole(player[layer].total) + ' ' + tmp[layer].resource) + '<br>'"/>
 		</div>`),
 	},
 	'glitch-buyables': {
@@ -179,13 +179,13 @@ const customComponents = {
 				&& !(tmp[layer].buyables.showRespec !== undefined && tmp[layer].buyables.showRespec == false)
 			"
 				:layer style="margin-bottom: 12px" :style="tmp[layer].componentStyles['respec-button'] || {}"
-			></respec-button>
+			/>
 			<div v-for="row in (data === undefined ? tmp[layer].buyables.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].buyables.cols">
 					<glitch-buyable v-if="
 						tmp[layer].buyables[row * 10 + col] !== undefined
 						&& tmp[layer].buyables[row * 10 + col].unlocked
-					" :layer :data="row * 10 + col" style="margin: 0 7px"></glitch-buyable>
+					" :layer :data="row * 10 + col" style="margin: 0 7px"/>
 				</template>
 				<br>
 			</div>
@@ -224,26 +224,26 @@ const customComponents = {
 				tmp[layer].buyables[data].style,
 			]" :id='"buyable-" + layer + "-" + data' @click="interval ? null : buyBuyable(layer, data)" @mousedown="start" @mouseleave="stop" @mouseup="stop" @touchstart="start" @touchend="stop" @touchcancel="stop">
 				<template v-if="tmp[layer].buyables[data].title">
-					<h2 v-html="tmp[layer].buyables[data].title"></h2>
+					<h2 v-html="tmp[layer].buyables[data].title"/>
 					<br>
 				</template>
-				<span v-if="layers[layer].buyables[data].fullDisplay" style="white-space: pre-line" v-html="glitchify(run(layers[layer].buyables[data].fullDisplay, layers[layer].buyables[data]))"></span>
+				<span v-if="layers[layer].buyables[data].fullDisplay" style="white-space: pre-line" v-html="glitchify(run(layers[layer].buyables[data].fullDisplay, layers[layer].buyables[data]))"/>
 				<template v-else>
-					<span v-html="glitchify(tmp[layer].buyables[data].description)"></span>
+					<span v-html="glitchify(tmp[layer].buyables[data].description)"/>
 					<template v-if="layers[layer].buyables[data].effectDisplay">
 						<br><br>
-						<span v-html="glitchify(getCurrentlyText())"></span>
-						<span v-html="glitchify(run(layers[layer].buyables[data].effectDisplay, layers[layer].buyables[data], tmp[layer].buyables[data].effect))"></span>
+						<span v-html="glitchify(getCurrentlyText())"/>
+						<span v-html="glitchify(run(layers[layer].buyables[data].effectDisplay, layers[layer].buyables[data], tmp[layer].buyables[data].effect))"/>
 					</template>
 					<br><br>
-					<span v-if="layers[layer].buyables[data].costDisplay" v-html="glitchify(run(layers[layer].buyables[data].costDisplay, layers[layer].buyables[data], tmp[layer].buyables[data].cost))"></span>
-					<span v-else v-html="glitchify('Cost: ' + formatWhole(tmp[layer].buyables[data].cost) + ' ' + (tmp[layer].buyables[data].currencyDisplayName || tmp[layer].resource))"></span>
+					<span v-if="layers[layer].buyables[data].costDisplay" v-html="glitchify(run(layers[layer].buyables[data].costDisplay, layers[layer].buyables[data], tmp[layer].buyables[data].cost))"/>
+					<span v-else v-html="glitchify('Cost: ' + formatWhole(tmp[layer].buyables[data].cost) + ' ' + (tmp[layer].buyables[data].currencyDisplayName || tmp[layer].resource))"/>
 					<br><br>
-					<span v-if="layers[layer].buyables[data].boughtDisplay" v-html="glitchify(run(layers[layer].buyables[data].boughtDisplay, layers[layer].buyables[data], player[layer].buyables[data]))"></span>
-					<span v-else v-html="glitchify('Bought: ' + formatWhole(player[layer].buyables[data]) + (newDecimalInf().neq(tmp[layer].buyables[data].purchaseLimit) ? '/' + formatWhole(tmp[layer].buyables[data].purchaseLimit) : ''))"></span>
+					<span v-if="layers[layer].buyables[data].boughtDisplay" v-html="glitchify(run(layers[layer].buyables[data].boughtDisplay, layers[layer].buyables[data], player[layer].buyables[data]))"/>
+					<span v-else v-html="glitchify('Bought: ' + formatWhole(player[layer].buyables[data]) + (newDecimalInf().neq(tmp[layer].buyables[data].purchaseLimit) ? '/' + formatWhole(tmp[layer].buyables[data].purchaseLimit) : ''))"/>
 				</template>
-				<node-mark :layer :data='tmp[layer].buyables[data].marked'></node-mark>
-				<tooltip :text="glitchify(tmp[layer].buyables[data].tooltip)"></tooltip>
+				<node-mark :layer :data='tmp[layer].buyables[data].marked'/>
+				<tooltip :text="glitchify(tmp[layer].buyables[data].tooltip)"/>
 			</button>
 			<br v-if="(
 				tmp[layer].buyables[data].sellOne
@@ -255,11 +255,11 @@ const customComponents = {
 			<sell-one v-if="
 				tmp[layer].buyables[data].sellOne
 				&& (tmp[layer].buyables[data].canSellOne === undefined || tmp[layer].buyables[data].canSellOne)
-			" :layer :data :style="tmp[layer].componentStyles['sell-one']"></sell-one>
+			" :layer :data :style="tmp[layer].componentStyles['sell-one']"/>
 			<sell-all v-if="
 				tmp[layer].buyables[data].sellAll
 				&& (tmp[layer].buyables[data].canSellAll === undefined || tmp[layer].buyables[data].canSellAll)
-			" :layer :data :style="tmp[layer].componentStyles['sell-all']"></sell-all>
+			" :layer :data :style="tmp[layer].componentStyles['sell-all']"/>
 		</div>`),
 	},
 	'glitch-clickable': {
@@ -293,12 +293,12 @@ const customComponents = {
 			tmp[layer].clickables[data].style,
 		]" :id='"clickable-" + layer + "-" + data' @click="interval ? null : clickClickable(layer, data)" @mousedown="start" @mouseleave="stop" @mouseup="stop" @touchstart="start" @touchend="stop" @touchcancel="stop">
 			<template v-if="tmp[layer].clickables[data].title">
-				<h2 v-html="tmp[layer].clickables[data].title"></h2>
+				<h2 v-html="tmp[layer].clickables[data].title"/>
 				<br>
 			</template>
-			<span style="white-space: pre-line" v-html="glitchify(run(layers[layer].clickables[data].display, layers[layer].clickables[data]))"></span>
-			<node-mark :layer :data='tmp[layer].clickables[data].marked'></node-mark>
-			<tooltip :text="glitchify(tmp[layer].clickables[data].tooltip)"></tooltip>
+			<span style="white-space: pre-line" v-html="glitchify(run(layers[layer].clickables[data].display, layers[layer].clickables[data]))"/>
+			<node-mark :layer :data='tmp[layer].clickables[data].marked'/>
+			<tooltip :text="glitchify(tmp[layer].clickables[data].tooltip)"/>
 		</button>`),
 	},
 	'glitch-achievements': {
@@ -310,7 +310,7 @@ const customComponents = {
 					<glitch-achievement v-if="
 						tmp[layer].achievements[row * 10 + col] !== undefined
 						&& tmp[layer].achievements[row * 10 + col].unlocked
-					" :layer :data="row * 10 + col" :style="tmp[layer].componentStyles.achievement"></glitch-achievement>
+					" :layer :data="row * 10 + col" :style="tmp[layer].componentStyles.achievement"/>
 				</template>
 			</div>
 		</div>`),
@@ -340,10 +340,10 @@ const customComponents = {
 			locked: !hasAchievement(layer, data),
 			bought: hasAchievement(layer, data),
 		}" :style="achievementStyle(layer, data)">
-			<tooltip :text="glitchify(tooltipText)"></tooltip>
+			<tooltip :text="glitchify(tooltipText)"/>
 			<span v-if="tmp[layer].achievements[data].name">
 				<br>
-				<h3 :style="tmp[layer].achievements[data].textStyle" v-html="glitchify(tmp[layer].achievements[data].name)"></h3>
+				<h3 :style="tmp[layer].achievements[data].textStyle" v-html="glitchify(tmp[layer].achievements[data].name)"/>
 				<br>
 			</span>
 		</div>`),

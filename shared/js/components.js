@@ -22,8 +22,8 @@ function loadVue(mainPage = false) {
 		},
 		template: template(/*html*/`<div id="app">
 			<!-- canvas -->
-			<canvas id="treeCanvas" class="canvas" v-if="!gameEnded"></canvas>
-			<div class="main-vl" v-if="player.navTab !== 'none' && tmp.other.splitScreen && player.tab !== 'none' && !gameEnded"></div>
+			<canvas id="treeCanvas" class="canvas" v-if="!gameEnded"/>
+			<div class="main-vl" v-if="player.navTab !== 'none' && tmp.other.splitScreen && player.tab !== 'none' && !gameEnded"/>
 			<!-- loading screen -->
 			<div v-if="false" class="fullWidth" style="display: flex; flex-direction: column; justify-content: center; background-color: #0f0f0f; z-index: 999999999999999">
 				<div>
@@ -37,7 +37,7 @@ function loadVue(mainPage = false) {
 				<br>
 				<h2>{{ modInfo.name }} {{ VERSION.withoutName }}</h2>
 				<br><br>
-				<h3 v-html="modInfo.winText"></h3>
+				<h3 v-html="modInfo.winText"/>
 				<br><br>
 				<div v-if="!player.timePlayedReset">It took you {{ formatTime(player.timePlayed) }} to beat the game.</div>
 				<br>
@@ -86,9 +86,9 @@ function loadVue(mainPage = false) {
 						</li>
 					</ul>
 				</div>
-				<overlay-head v-if="!gameEnded"></overlay-head>
+				<overlay-head v-if="!gameEnded"/>
 				<div class="upgCol sideLayers">
-					<tree-node v-for="node in OTHER_LAYERS.side" :node size="small"></tree-node>
+					<tree-node v-for="node in OTHER_LAYERS.side" :node size="small"/>
 				</div>
 			</div>
 			<!-- tree tab -->
@@ -101,9 +101,9 @@ function loadVue(mainPage = false) {
 				left: player.tab !== 'none' && player.navTab !== 'none',
 			}" @scroll.passive="resizeCanvas()">
 				<br><br><br><br>
-				<overlay-head id="fakeHead" style="visibility: hidden"></overlay-head>
-				<layer-tab :layer="player.navTab === 'none' ? player.tab : player.navTab"></layer-tab>
-				<bg :layer="player.navTab === 'none' ? player.tab : player.navTab"></bg>
+				<overlay-head id="fakeHead" style="visibility: hidden"/>
+				<layer-tab :layer="player.navTab === 'none' ? player.tab : player.navTab"/>
+				<bg :layer="player.navTab === 'none' ? player.tab : player.navTab"/>
 			</div>
 			<!-- popups -->
 			<div class="popup-container">
@@ -111,13 +111,13 @@ function loadVue(mainPage = false) {
 					<div v-for="(popup, index) in activePopups" class="popup" :class="popup.type" :key="'p' + popup.id" @click="activePopups.splice(index, 1)" :style="popup.color ? {'background-color': popup.color} : {}">
 						<h3>{{ popup.title }}</h3>
 						<br>
-						<h2 v-html="popup.message"></h2>
+						<h2 v-html="popup.message"/>
 					</div>
 				</transition-group>
 			</div>
 			<!-- particles -->
 			<div id="particle-container">
-				<particle v-for="p in particles" :data="p"></particle>
+				<particle v-for="p in particles" :data="p"/>
 			</div>
 			<!-- layer tab -->
 			<div v-if="
@@ -130,12 +130,12 @@ function loadVue(mainPage = false) {
 				right: player.navTab !== 'none',
 			}">
 				<template v-for="layer in LAYERS">
-					<layer-tab v-if="player.tab == layer" :layer back="none" spacing="50px"></layer-tab>
+					<layer-tab v-if="player.tab == layer" :layer back="none" spacing="50px"/>
 				</template>
-				<bg :layer="player.tab"></bg>
+				<bg :layer="player.tab"/>
 			</div>
 			<!-- background -->
-			<div class="bg2" :style="tmp.backgroundStyle"></div>
+			<div class="bg2" :style="tmp.backgroundStyle"/>
 		</div>`),
 	});
 
@@ -147,28 +147,28 @@ function loadVue(mainPage = false) {
 	// data = a function returning the HTML content
 	addNormalComponent('display-text', {
 		props: ['layer', 'data'],
-		template: template(/*html*/`<span class="instant" v-html="data"></span>`),
+		template: template(/*html*/`<span class="instant" v-html="data"/>`),
 	});
 
 	// data = a function returning the HTML content
 	addNormalComponent('raw-html', {
 		props: ['layer', 'data'],
-		template: template(/*html*/`<span class="instant" v-html="data"></span>`),
+		template: template(/*html*/`<span class="instant" v-html="data"/>`),
 	});
 
 	// data = a function returning the HTML content
 	addNormalComponent('custom-resource-display', {
 		props: ['layer', 'data'],
 		data() { return {run} },
-		template: template(/*html*/`<div class="instant" style="margin-top: -13px" v-html="'<br>' + run(data)"></div>`),
+		template: template(/*html*/`<div class="instant" style="margin-top: -13px" v-html="'<br>' + run(data)"/>`),
 	});
 
 	// data = optional height in px or [width in px, height in px]
 	addNormalComponent('blank', {
 		props: ['layer', 'data'],
 		template: template(/*html*/`
-			<div class="instant" v-if="!data" style="width: 8px; height: 17px"></div>
-			<div class="instant" v-else-if="Array.isArray(data)" :style="{width: data[0], height: data[1]}"></div>
+			<div class="instant" v-if="!data" style="width: 8px; height: 17px"/>
+			<div class="instant" v-else-if="Array.isArray(data)" :style="{width: data[0], height: data[1]}"/>
 			<div class="instant" v-else :style="{width: '8px', height: data}"><br></div>
 		`),
 	});
@@ -185,9 +185,9 @@ function loadVue(mainPage = false) {
 		data() { return {tmp} },
 		template: template(/*html*/`<div class="upgRow instant" :class="layer">
 			<div v-for="item in data">
-				<component v-if="!Array.isArray(item)" :is="item" :layer :style="tmp[layer].componentStyles[item]"></component>
-				<component v-else-if="item.length == 3" :is="item[0]" :layer :data="item[1]" :style="[tmp[layer].componentStyles[item[0]], item[2] || {}]"></component>
-				<component v-else-if="item.length == 2" :is="item[0]" :layer :data="item[1]" :style="tmp[layer].componentStyles[item[0]]"></component>
+				<component v-if="!Array.isArray(item)" :is="item" :layer :style="tmp[layer].componentStyles[item]"/>
+				<component v-else-if="item.length == 3" :is="item[0]" :layer :data="item[1]" :style="[tmp[layer].componentStyles[item[0]], item[2] || {}]"/>
+				<component v-else-if="item.length == 2" :is="item[0]" :layer :data="item[1]" :style="tmp[layer].componentStyles[item[0]]"/>
 			</div>
 		</div>`),
 	});
@@ -199,12 +199,12 @@ function loadVue(mainPage = false) {
 		template: template(/*html*/`<div class="upgCol instant" :class="layer">
 			<template v-for="item in data">
 				<template v-if="item">
-					<component v-if="!Array.isArray(item)" :is="item" :layer :style="tmp[layer].componentStyles[item]"></component>
-					<component v-else-if="item.length == 2" :is="item[0]" :layer :data="item[1]" :style="tmp[layer].componentStyles[item[0]]"></component>
+					<component v-if="!Array.isArray(item)" :is="item" :layer :style="tmp[layer].componentStyles[item]"/>
+					<component v-else-if="item.length == 2" :is="item[0]" :layer :data="item[1]" :style="tmp[layer].componentStyles[item[0]]"/>
 					<component v-else-if="item.length == 3" :is="item[0]" :layer :data="item[1]" :style="[
 						tmp[layer].componentStyles[item[0]],
 						item[2] || {},
-					]"></component>
+					]"/>
 				</template>
 			</template>
 		</div>`),
@@ -213,7 +213,7 @@ function loadVue(mainPage = false) {
 	// data = [other layer, tabformat for within proxy]
 	addNormalComponent('layer-proxy', {
 		props: ['layer', 'data'],
-		template: template(/*html*/`<div><column :layer="data[0]" :data="data[1]"></column></div>`),
+		template: template(/*html*/`<div><column :layer="data[0]" :data="data[1]"/></div>`),
 	});
 
 	// data = the id of the infobox
@@ -233,10 +233,10 @@ function loadVue(mainPage = false) {
 				tmp[layer].infoboxes[data].titleStyle,
 			]" @click="player.infoboxes[layer][data] = !player.infoboxes[layer][data]">
 				<span class="story-toggle">{{ player.infoboxes[layer][data] ? "+" : "-" }}</span>
-				<span v-html="tmp[layer].infoboxes[data].title || tmp[layer].name"></span>
+				<span v-html="tmp[layer].infoboxes[data].title || tmp[layer].name"/>
 			</button>
 			<div v-if="!player.infoboxes[layer][data]" class="story-text" :style="tmp[layer].infoboxes[data].bodyStyle">
-				<span v-html="tmp[layer].infoboxes[data].body || 'Blah'"></span>
+				<span v-html="tmp[layer].infoboxes[data].body || 'Blah'"/>
 			</div>
 		</div>`),
 	});
@@ -250,7 +250,7 @@ function loadVue(mainPage = false) {
 	// data = height in px, default is bad
 	addNormalComponent('v-line', {
 		props: ['layer', 'data'],
-		template: template(/*html*/`<div class="instant vl" :class="layer" :style="data ? {height: data} : {}"></div>`),
+		template: template(/*html*/`<div class="instant vl" :class="layer" :style="data ? {height: data} : {}"/>`),
 	});
 
 	// data = array of rows to include, default is all
@@ -263,7 +263,7 @@ function loadVue(mainPage = false) {
 					<challenge v-if="
 						tmp[layer].challenges[row * 10 + col] !== undefined
 						&& tmp[layer].challenges[row * 10 + col].unlocked
-					" :layer :data="row * 10 + col" :style="tmp[layer].componentStyles.challenge"></challenge>
+					" :layer :data="row * 10 + col" :style="tmp[layer].componentStyles.challenge"/>
 				</template>
 			</div>
 		</div>`),
@@ -279,37 +279,37 @@ function loadVue(mainPage = false) {
 			&& tmp[layer].challenges[data].unlocked
 			&& !(options.hideChallenges && maxedChallenge(layer, data) && !inChallenge(layer, data))
 		" class="challenge" :class="[
-			[layer]: true,
+			layer,
 			challengeStyle(layer, data),
 			(player[layer].activeChallenge === data ? 'resetNotify' : ''),
 		]" :style="tmp[layer].challenges[data].style">
 			<br>
-			<h3 v-html="tmp[layer].challenges[data].title"></h3>
+			<h3 v-html="tmp[layer].challenges[data].title"/>
 			<br><br>
 			<button class="longUpg" :class="{[layer]: true, can: canUseChallenge(layer, data)}" :style="{'background-color': tmp[layer].color}" @click="startChallenge(layer, data)">
 				{{ challengeButtonText(layer, data) }}
 			</button>
 			<br><br>
-			<span v-if="layers[layer].challenges[data].fullDisplay" v-html="run(layers[layer].challenges[data].fullDisplay, layers[layer].challenges[data])"></span>
+			<span v-if="layers[layer].challenges[data].fullDisplay" v-html="run(layers[layer].challenges[data].fullDisplay, layers[layer].challenges[data])"/>
 			<template v-else>
-				<span v-html="tmp[layer].challenges[data].challengeDescription"></span>
+				<span v-html="tmp[layer].challenges[data].challengeDescription"/>
 				<br>
-				Goal: <span v-if="tmp[layer].challenges[data].goalDescription" v-html="tmp[layer].challenges[data].goalDescription"></span>
+				Goal: <span v-if="tmp[layer].challenges[data].goalDescription" v-html="tmp[layer].challenges[data].goalDescription"/>
 				<template v-else>
 					{{ format(tmp[layer].challenges[data].goal) }} {{ tmp[layer].challenges[data].currencyDisplayName || (modInfo.pointsName || "points") }}
 				</template>
 				<br>
-				Reward: <span v-html="tmp[layer].challenges[data].rewardDescription"></span>
+				Reward: <span v-html="tmp[layer].challenges[data].rewardDescription"/>
 				<template v-if="layers[layer].challenges[data].rewardDisplay !== undefined">
 					<br>
-					<span v-html="getCurrentlyText()"></span>
+					<span v-html="getCurrentlyText()"/>
 					<span v-html="tmp[layer].challenges[data].rewardDisplay
 						? run(layers[layer].challenges[data].rewardDisplay, layers[layer].challenges[data], tmp[layer].challenges[data].rewardEffect)
 						: format(tmp[layer].challenges[data].rewardEffect)
-					"></span>
+					"/>
 				</template>
 			</template>
-			<node-mark :layer :data="tmp[layer].challenges[data].marked" :offset="20" :scale="1.5"></node-mark>
+			<node-mark :layer :data="tmp[layer].challenges[data].marked" :offset="20" :scale="1.5"/>
 		</div>`),
 	});
 
@@ -323,7 +323,7 @@ function loadVue(mainPage = false) {
 					<upgrade v-if="
 						tmp[layer].upgrades[row * 10 + col] !== undefined
 						&& tmp[layer].upgrades[row * 10 + col].unlocked
-					" :layer :data="row * 10 + col" :style="tmp[layer].componentStyles.upgrade"></upgrade>
+					" :layer :data="row * 10 + col" :style="tmp[layer].componentStyles.upgrade"/>
 				</template>
 			</div>
 		</div>`),
@@ -347,24 +347,24 @@ function loadVue(mainPage = false) {
 			tmp[layer].upgrades[data].style
 		]" @click="buyUpg(layer, data)">
 			<template v-if="tmp[layer].upgrades[data].title">
-				<h3 v-html="tmp[layer].upgrades[data].title"></h3>
+				<h3 v-html="tmp[layer].upgrades[data].title"/>
 				<br>
 			</template>
-			<span v-if="layers[layer].upgrades[data].fullDisplay" v-html="run(layers[layer].upgrades[data].fullDisplay, layers[layer].upgrades[data])"></span>
+			<span v-if="layers[layer].upgrades[data].fullDisplay" v-html="run(layers[layer].upgrades[data].fullDisplay, layers[layer].upgrades[data])"/>
 			<template v-else>
-				<span v-html="tmp[layer].upgrades[data].description"></span>
+				<span v-html="tmp[layer].upgrades[data].description"/>
 				<template v-if="layers[layer].upgrades[data].effectDisplay">
 					<br>
-					<span v-html="getCurrentlyText()"></span>
-					<span v-html="run(layers[layer].upgrades[data].effectDisplay, layers[layer].upgrades[data], tmp[layer].upgrades[data].effect)"></span>
+					<span v-html="getCurrentlyText()"/>
+					<span v-html="run(layers[layer].upgrades[data].effectDisplay, layers[layer].upgrades[data], tmp[layer].upgrades[data].effect)"/>
 				</template>
 				<br><br>
-				<span v-if="layers[layer].upgrades[data].costDisplay" v-html="run(layers[layer].upgrades[data].costDisplay, layers[layer].upgrades[data], tmp[layer].upgrades[data].cost)"></span>
+				<span v-if="layers[layer].upgrades[data].costDisplay" v-html="run(layers[layer].upgrades[data].costDisplay, layers[layer].upgrades[data], tmp[layer].upgrades[data].cost)"/>
 				<template v-else>
 					Cost: {{ formatWhole(tmp[layer].upgrades[data].cost) }} {{ tmp[layer].upgrades[data].currencyDisplayName || tmp[layer].upgrades[data].currencyInternalName || tmp[layer].resource }}
 				</template>
 			</template>
-			<tooltip :text="tmp[layer].upgrades[data].tooltip"></tooltip>
+			<tooltip :text="tmp[layer].upgrades[data].tooltip"/>
 		</button>`),
 	});
 
@@ -376,7 +376,7 @@ function loadVue(mainPage = false) {
 			<table><tbody>
 				<template v-for="id in (data === undefined ? Object.keys(tmp[layer].milestones) : data)">
 					<tr v-if="tmp[layer].milestones[id] !== undefined && tmp[layer].milestones[id].unlocked && milestoneShown(layer, id)">
-						<milestone :layer :data="id" :style="tmp[layer].componentStyles.milestone"></milestone>
+						<milestone :layer :data="id" :style="tmp[layer].componentStyles.milestone"/>
 					</tr>
 				</template>
 			</tbody></table>
@@ -397,14 +397,14 @@ function loadVue(mainPage = false) {
 			[layer]: true,
 			done: hasMilestone(layer, data),
 		}">
-			<h3 v-html="tmp[layer].milestones[data].requirementDescription"></h3>
+			<h3 v-html="tmp[layer].milestones[data].requirementDescription"/>
 			<br>
-			<span v-html="run(layers[layer].milestones[data].effectDescription, layers[layer].milestones[data], tmp[layer].milestones[data].effect)"></span>
+			<span v-html="run(layers[layer].milestones[data].effectDescription, layers[layer].milestones[data], tmp[layer].milestones[data].effect)"/>
 			<br>
-			<tooltip :text="tmp[layer].milestones[data].tooltip"></tooltip>
+			<tooltip :text="tmp[layer].milestones[data].tooltip"/>
 			<template v-if="tmp[layer].milestones[data].toggles && hasMilestone(layer, data)">
 				<template v-for="toggle in tmp[layer].milestones[data].toggles">
-					<toggle :layer :data="toggle" :style="tmp[layer].componentStyles.toggle"></toggle>&nbsp;
+					<toggle :layer :data="toggle" :style="tmp[layer].componentStyles.toggle"/>&nbsp;
 				</template>
 			</template>
 		</td>`),
@@ -429,7 +429,7 @@ function loadVue(mainPage = false) {
 		}" :style="[
 			(tmp[layer].canReset ? {'background-color': tmp[layer].color} : {}),
 			tmp[layer].componentStyles['prestige-button'],
-		]" v-html="prestigeButtonText(layer)" @click="doReset(layer)"></button>`),
+		]" v-html="prestigeButtonText(layer)" @click="doReset(layer)"/>`),
 	});
 
 	// Displays the main resource for the layer
@@ -451,9 +451,9 @@ function loadVue(mainPage = false) {
 			<h2 :style="{color: tmp[layer].color, 'text-shadow': tmp[layer].color + ' 0px 0px 10px'}">
 				{{ data ? format(player[layer].points, data) : formatWhole(player[layer].points) }}
 			</h2>&nbsp;
-			<span v-if="extraMainDisplay" v-html="extraMainDisplay"></span>
+			<span v-if="extraMainDisplay" v-html="extraMainDisplay"/>
 			{{ tmp[layer].resource }}
-			<span v-if="effectDescription" v-html="', ' + effectDescription"></span>
+			<span v-if="effectDescription" v-html="', ' + effectDescription"/>
 			<br><br>
 		</div>`),
 	});
@@ -494,13 +494,13 @@ function loadVue(mainPage = false) {
 			" :layer :style="[
 				{'margin-bottom': '12px'},
 				tmp[layer].componentStyles['respec-button'],
-			]"></respec-button>
+			]"/>
 			<div v-for="row in (data === undefined ? tmp[layer].buyables.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].buyables.cols">
 					<buyable v-if="
 						tmp[layer].buyables[row * 10 + col] !== undefined
 						&& tmp[layer].buyables[row * 10 + col].unlocked
-					" :layer :data="row * 10 + col" style="margin: 0 7px"></buyable>
+					" :layer :data="row * 10 + col" style="margin: 0 7px"/>
 				</template>
 				<br>
 			</div>
@@ -546,34 +546,34 @@ function loadVue(mainPage = false) {
 				tempBuyable.style,
 			]" @click="interval ? null : buyBuyable(layer, data)" :id='"buyable-" + layer + "-" + data' @mousedown="start" @mouseleave="stop" @mouseup="stop" @touchstart="start" @touchend="stop" @touchcancel="stop">
 				<template v-if="tempBuyable.title">
-					<h2 v-html="tempBuyable.title"></h2>
+					<h2 v-html="tempBuyable.title"/>
 					<br>
 				</template>
-				<span v-if="layers[layer].buyables[data].fullDisplay" style="white-space: pre-line" v-html="run(layers[layer].buyables[data].fullDisplay, layers[layer].buyables[data])"></span>
+				<span v-if="layers[layer].buyables[data].fullDisplay" style="white-space: pre-line" v-html="run(layers[layer].buyables[data].fullDisplay, layers[layer].buyables[data])"/>
 				<template v-else>
-					<span v-html="tempBuyable.description"></span>
+					<span v-html="tempBuyable.description"/>
 					<template v-if="layers[layer].buyables[data].effectDisplay">
 						<br><br>
-						<span v-html="getCurrentlyText()"></span>
-						<span v-html="run(layers[layer].buyables[data].effectDisplay, layers[layer].buyables[data], tempBuyable.effect)"></span>
+						<span v-html="getCurrentlyText()"/>
+						<span v-html="run(layers[layer].buyables[data].effectDisplay, layers[layer].buyables[data], tempBuyable.effect)"/>
 					</template>
 					<br><br>
-					<span v-if="layers[layer].buyables[data].costDisplay" v-html="run(layers[layer].buyables[data].costDisplay, layers[layer].buyables[data], tempBuyable.cost)"></span>
+					<span v-if="layers[layer].buyables[data].costDisplay" v-html="run(layers[layer].buyables[data].costDisplay, layers[layer].buyables[data], tempBuyable.cost)"/>
 					<template v-else>
 						Cost: {{ formatWhole(tempBuyable.cost) }} {{ tempBuyable.currencyDisplayName || tmp[layer].resource }}
 					</template>
 					<br><br>
-					<span v-if="layers[layer].buyables[data].boughtDisplay" v-html="run(layers[layer].buyables[data].boughtDisplay, layers[layer].buyables[data], player[layer].buyables[data])"></span>
+					<span v-if="layers[layer].buyables[data].boughtDisplay" v-html="run(layers[layer].buyables[data].boughtDisplay, layers[layer].buyables[data], player[layer].buyables[data])"/>
 					<template v-else>
 						Bought: {{ formatWhole(player[layer].buyables[data]) }}{{ newDecimalInf().neq(tempBuyable.purchaseLimit) ? "/" + formatWhole(tempBuyable.purchaseLimit) : "" }}
 					</template>
 				</template>
-				<node-mark :layer :data='tempBuyable.marked'></node-mark>
-				<tooltip :text="tempBuyable.tooltip"></tooltip>
+				<node-mark :layer :data='tempBuyable.marked'/>
+				<tooltip :text="tempBuyable.tooltip"/>
 			</button>
 			<br v-if="canSellOne || canSellAll">
-			<sell-one v-if="canSellOne" :layer :data :style="tmp[layer].componentStyles['sell-one']"></sell-one>
-			<sell-all v-if="canSellAll" :layer :data :style="tmp[layer].componentStyles['sell-all']"></sell-all>
+			<sell-one v-if="canSellOne" :layer :data :style="tmp[layer].componentStyles['sell-one']"/>
+			<sell-all v-if="canSellAll" :layer :data :style="tmp[layer].componentStyles['sell-all']"/>
 		</div>`),
 	});
 
@@ -587,7 +587,7 @@ function loadVue(mainPage = false) {
 		">
 			<div class="tooltipBox respecCheckbox" :class="layer">
 				<input type="checkbox" v-model="player[layer].noRespecConfirm">
-				<tooltip text="Disable respec confirmation"></tooltip>
+				<tooltip text="Disable respec confirmation"/>
 			</div>
 			<button @click="respecBuyables(layer)" class="longUpg" :class="{
 				[layer]: true,
@@ -610,7 +610,7 @@ function loadVue(mainPage = false) {
 			" :layer :style="[
 				{'margin-bottom': '12px'},
 				tmp[layer].componentStyles['master-button'],
-			]"></master-button>
+			]"/>
 			<div v-for="row in (data === undefined ? tmp[layer].clickables.rows : data)" class="upgRow" :class="layer">
 				<template v-for="col in tmp[layer].clickables.cols">
 					<clickable v-if="
@@ -619,7 +619,7 @@ function loadVue(mainPage = false) {
 					" :layer :data="row * 10 + col" :style="[
 						{margin: '0 7px'},
 						tmp[layer].componentStyles.clickable
-					]"></clickable>
+					]"/>
 				</template>
 				<br>
 			</div>
@@ -658,12 +658,12 @@ function loadVue(mainPage = false) {
 			tmp[layer].clickables[data].style,
 		]" @click="interval ? null : clickClickable(layer, data)" :id='"clickable-" + layer + "-" + data' @mousedown="start" @mouseleave="stop" @mouseup="stop" @touchstart="start" @touchend="stop" @touchcancel="stop">
 			<template v-if="tmp[layer].clickables[data].title">
-				<h2 v-html="tmp[layer].clickables[data].title"></h2>
+				<h2 v-html="tmp[layer].clickables[data].title"/>
 				<br>
 			</template>
-			<span style="white-space: pre-line" v-html="run(layers[layer].clickables[data].display, layers[layer].clickables[data])"></span>
-			<node-mark :layer :data="tmp[layer].clickables[data].marked"></node-mark>
-			<tooltip :text="tmp[layer].clickables[data].tooltip"></tooltip>
+			<span style="white-space: pre-line" v-html="run(layers[layer].clickables[data].display, layers[layer].clickables[data])"/>
+			<node-mark :layer :data="tmp[layer].clickables[data].marked"/>
+			<tooltip :text="tmp[layer].clickables[data].tooltip"/>
 		</button>`),
 	});
 
@@ -693,7 +693,7 @@ function loadVue(mainPage = false) {
 					<gridable v-if="run(layers[layer].grid.getUnlocked, layers[layer].grid, row * 100 + col)" :layer :data="row * 100 + col" :style="[
 						{margin: '1px'},
 						tmp[layer].componentStyles.gridable
-					]"></gridable>
+					]"/>
 				</template>
 				<br>
 			</div>
@@ -716,7 +716,7 @@ function loadVue(mainPage = false) {
 					<gridable v-if="run(layers[layer].grid.getUnlocked, layers[layer].grid, row * 100 + col)" :layer :data="row * 100 + col" :style="[
 						{margin: '1px'},
 						tmp[layer].componentStyles.gridable
-					]"></gridable>
+					]"/>
 				</template>
 				<br>
 			</div>
@@ -761,11 +761,11 @@ function loadVue(mainPage = false) {
 			gridRun(layer, 'getStyle', player[this.layer].grid[this.data], this.data),
 		]" @click="clickGrid(layer, data)" @mousedown="start" @mouseleave="stop" @mouseup="stop" @touchstart="start" @touchend="stop" @touchcancel="stop">
 			<span v-if="layers[layer].grid.getTitle">
-				<h3 v-html="gridRun(this.layer, 'getTitle', player[this.layer].grid[this.data], this.data)"></h3>
+				<h3 v-html="gridRun(this.layer, 'getTitle', player[this.layer].grid[this.data], this.data)"/>
 				<br>
 			</span>
-			<span style="white-space: pre-line" v-html="gridRun(this.layer, 'getDisplay', player[this.layer].grid[this.data], this.data)"></span>
-			<tooltip :text="gridRun(this.layer, 'getTooltip', player[this.layer].grid[this.data], this.data)"></tooltip>
+			<span style="white-space: pre-line" v-html="gridRun(this.layer, 'getDisplay', player[this.layer].grid[this.data], this.data)"/>
+			<tooltip :text="gridRun(this.layer, 'getTooltip', player[this.layer].grid[this.data], this.data)"/>
 		</button>`),
 	});
 
@@ -778,10 +778,10 @@ function loadVue(mainPage = false) {
 		},
 		template: template(/*html*/`<div v-if="tmp[layer].microtabs" style="border-style: solid">
 			<div class="upgCol instant" :class="layer">
-				<tab-buttons :layer :data="tmp[layer].microtabs[data]" :name="data" :style="tmp[layer].componentStyles['tab-buttons']"></tab-buttons>
+				<tab-buttons :layer :data="tmp[layer].microtabs[data]" :name="data" :style="tmp[layer].componentStyles['tab-buttons']"/>
 			</div>
-			<layer-tab v-if="tmp[layer].microtabs[data][player.subtabs[layer][data]].embedLayer" :layer="tmp[layer].microtabs[data][player.subtabs[layer][data]].embedLayer" :embedded="true"></layer-tab>
-			<column v-else :style="tmp[layer].microtabs[data][player.subtabs[layer][data]].style" :layer :data="tmp[layer].microtabs[data][player.subtabs[layer][data]].content"></column>
+			<layer-tab v-if="tmp[layer].microtabs[data][player.subtabs[layer][data]].embedLayer" :layer="tmp[layer].microtabs[data][player.subtabs[layer][data]].embedLayer" :embedded="true"/>
+			<column v-else :style="tmp[layer].microtabs[data][player.subtabs[layer][data]].style" :layer :data="tmp[layer].microtabs[data][player.subtabs[layer][data]].content"/>
 		</div>`),
 	});
 
@@ -804,7 +804,7 @@ function loadVue(mainPage = false) {
 					<span class="overlayText" :style="[
 						tmp[layer].bars[data].style,
 						tmp[layer].bars[data].textStyle,
-					]" v-html="run(layers[layer].bars[data].display, layers[layer].bars[data])"></span>
+					]" v-html="run(layers[layer].bars[data].display, layers[layer].bars[data])"/>
 				</div>
 				<div class="barBG barBorder" :style="[
 					tmp[layer].bars[data].style,
@@ -816,7 +816,7 @@ function loadVue(mainPage = false) {
 						tmp[layer].bars[data].style,
 						tmp[layer].bars[data].fillStyle,
 						style.fillDims,
-					]"></div>
+					]"/>
 				</div>
 			</div>
 		</div>`),
@@ -832,7 +832,7 @@ function loadVue(mainPage = false) {
 					<achievement v-if="
 						tmp[layer].achievements[row * 10 + col] !== undefined
 						&& tmp[layer].achievements[row * 10 + col].unlocked
-					" :layer :data="row * 10 + col" :style="tmp[layer].componentStyles.achievement"></achievement>
+					" :layer :data="row * 10 + col" :style="tmp[layer].componentStyles.achievement"/>
 				</template>
 			</div>
 		</div>`),
@@ -864,10 +864,10 @@ function loadVue(mainPage = false) {
 			locked: !hasAchievement(layer, data),
 			bought: hasAchievement(layer, data),
 		}" :style="achievementStyle(layer, data)">
-			<tooltip :text="tooltipText"></tooltip>
+			<tooltip :text="tooltipText"/>
 			<span v-if="tmp[layer].achievements[data].name">
 				<br>
-				<h3 :style="tmp[layer].achievements[data].textStyle" v-html="tmp[layer].achievements[data].name"></h3>
+				<h3 :style="tmp[layer].achievements[data].textStyle" v-html="tmp[layer].achievements[data].name"/>
 				<br>
 			</span>
 		</div>`),
@@ -883,13 +883,13 @@ function loadVue(mainPage = false) {
 		template: template(/*html*/`<div>
 			<div v-for="row in data" class="treeRow" :class="layer">
 				<div v-for="node in row" class="stackingContext">
-					<tree-node :node :prev="layer"></tree-node>
+					<tree-node :node :prev="layer"/>
 					<div v-if="layoutInfo.htmlBranches" class="branches">
 						<template v-for="branch in tmp[node].branches">
 							<div v-if="
 								nodeShown(node)
 								&& nodeShown(Array.isArray(branch) ? branch[0] : branch)
-							" class="branch" :style="getNormalHTMLBranchStyles(branch)" ref="branch" :data-id="node" :data-data="branch"></div>
+							" class="branch" :style="getNormalHTMLBranchStyles(branch)" ref="branch" :data-id="node" :data-data="branch"/>
 						</template>
 					</div>
 				</div>
@@ -910,19 +910,19 @@ function loadVue(mainPage = false) {
 	// data = an array with the structure of the tree
 	addNormalComponent('upgrade-tree', {
 		props: ['layer', 'data'],
-		template: template(/*html*/`<thing-tree :layer :data type="upgrade"></thing-tree>`),
+		template: template(/*html*/`<thing-tree :layer :data type="upgrade"/>`),
 	});
 
 	// data = an array with the structure of the tree
 	addNormalComponent('buyable-tree', {
 		props: ['layer', 'data'],
-		template: template(/*html*/`<thing-tree :layer :data type="buyable"></thing-tree>`),
+		template: template(/*html*/`<thing-tree :layer :data type="buyable"/>`),
 	});
 
 	// data = an array with the structure of the tree
 	addNormalComponent('clickable-tree', {
 		props: ['layer', 'data'],
-		template: template(/*html*/`<thing-tree :layer :data type="clickable"></thing-tree>`),
+		template: template(/*html*/`<thing-tree :layer :data type="clickable"/>`),
 	});
 
 	// data = an array with the structure of the tree
@@ -938,14 +938,14 @@ function loadVue(mainPage = false) {
 					<component v-if="
 						tmp[layer][type + 's'][id] !== undefined
 						&& tmp[layer][type + 's'][id].unlocked
-					" :is="type" :layer :data="id" :style="tmp[layer].componentStyles[type]" class="treeThing"></component>
+					" :is="type" :layer :data="id" :style="tmp[layer].componentStyles[type]" class="treeThing"/>
 					<div v-if="layoutInfo.htmlBranches" class="branches">
 						<template v-for="branch in tmp[layer][type + 's'][id].branches">
 							<div v-if="
 								tmp[layer][type + 's'][Array.isArray(branch)
 									? branch[0]
 									: branch].unlocked
-							" class="branch" :style="getNormalHTMLBranchStyles(branch)" ref="branch" :data-id="id" :data-data="branch"></div>
+							" class="branch" :style="getNormalHTMLBranchStyles(branch)" ref="branch" :data-id="id" :data-data="branch"/>
 						</template>
 					</div>
 				</div>
@@ -981,7 +981,7 @@ function loadVue(mainPage = false) {
 		props: ['layer', 'data'],
 		data() { return {player} },
 		template: template(/*html*/`<div class="tooltipBox" :class="layer">
-			<tooltip :text="player[layer][data[0]]"></tooltip>
+			<tooltip :text="player[layer][data[0]]"/>
 			<input type="range" v-model="player[layer][data[0]]" :min="data[1]" :max="data[2]">
 		</div>`),
 	});
@@ -1036,14 +1036,12 @@ function loadVue(mainPage = false) {
 	addNormalComponent('node-mark', {
 		props: {layer: {}, data: {}, offset: {default: 0}, scale: {default: 1}},
 		template: template(/*html*/`<div v-if="data">
-			<div v-if="data === true" class="star" :class="layer" :style='{
-				position: "absolute",
+			<div v-if="data === true" class="star" :class="layer" style="position: absolute" :style='{
 				left: (offset - 10) + "px",
 				top: (offset - 10) + "px",
 				transform: "scale(" + (scale || 1) + ")",
-			}'></div>
-			<img v-else :src="data" class="mark" :class="layer" :style='{
-				position: "absolute",
+			}'/>
+			<img v-else :src="data" class="mark" :class="layer" style="position: absolute" :style='{
 				left: (offset - 22) + "px",
 				top: (offset - 15) + "px",
 				transform: "scale(" + (scale || 1) + ")",
@@ -1139,9 +1137,9 @@ function loadVue(mainPage = false) {
 			resetNotify: tmp[layer].prestigeNotify,
 			can: (tmp[layer].isLayer ? (player[layer].unlocked || tmp[layer].canReset) : tmp[layer].canClick),
 		}" :style="constructNodeStyle(layer, isAlias)" @click="onClick">
-			<span class="nodeLabel" v-html="(symbol && tmp[layer].image === undefined) ? symbol : ''"></span>
-			<tooltip :text="tooltipText"></tooltip>
-			<node-mark :layer :data='tmp[layer].marked'></node-mark>
+			<span class="nodeLabel" v-html="(symbol && tmp[layer].image === undefined) ? symbol : ''"/>
+			<tooltip :text="tooltipText"/>
+			<node-mark :layer :data='tmp[layer].marked'/>
 		</button>`),
 	});
 
@@ -1157,38 +1155,38 @@ function loadVue(mainPage = false) {
 			<button v-if="back" :class="back === 'big' ? 'big back' : 'back'" @click="goBack(layer)">&#8592;</button>
 			<template v-if="tmp[layer].tabFormat">
 				<template v-if="Array.isArray(tmp[layer].tabFormat)">
-					<div v-if="spacing" :style="{height: spacing}"></div>
-					<column :layer :data="tmp[layer].tabFormat"></column>
+					<div v-if="spacing" :style="{height: spacing}"/>
+					<column :layer :data="tmp[layer].tabFormat"/>
 				</template>
 				<template v-else>
 					<div class="upgCol" :class="layer" style="margin-bottom: 24px" :style="{
 						'padding-top': (embedded ? 0 : '25px'),
 						'margin-top': (embedded ? '-10px' : 0),
 					}">
-						<tab-buttons :style="tmp[layer].componentStyles['tab-buttons']" :layer :data="tmp[layer].tabFormat" name="mainTabs"></tab-buttons>
+						<tab-buttons :style="tmp[layer].componentStyles['tab-buttons']" :layer :data="tmp[layer].tabFormat" name="mainTabs"/>
 					</div>
-					<layer-tab v-if="tmp[layer].tabFormat[player.subtabs[layer].mainTabs].embedLayer" :layer="tmp[layer].tabFormat[player.subtabs[layer].mainTabs].embedLayer" :embedded="true"></layer-tab>
-					<column v-else :layer :data="tmp[layer].tabFormat[player.subtabs[layer].mainTabs].content"></column>
+					<layer-tab v-if="tmp[layer].tabFormat[player.subtabs[layer].mainTabs].embedLayer" :layer="tmp[layer].tabFormat[player.subtabs[layer].mainTabs].embedLayer" :embedded="true"/>
+					<column v-else :layer :data="tmp[layer].tabFormat[player.subtabs[layer].mainTabs].content"/>
 				</template>
 			</template>
 			<template v-else>
-				<div v-if="spacing" :style="{height: spacing}"></div>
-				<infobox v-if="tmp[layer].infoboxes" :layer :data="Object.keys(tmp[layer].infoboxes)[0]"></infobox>
-				<main-display :style="tmp[layer].componentStyles['main-display']" :layer></main-display>
+				<div v-if="spacing" :style="{height: spacing}"/>
+				<infobox v-if="tmp[layer].infoboxes" :layer :data="Object.keys(tmp[layer].infoboxes)[0]"/>
+				<main-display :style="tmp[layer].componentStyles['main-display']" :layer/>
 				<div v-if="tmp[layer].type !== 'none'">
-					<prestige-button :style="tmp[layer].componentStyles['prestige-button']" :layer></prestige-button>
+					<prestige-button :style="tmp[layer].componentStyles['prestige-button']" :layer/>
 				</div>
 				<resource-display :style="tmp[layer].componentStyles['resource-display']" :layer>
 				</resource-display>
-				<milestones :style="tmp[layer].componentStyles.milestones" :layer></milestones>
+				<milestones :style="tmp[layer].componentStyles.milestones" :layer/>
 				<div v-if="Array.isArray(tmp[layer].midsection)">
-					<column :layer :data="tmp[layer].midsection"></column>
+					<column :layer :data="tmp[layer].midsection"/>
 				</div>
-				<clickables :style="tmp[layer].componentStyles.clickables" :layer></clickables>
-				<buyables :style="tmp[layer].componentStyles.buyables" :layer></buyables>
-				<upgrades :style="tmp[layer].componentStyles.upgrades" :layer></upgrades>
-				<challenges :style="tmp[layer].componentStyles.challenges" :layer></challenges>
-				<achievements :style="tmp[layer].componentStyles.achievements" :layer></achievements>
+				<clickables :style="tmp[layer].componentStyles.clickables" :layer/>
+				<buyables :style="tmp[layer].componentStyles.buyables" :layer/>
+				<upgrades :style="tmp[layer].componentStyles.upgrades" :layer/>
+				<challenges :style="tmp[layer].componentStyles.challenges" :layer/>
+				<achievements :style="tmp[layer].componentStyles.achievements" :layer/>
 				<br><br>
 			</template>
 		</div>`),
@@ -1235,7 +1233,7 @@ function loadVue(mainPage = false) {
 				<br>Offline Time: {{ formatTime(player.offTime.remain) }}<br>
 			</div>
 			<br>
-			<div v-if="overridePointDisplay" v-html="overridePointDisplay"></div>
+			<div v-if="overridePointDisplay" v-html="overridePointDisplay"/>
 			<div v-else>
 				<template v-if="player.points.lt('1e1000')">You have </template>
 				<h2 class="points">{{ format(player.points) }}</h2>
@@ -1243,7 +1241,7 @@ function loadVue(mainPage = false) {
 				<div v-if="canGenPoints">{{ pointGenDisplay }}</div>
 			</div>
 			<template v-for="thing in tmp.displayThings">
-				<div v-if="thing" v-html="thing"></div>
+				<div v-if="thing" v-html="thing"/>
 			</template>
 		</div>`),
 	});
@@ -1316,7 +1314,7 @@ function loadVue(mainPage = false) {
 
 	addNormalComponent('tooltip', {
 		props: ['text'],
-		template: template(/*html*/`<div v-if="text" class="tooltip" v-html="text"></div>`),
+		template: template(/*html*/`<div v-if="text" class="tooltip" v-html="text"/>`),
 	});
 
 	addNormalComponent('particle', {
@@ -1328,10 +1326,10 @@ function loadVue(mainPage = false) {
 		]" @click="run(data.onClick, data)" @mouseenter="run(data.onMouseOver, data)" @mouseleave="run(data.onMouseLeave, data)">
 			<svg v-if="data.color" viewBox="0 0 1 1">
 				<mask :id="'pmask' + data.id">
-					<image :href="getParticleImage(data, ${mainPage})" x="0" y="0" :width="data.width" :height="data.height"></image>
+					<image :href="getParticleImage(data, ${mainPage})" x="0" y="0" :width="data.width" :height="data.height"/>
 				</mask>
 			</svg>
-			<span v-if="data.text" v-html="data.text"></span>
+			<span v-if="data.text" v-html="data.text"/>
 		</div>`),
 	});
 
@@ -1343,7 +1341,7 @@ function loadVue(mainPage = false) {
 			(tmp[layer].tabFormat && !Array.isArray(tmp[layer].tabFormat)
 				? tmp[layer].tabFormat[player.subtabs[layer].mainTabs].style
 				: {}),
-		]"></div>`),
+		]"/>`),
 	});
 
 	// add custom components
